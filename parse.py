@@ -1,3 +1,9 @@
+import re
+
+def is_alnum(char) -> bool:
+    pattern = r"[a-zA-Z0-9]"
+    return re.match(pattern, char)
+    
 def parse_document(doc):
     """Tokenizes the input text file
     
@@ -39,7 +45,7 @@ def parse_document(doc):
                     last_line = True
 
                 for c in buffer:
-                    if (c.isascii()): # check if character is ascii and add to current working token
+                    if (is_alnum(c)): # check if character is ascii and add to current working token
                         token += c
                     else:
                         if token:
