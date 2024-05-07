@@ -1,3 +1,5 @@
+from parse import parse_document
+
 def buildIndex(documents):
     index = dict()
     for n, d in enumerate(documents, 1):
