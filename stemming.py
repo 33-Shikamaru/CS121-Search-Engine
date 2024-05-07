@@ -20,26 +20,24 @@ def porter_stemming(word):
 
     # part 2
     final_string = part1_string
-    if re.search(r'[aeiou].*(?=eed$|eedly$)', part1_string):
-        final_string = re.sub(r'eed$|eedly$', 'ee', part1_string)
-    if re.search(r'[aeiou].*(?=ed$|edly$|ing$|ingly$)', part1_string):
+    
+    if re.search(r'eed$|eedly$', part1_string):
+        if re.search(r'[aeiou].*(?=eed$|eedly$)', part1_string):
+            final_string = re.sub(r'eed$|eedly$', 'ee', part1_string)
+    
+    elif re.search(r'[aeiou].*(?=ed$|edly$|ing$|ingly$)', part1_string):
         final_string = re.sub(r'ed$|edly$|ing$|ingly$', '', part1_string)
         if re.search(r'at$|bl$|iz$', final_string) or len(final_string) < 4:
             final_string += "e"
         if re.search(r'([a-z])\1$', final_string) and final_string[-2:] not in set(["ll","ss","zz"]):
             final_string = final_string[:-1]
-    print(final_string)
+
+    return final_string
+
+def porter_stemming_tokens(tokens):
+    return [porter_stemming(token) for token in tokens]
+
 
 if __name__ ==  "__main__":
-    # porter_stemming("gas")
-    # porter_stemming("compass")
-    # porter_stemming("processes")
-    # porter_stemming("ties")
-    # porter_stemming("cries")
-    porter_stemming("agreed")
-    porter_stemming("goateedly")
-    porter_stemming("fished")
-    porter_stemming("pirating")
-    porter_stemming("calling")
-    porter_stemming("ableness")
-    porter_stemming("assessing")
+    tokens = ["stresses", "gaps", "gas", "ties", "cries", "stress", "agreed", "feed", "fished", "pirating", "falling", "dripping", "hoping"]
+    print(porter_stemming_tokens(tokens))
