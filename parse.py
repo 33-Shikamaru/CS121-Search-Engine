@@ -55,7 +55,7 @@ def compute_token_frequencies(tokens):
     Parameters
     ----------
     tokens : list
-        list of tokens
+        list of tokens [(tokens, tag) ... (tokens, tag)]
     
     Returns
     -------
@@ -77,11 +77,15 @@ def compute_token_frequencies(tokens):
         characters, N
     """
     frequencies = dict()
-    for token in tokens:
+    
+    for token, tag in tokens:
         if token in frequencies:
-            frequencies[token] += 1 # increment token count
+            frequencies[token][0] += 1
+            frequencies[token][1].add(tag)
         else: # token does not exist
-            frequencies[token] = 1 # set token count equal to 1
+            frequencies[token] = [1, set()] # set token count equal to 1
+            frequencies[token][1].add(tag)
+    
     return frequencies
 
 if __name__ == "__main__":

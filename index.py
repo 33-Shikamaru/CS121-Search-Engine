@@ -1,20 +1,35 @@
+import os
 from parse import parse_document, compute_token_frequencies
-from stemming import porter_stemming_tokens
-def buildIndex(documents):
+import stemming
+from important_text import get_tokens_with_tags, get_text_from_json
+
+id_to_document = dict()
+
+def build_index(documents):
     index = dict()
     for n, d in enumerate(documents, 1):
-        tokens = parse_document(d)
-        stemmed_tokens = porter_stemming_tokens(tokens)
+        id_to_document[n] = d 
+        text = get_text_from_json(d)
+        tokens = get_tokens_with_tags(text)
+        stemmed_tokens = stemming.hybird_stemming_tokens(tokens)
         token_frequencies = compute_token_frequencies(stemmed_tokens)
-        for k, v in token_frequencies:
+        for k, v in token_frequencies.items():
             if k not in index:
                 index[k] = []
-            index[k].append(Posting(n, v))
+            index[k].append(Posting(n, v[0], v[1]))
     return index
 
-def get_documents(folder_path):
+def get_documents(folder_path, flag = True, file_count = 10):
     documents = []
+    for root, _, files in os.walk(folder_path):
+        if flag and len(documents) > file_count:
+            break
+        for filename in files:
+            if flag and len(documents) > file_count:
+                break
+            documents.append(os.path.join(root, filename))
     return documents
+    
 
 class Posting:
     def __init__(self, d_id, frequency, fields=None, positions=None) -> None:
@@ -22,3 +37,14 @@ class Posting:
         self.frequency = frequency  
         self.fields = fields
         self.positions = positions
+
+if __name__ == "__main__":
+    documents = get_documents("/Users/einargatchalian/Desktop/CS121/Assignment3/DEV", False)
+    index = build_index(documents)
+    count = 0
+    for k, v in index.items():
+        if count < 10:
+            for p in v:
+                print(f"Token: {k}, Doc_ID: {p.d_id}, Frequency: {p.frequency}, Fields: {p.fields}")
+        count += 1
+    
