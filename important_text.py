@@ -1,10 +1,11 @@
 from bs4 import BeautifulSoup
 import json
 from parse import parse_document
+import re
 
 def get_text_from_json(json_file) -> str:
 
-    with open(json_file, 'r') as file:
+    with open(json_file, 'rb') as file:
         data = json.load(file)
 
     soup = BeautifulSoup(data["content"], "html.parser")
@@ -21,13 +22,27 @@ def get_token_count(list) -> dict:
         
 
 def get_tokens_with_tags(element):
+    # print(element.find_all('b'))
+    # print(element.find_all(["strong", "strong class=\{}"]))
+    # bold = [element.find_all(["strong", 'b'])]
+    # if x in bold:
+    #     print(x)
     if hasattr(element, 'children'):
         for child in element.children:
             if child.name:
                 yield from get_tokens_with_tags(child)
-            elif child.string.strip():
-                # yield child.string.strip(), element.name
-                tokens = parse_document(child.string.strip())
+
+            # elif child.find_all():
+
+            #     if child.get_text().strip():
+            #         tokens = parse_document(child.get_text().strip())
+            #         for token in tokens:
+            #             yield token, element.name
+                
+            #     yield from get_tokens_with_tags(child.find_all())
+                
+            elif child.get_text().strip():
+                tokens = parse_document(child.get_text().strip())
                 for token in tokens:
                     yield token, element.name
 
@@ -55,7 +70,7 @@ def get_important_text(text) -> list:
     print("Strong Tags: ", len(strong_tags))
     for x in strong_tags: 
         if x:
-            print(x)
+            print(x.text)
 
 
     # for x in nested_tags and strong_tags:
@@ -85,19 +100,38 @@ def get_important_text(text) -> list:
     return important_content
 
 if __name__ == "__main__":
-    random_json_file = "/Users/shika/Downloads/DEV/aiclub_ics_uci_edu/8ef6d99d9f9264fc84514cdd2e680d35843785310331e1db4bbd06dd2b8eda9b.json"
+    # random_json_file = "/Users/shika/Downloads/DEV/aiclub_ics_uci_edu/8ef6d99d9f9264fc84514cdd2e680d35843785310331e1db4bbd06dd2b8eda9b.json"
+    # random_json_file = "/Users/shika/Assignment3/DEV/scale_ics_uci_edu/4af1a3348e0a5837673376a91138a73cc3f01798a1f46ae90f21bc8c9bd77df1.json"
+    # random_json_file = "/Users/shika/Assignment3/DEV/aiclub_ics_uci_edu/9a59f63e6facdc3e5fe5aa105c603b545d4145769a107b4dc388312a85cf76d5.json"
+    random_json_file = "/Users/shika/Assignment3/DEV/scale_ics_uci_edu/71be70831646eb8637d7eb70a785b174b7d042fa85248e30bbd8f33404673ff1.json" # no class on the strong tag
     text = get_text_from_json(random_json_file)
-    
+    print(text.find_all(recursive=True))
+
+
+    parent_tag = text.find('b', class_=True)
+
+    if parent_tag:
+        # Find all nested tags within the parent tag
+        nested_tags = parent_tag.find_all(recursive=True)
+        
+        # Print the nested tags
+        for tag in nested_tags:
+            print(tag)
+    else:
+        print("Parent tag not found.")
+
+    # print(text.find_all())
+
     # TESTING FOR GET IMPORTANT TEXT (BOLD, HEADERS, TITLE, ETC...)
-    print(text)
+    # print(text)
     # test = get_important_text(text)
     # print(len(test))
     # print(test)
 
 
     # TESTING FOR GET TOKEN WITH TAG
-    # tokens_with_tags = list(get_tokens_with_tags(text))
-    # # print(tokens_with_tags)
+    tokens_with_tags = list(get_tokens_with_tags(text))
+    # print(tokens_with_tags)
     # print_tokens_and_tags(tokens_with_tags)
 
 
