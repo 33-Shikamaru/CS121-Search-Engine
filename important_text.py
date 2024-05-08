@@ -87,7 +87,7 @@ def get_important_text(text) -> list:
 if __name__ == "__main__":
     random_json_file = "/Users/shika/Downloads/DEV/aiclub_ics_uci_edu/8ef6d99d9f9264fc84514cdd2e680d35843785310331e1db4bbd06dd2b8eda9b.json"
     text = get_text_from_json(random_json_file)
-
+    
     # TESTING FOR GET IMPORTANT TEXT (BOLD, HEADERS, TITLE, ETC...)
     print(text)
     # test = get_important_text(text)
