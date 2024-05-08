@@ -1,0 +1,107 @@
+from bs4 import BeautifulSoup
+import json
+from parse import parse_document
+
+def get_text_from_json(json_file) -> str:
+
+    with open(json_file, 'r') as file:
+        data = json.load(file)
+
+    soup = BeautifulSoup(data["content"], "html.parser")
+    return soup
+
+def get_token_count(list) -> dict:
+    important_text_dict = dict()
+    for token in list:
+        if token in important_text_dict:
+            important_text_dict[token] += 1
+        else:
+            important_text_dict[token] = 1
+    return important_text_dict
+        
+
+def get_tokens_with_tags(element):
+    if hasattr(element, 'children'):
+        for child in element.children:
+            if child.name:
+                yield from get_tokens_with_tags(child)
+            elif child.string.strip():
+                # yield child.string.strip(), element.name
+                tokens = parse_document(child.string.strip())
+                for token in tokens:
+                    yield token, element.name
+
+
+def print_tokens_and_tags(list) -> None:
+    for token,tag in tokens_with_tags:
+        print("Token: '{}' | Tag: '{}'".format(token,tag))
+
+def get_important_text(text) -> list: 
+    important_content_dict = dict()
+    important_content = []
+
+    # with open(json_file, 'r') as file:
+    #     data = json.load(file)
+
+    # soup = BeautifulSoup(data["content"], "html.parser")
+
+    # ========== testing 2 layer tag strat =======
+    nested_tags = text.find_all(["div", "p", "li", "ul", "span", "section"])
+    strong_tags = []
+    # strong_tags = [tag.find_all(["strong", "b", "h1", "h2", "h3", "h4", "h5", "h6"]) for tag in nested_tags]
+    print("Nested Tags: ", len(nested_tags))
+    for tag in nested_tags:
+        strong_tags.extend(tag.find_all(["strong", "b", "title" , "h1", "h2", "h3", "h4", "h5", "h6"]))
+    print("Strong Tags: ", len(strong_tags))
+    for x in strong_tags: 
+        if x:
+            print(x)
+
+
+    # for x in nested_tags and strong_tags:
+    #     if x:
+    #         print(x)
+
+
+    # for tag in strong_tags:
+    #     if tag.text:
+    #         # for tag in soup.find_all(["strong", "b", "h1", "h2", "h3", "h4", "h5", "h6"]):
+    #         print(soup)
+    #         print(tag.text)
+    #         text = tag.strip()
+    #         important_content.append(text)
+
+    # ======================= strat finding the bold only =============
+    # soup = BeautifulSoup(data["content"], "html.parser")
+    # # nested_tags = soup.find_all(["div", "p", "li", "ul", "span", "section"])
+    # tags = soup.find_all(["strong", "b", "h1", "h2", "h3", "h4", "h5", "h6", "title"])
+    # for tag in tags:
+    #     if tag:
+    # # # for tag in soup.find_all(["strong", "b", "h1", "h2", "h3", "h4", "h5", "h6"]):
+    #         text = tag.text.strip()
+    #         print(text)
+    #         important_content.append(tag)
+
+    return important_content
+
+if __name__ == "__main__":
+    random_json_file = "/Users/shika/Downloads/DEV/aiclub_ics_uci_edu/8ef6d99d9f9264fc84514cdd2e680d35843785310331e1db4bbd06dd2b8eda9b.json"
+    text = get_text_from_json(random_json_file)
+
+    # TESTING FOR GET IMPORTANT TEXT (BOLD, HEADERS, TITLE, ETC...)
+    print(text)
+    # test = get_important_text(text)
+    # print(len(test))
+    # print(test)
+
+
+    # TESTING FOR GET TOKEN WITH TAG
+    # tokens_with_tags = list(get_tokens_with_tags(text))
+    # # print(tokens_with_tags)
+    # print_tokens_and_tags(tokens_with_tags)
+
+
+    # TESTING FOR TOKEN COUNT WORKS (still need to split the words in a sentence into tokens)
+    # test = ["a", "b", "c", "d", "a", "a", "ap sda"]
+    # myDict = get_token_count(test)
+    # print(myDict)
