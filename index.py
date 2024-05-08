@@ -12,6 +12,10 @@ def buildIndex(documents):
             index[k].append(Posting(n, v))
     return index
 
+def get_documents(folder_path):
+    documents = []
+    return documents
+
 class Posting:
     def __init__(self, d_id, frequency, fields=None, positions=None) -> None:
         self.d_id = d_id

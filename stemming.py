@@ -1,4 +1,6 @@
 import re
+from nltk.stem import WordNetLemmatizer
+lemmatizer = WordNetLemmatizer()
 def porter_stemming(word):
     # part 1
     part1_string = word
@@ -33,6 +35,11 @@ def porter_stemming(word):
             final_string = final_string[:-1]
 
     return final_string
+
+def hybrid_stemming(token, length_thershold = 10):
+    if re.search("[-\.]", token):
+        lemmatizer 
+        
 
 def porter_stemming_tokens(tokens):
     return [porter_stemming(token) for token in tokens]

@@ -1,10 +1,10 @@
 import re
 
 def is_alnum(char) -> bool:
-    pattern = r"[a-zA-Z0-9]"
+    pattern = r"[a-zA-Z0-9\-\']"
     return re.match(pattern, char)
     
-def parse_document(doc):
+def parse_document(text):
     """Tokenizes the input text file
     
     Parameters
@@ -33,31 +33,20 @@ def parse_document(doc):
     Therefore the time complexity of the algorithm is O(N) or in other words 
         linear to the number of characters in the file
     """
-    buffer_size = 1024 
-    last_line = False # last line flag
     tokens = []
-    try:
-        with open(doc, "r") as f:
-            token = ""
-            while (not last_line):
-                buffer = f.read(buffer_size)
-                if (len(buffer) < buffer_size): # check if on the last line by checking the buffer size
-                    last_line = True
-
-                for c in buffer:
-                    if (is_alnum(c)): # check if character is ascii and add to current working token
-                        token += c
-                    else:
-                        if token:
-                            tokens.append(token) # if token is not empty string add to tokens
-                            token = ""
-                
-                if last_line and token: # if last token is not empty string add to tokens
-                    tokens.append(token)
-    except FileNotFoundError:
-        return tokens
-    except:
-        return tokens
+    token = ""
+    
+    for c in text:
+        if (is_alnum(c)): # check if character is ascii and add to current working token
+            token += c
+        else:
+            if token:
+                tokens.append(token) # if token is not empty string add to tokens
+                token = ""
+    
+    if token: # if last token is not empty string add to tokens
+        tokens.append(token)
+    
     return tokens
 
 def compute_token_frequencies(tokens):
@@ -94,3 +83,6 @@ def compute_token_frequencies(tokens):
         else: # token does not exist
             frequencies[token] = 1 # set token count equal to 1
     return frequencies
+
+if __name__ == "__main__":
+    print(is_alnum('\''))
