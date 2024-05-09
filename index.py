@@ -31,6 +31,13 @@ def get_documents(folder_path, flag = True, file_count = 10):
             documents.append(os.path.join(root, filename))
     return documents
     
+def get_stats():
+    p1 = pickle_storing.load_pickled_data("index_data.pickle")
+    p2 = pickle_storing.load_pickled_data("id_doc_data.pickle")
+
+    print("Number of Indexed Documents:", len(p2))
+    print("Number of Unique Words:", len(p1))
+    print("Size of Index:", pickle_storing.get_pickle_file_size("index_data.pickle"))
 
 class Posting:
     def __init__(self, d_id, frequency, fields=None, positions=None) -> None:
@@ -40,10 +47,12 @@ class Posting:
         self.positions = positions
 
 if __name__ == "__main__":
-    documents = get_documents("/Users/shika/Downloads/DEV", False)
-    index = build_index(documents)
-    pickle_storing.pickle_data(index, "index_data.pickle")
-    pickle_storing.pickle_data(id_to_document, "id_doc_data.pickle")
+    # documents = get_documents("/Users/shika/Downloads/DEV", False)
+    # index = build_index(documents)
+    # pickle_storing.pickle_data(index, "index_data.pickle")
+    # pickle_storing.pickle_data(id_to_document, "id_doc_data.pickle")
+
+
     # print(pickle_storing.get_pickle_file_size("pickled_data.pickle"))
     # count = 0
     # for k, v in index.items():
@@ -52,3 +61,4 @@ if __name__ == "__main__":
     #             print(f"Token: {k}, Doc_ID: {p.d_id}, Frequency: {p.frequency}, Fields: {p.fields}")
     #     count += 1
     
+    get_stats()
