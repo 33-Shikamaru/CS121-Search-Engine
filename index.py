@@ -47,11 +47,12 @@ class Posting:
         self.positions = positions
 
 if __name__ == "__main__":
-    # documents = get_documents("/Users/shika/Downloads/DEV", False)
-    # index = build_index(documents)
-    # pickle_storing.pickle_data(index, "index_data.pickle")
-    # pickle_storing.pickle_data(id_to_document, "id_doc_data.pickle")
-
+    documents = get_documents("/Users/shika/Downloads/DEV", True)
+    index = build_index(documents)
+    pickle_storing.pickle_data(index, "index_data.pickle")
+    pickle_storing.pickle_data(id_to_document, "id_doc_data.pickle")
+    get_stats()
+    print("END")
 
     # print(pickle_storing.get_pickle_file_size("pickled_data.pickle"))
     # count = 0
@@ -61,4 +62,4 @@ if __name__ == "__main__":
     #             print(f"Token: {k}, Doc_ID: {p.d_id}, Frequency: {p.frequency}, Fields: {p.fields}")
     #     count += 1
     
-    get_stats()
+    # get_stats()
