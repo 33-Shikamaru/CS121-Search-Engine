@@ -2,6 +2,7 @@ import os
 from parse import parse_document, compute_token_frequencies
 import stemming
 from important_text import get_tokens_with_tags, get_text_from_json
+import pickle_storing
 
 id_to_document = dict()
 
@@ -39,12 +40,15 @@ class Posting:
         self.positions = positions
 
 if __name__ == "__main__":
-    documents = get_documents("/Users/einargatchalian/Desktop/CS121/Assignment3/DEV", False)
+    documents = get_documents("/Users/shika/Downloads/DEV", False)
     index = build_index(documents)
-    count = 0
-    for k, v in index.items():
-        if count < 10:
-            for p in v:
-                print(f"Token: {k}, Doc_ID: {p.d_id}, Frequency: {p.frequency}, Fields: {p.fields}")
-        count += 1
+    pickle_storing.pickle_data(index, "index_data.pickle")
+    pickle_storing.pickle_data(id_to_document, "id_doc_data.pickle")
+    # print(pickle_storing.get_pickle_file_size("pickled_data.pickle"))
+    # count = 0
+    # for k, v in index.items():
+    #     if count < 10:
+    #         for p in v:
+    #             print(f"Token: {k}, Doc_ID: {p.d_id}, Frequency: {p.frequency}, Fields: {p.fields}")
+    #     count += 1
     
