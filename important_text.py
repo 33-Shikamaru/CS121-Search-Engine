@@ -51,6 +51,11 @@ def get_tokens_with_tags(element):
     #             for token in tokens:
     #                 yield token, element.name
 
+def get_tokens_without_tags(element):
+    if element.get_text().strip():
+        return parse_document(element.get_text().strip())
+    else:
+        return []
 
 def print_tokens_and_tags(token_tags) -> None:
     for token,tag in token_tags:

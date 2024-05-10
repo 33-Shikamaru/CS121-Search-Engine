@@ -1,7 +1,7 @@
 import os
-from parse import parse_document, compute_token_frequencies
+from parse import parse_document, compute_token_frequencies, compute_token_frequencies2
 import stemming
-from important_text import get_tokens_with_tags, get_text_from_json
+from important_text import get_tokens_with_tags, get_text_from_json, get_tokens_without_tags
 import pickle_storing
 
 id_to_document = dict()
@@ -18,6 +18,22 @@ def build_index(documents):
             if k not in index:
                 index[k] = []
             index[k].append(Posting(n, v[0], v[1]))
+        print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
+    return index
+
+def build_index2(documents):
+    index = dict()
+    for n, d in enumerate(documents, 1):
+        id_to_document[n] = d 
+        text = get_text_from_json(d)
+        tokens = get_tokens_without_tags(text)
+        stemmed_tokens = stemming.porter2_stemming_tokens(tokens)
+        token_frequencies = compute_token_frequencies2(stemmed_tokens)
+        for k, v in token_frequencies.items():
+            if k not in index:
+                index[k] = []
+            index[k].append(Posting(n, v))
+        print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
     return index
 
 def get_documents(folder_path, flag = True, file_count = 10):
@@ -48,9 +64,9 @@ class Posting:
 
 if __name__ == "__main__":
     # documents = get_documents("/Users/einargatchalian/Desktop/CS121/Assignment3/DEV", False) # For Pookiebear
-    documents = get_documents("/Users/shika/Downloads/DEV", True) # For Jeff
+    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/Assignment3/DEV", False) # For Jeff
     
-    index = build_index(documents)
+    index = build_index2(documents)
     pickle_storing.pickle_data(index, "index_data.pickle")
     pickle_storing.pickle_data(id_to_document, "id_doc_data.pickle")
     

@@ -1,8 +1,9 @@
 import re
 from nltk.stem import WordNetLemmatizer, SnowballStemmer, LancasterStemmer
-
+from porter2stemmer import Porter2Stemmer
 stemmer1 = SnowballStemmer('english')
 stemmer2 = LancasterStemmer()
+stemmer3 = Porter2Stemmer()
 # stemmer3 = WordNetLemmatizer()
 
 def hybrid_stemming(token, length_thershold = 10):
@@ -16,6 +17,8 @@ def hybrid_stemming(token, length_thershold = 10):
         return (stemmer2.stem(word), tag)
         
         
+def porter2_stemming_tokens(tokens):
+    return [stemmer3.stem(token) for token in tokens]
 
 def hybird_stemming_tokens(tokens):
     return [hybrid_stemming(token) for token in tokens]
