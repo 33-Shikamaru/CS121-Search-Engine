@@ -47,14 +47,15 @@ class Posting:
         self.positions = positions
 
 if __name__ == "__main__":
-    documents = get_documents("/Users/shika/Downloads/DEV", True)
+    documents = get_documents("/Users/einargatchalian/Desktop/CS121/Assignment3/DEV", False)
+    
     index = build_index(documents)
     pickle_storing.pickle_data(index, "index_data.pickle")
     pickle_storing.pickle_data(id_to_document, "id_doc_data.pickle")
+    
     get_stats()
     print("END")
 
-    # print(pickle_storing.get_pickle_file_size("pickled_data.pickle"))
     # count = 0
     # for k, v in index.items():
     #     if count < 10:

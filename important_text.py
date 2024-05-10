@@ -22,29 +22,34 @@ def get_token_count(list) -> dict:
         
 
 def get_tokens_with_tags(element):
+    for tag in element.find_all():
+        if tag.get_text().strip():
+            tokens = parse_document(tag.get_text().strip())
+            for token in tokens:
+                yield token, tag.name
     # print(element.find_all('b'))
     # print(element.find_all(["strong", "strong class=\{}"]))
     # bold = [element.find_all(["strong", 'b'])]
     # if x in bold:
     #     print(x)
-    if hasattr(element, 'children'):
-        for child in element.children:
-            if child.name:
-                yield from get_tokens_with_tags(child)
+    # if hasattr(element, 'children'):
+    #     for child in element.children:
+    #         if child.name:
+    #             yield from get_tokens_with_tags(child)
 
-            # elif child.find_all():
+    #         # elif child.find_all():
 
-            #     if child.get_text().strip():
-            #         tokens = parse_document(child.get_text().strip())
-            #         for token in tokens:
-            #             yield token, element.name
+    #         #     if child.get_text().strip():
+    #         #         tokens = parse_document(child.get_text().strip())
+    #         #         for token in tokens:
+    #         #             yield token, element.name
                 
-            #     yield from get_tokens_with_tags(child.find_all())
+    #         #     yield from get_tokens_with_tags(child.find_all())
                 
-            elif child.get_text().strip():
-                tokens = parse_document(child.get_text().strip())
-                for token in tokens:
-                    yield token, element.name
+    #         elif child.get_text().strip():
+    #             tokens = parse_document(child.get_text().strip())
+    #             for token in tokens:
+    #                 yield token, element.name
 
 
 def print_tokens_and_tags(token_tags) -> None:
