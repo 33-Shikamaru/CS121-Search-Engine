@@ -37,7 +37,7 @@ def get_stats():
 
     print("Number of Indexed Documents:", len(p2))
     print("Number of Unique Words:", len(p1))
-    print("Size of Index:", pickle_storing.get_pickle_file_size("index_data.pickle"))
+    print("Size of Index (in Kilobytes):", pickle_storing.get_pickle_file_size("index_data.pickle"))
 
 class Posting:
     def __init__(self, d_id, frequency, fields=None, positions=None) -> None:
@@ -47,7 +47,8 @@ class Posting:
         self.positions = positions
 
 if __name__ == "__main__":
-    documents = get_documents("/Users/einargatchalian/Desktop/CS121/Assignment3/DEV", False)
+    # documents = get_documents("/Users/einargatchalian/Desktop/CS121/Assignment3/DEV", False) # For Pookiebear
+    documents = get_documents("/Users/shika/Downloads/DEV", True) # For Jeff
     
     index = build_index(documents)
     pickle_storing.pickle_data(index, "index_data.pickle")

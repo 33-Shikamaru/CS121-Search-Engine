@@ -37,4 +37,4 @@ def load_pickled_data(filename):
 
 
 def get_pickle_file_size(filename):
-    return os.path.getsize(filename)
+    return os.path.getsize(filename) / 1000
