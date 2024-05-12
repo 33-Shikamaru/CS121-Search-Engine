@@ -6,18 +6,35 @@ import pickle_storing
 
 id_to_document = dict()
 
+class Posting:
+    def __init__(self, d_id, frequency, fields=None, positions=None) -> None:
+        self.d_id = d_id
+        self.frequency = frequency  
+        self.fields = fields
+        self.positions = positions
+
+class PostingList:
+    def __init__(self) -> None:
+        self.postings = []
+    
+    def add(self, post: Posting):
+        self.postings.append(post)
+    
+    def get(self):
+        return self.postings
+    
 def build_index(documents):
     index = dict()
     for n, d in enumerate(documents, 1):
         id_to_document[n] = d 
         text = get_text_from_json(d)
         tokens = get_tokens_with_tags(text)
-        stemmed_tokens = stemming.hybird_stemming_tokens(tokens)
+        stemmed_tokens = stemming.porter2_stemming_tokens(tokens)
         token_frequencies = compute_token_frequencies(stemmed_tokens)
         for k, v in token_frequencies.items():
             if k not in index:
-                index[k] = []
-            index[k].append(Posting(n, v[0], v[1]))
+                index[k] = PostingList()
+            index[k].add(Posting(n, v[0], v[1], v[2]))
         print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
     return index
 
@@ -31,7 +48,7 @@ def build_index2(documents):
         token_frequencies = compute_token_frequencies2(stemmed_tokens)
         for k, v in token_frequencies.items():
             if k not in index:
-                index[k] = []
+                index[k] = PostingList
             index[k].append(Posting(n, v))
         print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
     return index
@@ -55,22 +72,44 @@ def get_stats():
     print("Number of Unique Words:", len(p1))
     print("Size of Index (in Kilobytes):", pickle_storing.get_pickle_file_size("index_data.pickle"))
 
-class Posting:
-    def __init__(self, d_id, frequency, fields=None, positions=None) -> None:
-        self.d_id = d_id
-        self.frequency = frequency  
-        self.fields = fields
-        self.positions = positions
+def save_index(index:dict[str, PostingList]):
+    with open("index.txt", "a+") as f:
+        f.seek(0)
+        f.truncate()
+        
+        if not os.path.exists("index_folder"):
+            os.mkdir("index_folder")
+        
+        for token, posting_list in index.items():
+            token_path = os.path.join("index_folder", token)
+            
+            if not os.path.exists(token_path):
+                os.mkdir(token_path)
+            
+            entry = f"{token}: "
+            for post in posting_list.get():
+                entry += f"{post.d_id} "
+                file_path = os.path.join(token_path, f"{post.d_id}.pickle")
+                pickle_storing.pickle_data(post, file_path)
+
+            entry += "\n"
+            f.write(entry)
+    
+    with open("index_list.txt", "a+") as f:
+        f.seek(0)
+        f.truncate()
+        for k, v in id_to_document.items():
+            entry = f"{k}: {v}\n"
+            f.write(entry)
+
 
 if __name__ == "__main__":
     # documents = get_documents("/Users/einargatchalian/Desktop/CS121/Assignment3/DEV", False) # For Pookiebear
-    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/Assignment3/DEV", False) # For Jeff
+    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/Assignment3/DEV", True) # For Jeff
     
-    index = build_index2(documents)
-    pickle_storing.pickle_data(index, "index_data.pickle")
-    pickle_storing.pickle_data(id_to_document, "id_doc_data.pickle")
+    index = build_index(documents)
+    save_index(index)
     
-    get_stats()
     print("END")
 
     # count = 0

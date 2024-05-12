@@ -22,11 +22,13 @@ def get_token_count(list) -> dict:
         
 
 def get_tokens_with_tags(element):
+    result = []
     for tag in element.find_all():
         if tag.get_text().strip():
             tokens = parse_document(tag.get_text().strip())
             for token in tokens:
-                yield token, tag.name
+                result.append((token, tag.name))
+    return result
     # print(element.find_all('b'))
     # print(element.find_all(["strong", "strong class=\{}"]))
     # bold = [element.find_all(["strong", 'b'])]
