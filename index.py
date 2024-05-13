@@ -3,6 +3,7 @@ from parse import parse_document, compute_token_frequencies, compute_token_frequ
 import stemming
 from important_text import get_tokens_with_tags, get_text_from_json, get_tokens_without_tags
 import pickle_storing
+import query
 
 id_to_document = dict()
 
@@ -105,12 +106,29 @@ def save_index(index:dict[str, PostingList]):
 
 if __name__ == "__main__":
     # documents = get_documents("/Users/einargatchalian/Desktop/CS121/Assignment3/DEV", False) # For Pookiebear
-    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/Assignment3/DEV", True) # For Jeff
+    # documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
     
-    index = build_index(documents)
-    save_index(index)
+    # index = build_index(documents)
+    # save_index(index)
     
-    print("END")
+    # print("END")
+    
+
+    # test_query = "cristina lopes"
+    # test_query = "machine learning"
+    test_query = "ACM"
+    # test_query = "master of software engineering"
+
+    trimmed_query = query.remove_stopwords(test_query)
+    print("After removing stopwords:", trimmed_query)
+
+    result = stemming.porter2_stemming_tokens(trimmed_query) # porter2stemming works kinda
+    print("After stemming query words:", result)
+
+        
+    test_list = query.find_token_index_list("index_folder", result)
+    for x in test_list:
+        print(x)
 
     # count = 0
     # for k, v in index.items():

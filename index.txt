@@ -1,0 +1,3721 @@
+Classes: 1 2 3 4 5 6 7 8 9 10 11 
+The: 1 2 3 4 5 6 7 8 9 10 11 
+Transformative: 1 2 3 4 5 6 7 8 9 10 11 
+Play: 1 2 3 4 5 6 7 8 9 10 11 
+Lab: 1 2 3 4 5 6 7 8 9 10 11 
+at: 1 2 3 4 5 6 7 8 9 10 11 
+UC: 1 2 3 4 5 6 7 8 9 10 11 
+Irvine: 1 2 3 4 5 6 7 8 9 10 11 
+Department: 1 2 3 4 5 6 7 8 9 10 11 
+of: 1 2 3 4 5 6 7 8 9 10 11 
+Informatics: 1 2 3 4 5 6 7 8 9 10 11 
+Toggle: 1 2 3 4 5 6 7 8 9 10 11 
+navigation: 1 2 3 4 5 6 7 8 9 10 11 
+Home: 1 2 3 4 5 6 7 8 9 10 11 
+News: 1 2 3 4 5 6 7 8 9 10 11 
+Events: 1 2 3 4 5 6 7 8 9 10 11 
+Research: 1 2 3 4 5 6 7 8 9 10 11 
+People: 1 2 3 4 5 6 7 8 9 10 11 
+TPL: 1 2 3 4 5 6 7 8 9 10 11 
+Meeting: 1 2 3 4 5 6 7 8 9 10 11 
+Scheduler: 1 2 3 4 5 6 7 8 9 10 11 
+Fall: 1 9 
+2019: 1 
+Winter: 1 3 8 11 
+2020ICS: 1 
+169: 1 
+a: 1 2 3 4 5 6 7 8 9 10 11 
+b: 1 2 3 4 5 6 7 8 9 10 11 
+Computer: 1 2 3 5 8 9 11 
+Game: 1 3 4 5 8 9 10 11 
+Science: 1 3 9 11 
+Capstone: 1 
+Class: 1 3 8 11 
+Undergraduate: 1 
+Project: 1 3 8 11 
+2018: 1 7 8 
+2019ICS: 1 
+2018ICS: 1 
+INF: 1 3 8 11 
+190: 1 8 11 
+295: 1 8 
+AR: 1 8 
+VR: 1 8 
+Theater: 1 8 
+Mixed: 1 9 
+Graduate: 1 3 11 
+2017ICS: 1 
+241: 1 
+Introduction: 1 8 9 
+to: 1 3 4 7 8 9 10 11 
+Ubiquitous: 1 3 9 
+Computing: 1 9 
+Seminar: 1 
+2016: 1 3 7 9 10 
+242: 1 3 8 11 
+and: 1 2 3 4 5 7 8 9 10 11 
+Interaction: 1 8 9 
+Spring: 1 8 11 
+2016ICS: 1 
+163: 1 3 
+Mobile: 1 3 
+Games: 1 3 4 8 9 10 11 
+Design: 1 3 8 9 10 11 
+2016INF: 1 
+Digital: 1 4 7 8 9 10 
+Media: 1 4 9 
+2015INF: 1 
+Special: 1 3 8 9 11 
+Projects: 1 10 11 
+in: 1 2 3 4 5 7 8 9 10 11 
+From: 1 11 
+Concept: 1 8 9 11 
+Pitchable: 1 11 
+Prototype: 1 11 
+Theme: 1 2 3 4 5 6 7 8 9 10 11 
+by: 1 2 3 4 5 6 7 8 9 10 11 
+Themeegg: 1 2 3 4 5 6 7 8 9 10 11 
+window: 1 2 3 4 5 6 7 8 9 10 11 
+wpemojiSettings: 1 2 3 4 5 6 7 8 9 10 11 
+baseUrl: 1 2 3 4 5 6 7 8 9 10 11 
+https: 1 2 3 4 5 6 7 8 9 10 11 
+s: 1 2 3 4 5 6 7 8 9 10 11 
+w: 1 2 3 4 5 6 7 8 9 10 11 
+org: 1 2 3 4 5 6 7 8 9 10 11 
+images: 1 2 3 4 5 6 7 8 9 10 11 
+core: 1 2 3 4 5 6 7 8 9 10 11 
+emoji: 1 2 3 4 5 6 7 8 9 10 11 
+12: 1 2 3 4 5 6 7 8 9 10 11 
+0: 1 2 3 4 5 6 7 8 9 10 11 
+1: 1 2 3 4 5 6 7 8 9 10 11 
+72x72: 1 2 3 4 5 6 7 8 9 10 11 
+ext: 1 2 3 4 5 6 7 8 9 10 11 
+png: 1 2 3 4 5 6 7 8 9 10 11 
+svgUrl: 1 2 3 4 5 6 7 8 9 10 11 
+svg: 1 2 3 4 5 6 7 8 9 10 11 
+svgExt: 1 2 3 4 5 6 7 8 9 10 11 
+source: 1 2 3 4 5 6 7 8 9 10 11 
+concatemoji: 1 2 3 4 5 6 7 8 9 10 11 
+transformativeplay: 1 2 3 4 5 6 7 8 9 10 11 
+ics: 1 2 3 4 5 6 7 8 9 10 11 
+uci: 1 2 3 4 5 6 7 8 9 10 11 
+edu: 1 2 3 4 5 6 7 8 9 10 11 
+wp: 1 2 3 4 5 6 7 8 9 10 11 
+includes: 1 2 3 4 5 6 7 8 9 10 11 
+js: 1 2 3 4 5 6 7 8 9 10 11 
+release: 1 2 3 4 5 6 7 8 9 10 11 
+min: 1 2 3 4 5 6 7 8 9 10 11 
+ver: 1 2 3 4 5 6 7 8 9 10 11 
+5: 1 2 3 4 5 6 7 8 9 10 11 
+2: 1 2 3 4 5 6 7 8 9 10 11 
+3: 1 2 3 4 5 6 7 8 9 10 11 
+function: 1 2 3 4 5 6 7 8 9 10 11 
+c: 1 2 3 4 5 6 7 8 9 10 11 
+d: 1 2 3 4 5 6 7 8 9 10 11 
+var: 1 2 3 4 5 6 7 8 9 10 11 
+String: 1 2 3 4 5 6 7 8 9 10 11 
+fromCharCode: 1 2 3 4 5 6 7 8 9 10 11 
+l: 1 2 3 4 5 6 7 8 9 10 11 
+clearRect: 1 2 3 4 5 6 7 8 9 10 11 
+k: 1 2 3 4 5 6 7 8 9 10 11 
+width: 1 2 3 4 5 6 7 8 9 10 11 
+height: 1 2 3 4 5 6 7 8 9 10 11 
+fillText: 1 2 3 4 5 6 7 8 9 10 11 
+apply: 1 2 3 4 5 6 7 8 9 10 11 
+this: 1 2 3 4 5 6 7 8 9 10 11 
+toDataURL: 1 2 3 4 5 6 7 8 9 10 11 
+e: 1 2 3 4 5 6 7 8 9 10 11 
+return: 1 2 3 4 5 6 7 8 9 10 11 
+if: 1 2 3 4 5 6 7 8 9 10 11 
+switch: 1 2 3 4 5 6 7 8 9 10 11 
+textBaseline: 1 2 3 4 5 6 7 8 9 10 11 
+top: 1 2 3 4 5 6 7 8 9 10 11 
+font: 1 2 3 4 5 6 7 8 9 10 11 
+600: 1 2 3 4 5 6 7 8 9 10 11 
+32px: 1 2 3 4 5 6 7 8 9 10 11 
+Arial: 1 2 3 4 5 6 7 8 9 10 11 
+case: 1 2 3 4 5 6 7 8 9 10 11 
+flag: 1 2 3 4 5 6 7 8 9 10 11 
+55356: 1 2 3 4 5 6 7 8 9 10 11 
+56826: 1 2 3 4 5 6 7 8 9 10 11 
+56819: 1 2 3 4 5 6 7 8 9 10 11 
+8203: 1 2 3 4 5 6 7 8 9 10 11 
+57332: 1 2 3 4 5 6 7 8 9 10 11 
+56128: 1 2 3 4 5 6 7 8 9 10 11 
+56423: 1 2 3 4 5 6 7 8 9 10 11 
+56418: 1 2 3 4 5 6 7 8 9 10 11 
+56421: 1 2 3 4 5 6 7 8 9 10 11 
+56430: 1 2 3 4 5 6 7 8 9 10 11 
+56447: 1 2 3 4 5 6 7 8 9 10 11 
+55357: 1 2 3 4 5 6 7 8 9 10 11 
+56424: 1 2 3 4 5 6 7 8 9 10 11 
+57342: 1 2 3 4 5 6 7 8 9 10 11 
+8205: 1 2 3 4 5 6 7 8 9 10 11 
+55358: 1 2 3 4 5 6 7 8 9 10 11 
+56605: 1 2 3 4 5 6 7 8 9 10 11 
+57340: 1 2 3 4 5 6 7 8 9 10 11 
+f: 1 2 3 4 5 6 7 8 9 10 11 
+createElement: 1 2 3 4 5 6 7 8 9 10 11 
+script: 1 2 3 4 5 6 7 8 9 10 11 
+src: 1 2 3 4 5 6 7 8 9 10 11 
+defer: 1 2 3 4 5 6 7 8 9 10 11 
+type: 1 2 3 4 5 6 7 8 9 10 11 
+text: 1 2 3 4 5 6 7 8 9 10 11 
+javascript: 1 2 3 4 5 6 7 8 9 10 11 
+getElementsByTagName: 1 2 3 4 5 6 7 8 9 10 11 
+head: 1 2 3 4 5 6 7 8 9 10 11 
+appendChild: 1 2 3 4 5 6 7 8 9 10 11 
+g: 1 2 3 4 5 6 7 8 9 10 11 
+h: 1 2 3 4 5 6 7 8 9 10 11 
+i: 1 2 3 4 5 6 7 8 9 10 11 
+j: 1 2 3 4 5 6 7 8 9 10 11 
+canvas: 1 2 3 4 5 6 7 8 9 10 11 
+getContext: 1 2 3 4 5 6 7 8 9 10 11 
+2d: 1 2 3 4 5 6 7 8 9 10 11 
+for: 1 2 3 4 5 6 7 8 9 10 11 
+Array: 1 2 3 4 5 6 7 8 9 10 11 
+supports: 1 2 3 4 5 6 7 8 9 10 11 
+everything: 1 2 3 4 5 6 7 8 9 10 11 
+everythingExceptFlag: 1 2 3 4 5 6 7 8 9 10 11 
+length: 1 2 3 4 5 6 7 8 9 10 11 
+DOMReady: 1 2 3 4 5 6 7 8 9 10 11 
+readyCallback: 1 2 3 4 5 6 7 8 9 10 11 
+addEventListener: 1 2 3 4 5 6 7 8 9 10 11 
+DOMContentLoaded: 1 2 3 4 5 6 7 8 9 10 11 
+load: 1 2 3 4 5 6 7 8 9 10 11 
+attachEvent: 1 2 3 4 5 6 7 8 9 10 11 
+onload: 1 2 3 4 5 6 7 8 9 10 11 
+onreadystatechange: 1 2 3 4 5 6 7 8 9 10 11 
+complete: 1 2 3 4 5 6 7 8 9 10 11 
+readyState: 1 2 3 4 5 6 7 8 9 10 11 
+wpemoji: 1 2 3 4 5 6 7 8 9 10 11 
+twemoji: 1 2 3 4 5 6 7 8 9 10 11 
+document: 1 2 3 4 5 6 7 8 9 10 11 
+img: 1 2 3 4 5 6 7 8 9 10 11 
+smiley: 1 2 3 4 5 6 7 8 9 10 11 
+display: 1 2 3 4 5 6 7 8 9 10 11 
+inline: 1 2 3 4 5 6 7 8 9 10 11 
+important: 1 2 3 4 5 6 7 8 9 10 11 
+border: 1 2 3 4 5 6 7 8 9 10 11 
+none: 1 2 3 4 5 6 7 8 9 10 11 
+box: 1 2 3 4 5 6 7 8 9 10 11 
+shadow: 1 2 3 4 5 6 7 8 9 10 11 
+1em: 1 2 3 4 5 6 7 8 9 10 11 
+margin: 1 2 3 4 5 6 7 8 9 10 11 
+07em: 1 2 3 4 5 6 7 8 9 10 11 
+vertical: 1 2 3 4 5 6 7 8 9 10 11 
+align: 1 2 3 4 5 6 7 8 9 10 11 
+background: 1 2 3 4 5 6 7 8 9 10 11 
+padding: 1 2 3 4 5 6 7 8 9 10 11 
+footer: 1 2 3 4 5 6 7 8 9 10 11 
+191616: 1 2 3 4 5 6 7 8 9 10 11 
+color: 1 2 3 4 5 6 7 8 9 10 11 
+ffffff: 1 2 3 4 5 6 7 8 9 10 11 
+h4: 1 2 3 4 5 6 7 8 9 10 11 
+hover: 1 2 3 4 5 6 7 8 9 10 11 
+b3b3b3: 1 2 3 4 5 6 7 8 9 10 11 
+section: 1 2 3 4 5 6 7 8 9 10 11 
+title: 1 2 3 4 5 6 7 8 9 10 11 
+page: 1 2 3 4 5 6 7 8 9 10 11 
+125px: 1 2 3 4 5 6 7 8 9 10 11 
+bottom: 1 2 3 4 5 6 7 8 9 10 11 
+header: 1 2 3 4 5 6 7 8 9 10 11 
+menu: 1 2 3 4 5 6 7 8 9 10 11 
+wrapper: 1 2 3 4 5 6 7 8 9 10 11 
+fixed: 1 2 3 4 5 6 7 8 9 10 11 
+nav: 1 2 3 4 5 6 7 8 9 10 11 
+ul: 1 2 3 4 5 6 7 8 9 10 11 
+li: 1 2 3 4 5 6 7 8 9 10 11 
+style: 1 2 3 4 5 6 7 8 9 10 11 
+555: 1 2 3 4 5 6 7 8 9 10 11 
+parallax: 1 2 3 4 5 6 7 8 9 10 11 
+bg: 1 2 3 4 5 6 7 8 9 10 11 
+slider: 1 2 3 4 5 6 7 8 9 10 11 
+inner: 1 2 3 4 5 6 7 8 9 10 11 
+before: 1 2 3 4 5 6 7 8 9 10 11 
+opacity: 1 2 3 4 5 6 7 8 9 10 11 
+8: 1 2 3 4 5 6 7 8 9 10 11 
+overlay: 1 2 3 4 5 6 7 8 9 10 11 
+rgba: 1 2 3 4 5 6 7 8 9 10 11 
+fff: 1 2 3 4 5 6 7 8 9 10 11 
+body: 1 2 3 4 5 6 7 8 9 10 11 
+custom: 1 2 3 4 5 6 7 8 9 10 11 
+969696: 1 2 3 4 5 6 7 8 9 10 11 
+image: 1 2 3 4 5 6 7 8 9 10 11 
+url: 1 2 3 4 5 6 7 8 9 10 11 
+content: 1 2 3 4 5 6 7 8 9 10 11 
+uploads: 1 2 3 4 5 6 7 8 9 10 11 
+website: 1 2 3 4 5 6 7 8 9 10 11 
+landing: 1 2 3 4 5 6 7 8 9 10 11 
+jpg: 1 2 3 4 5 6 7 8 9 10 11 
+position: 1 2 3 4 5 6 7 8 9 10 11 
+center: 1 2 3 4 5 6 7 8 9 10 11 
+size: 1 2 3 4 5 6 7 8 9 10 11 
+cover: 1 2 3 4 5 6 7 8 9 10 11 
+repeat: 1 2 3 4 5 6 7 8 9 10 11 
+attachment: 1 2 3 4 5 6 7 8 9 10 11 
+link: 1 2 3 4 5 6 7 8 9 10 11 
+c4e0f5: 1 2 3 4 5 6 7 8 9 10 11 
+visited: 1 2 3 4 5 6 7 8 9 10 11 
+a2c0ec: 1 2 3 4 5 6 7 8 9 10 11 
+007BC3: 1 2 3 4 5 6 7 8 9 10 11 
+p: 1 2 3 4 5 6 7 8 9 10 11 
+CCCCCC: 1 2 3 4 5 6 7 8 9 10 11 
+2020: 1 
+ICS: 1 3 8 
+2017: 1 4 9 10 
+2015: 1 5 9 10 11 
+elementorFrontendConfig: 1 2 3 4 5 7 8 9 10 11 
+environmentMode: 1 2 3 4 5 7 8 9 10 11 
+edit: 1 2 3 4 5 7 8 9 10 11 
+false: 1 2 3 4 5 7 8 9 10 11 
+wpPreview: 1 2 3 4 5 7 8 9 10 11 
+is: 1 2 3 4 5 7 8 9 10 11 
+rtl: 1 2 3 4 5 7 8 9 10 11 
+breakpoints: 1 2 3 4 5 7 8 9 10 11 
+xs: 1 2 3 4 5 7 8 9 10 11 
+sm: 1 2 3 4 5 7 8 9 10 11 
+480: 1 2 3 4 5 7 8 9 10 11 
+md: 1 2 3 4 5 7 8 9 10 11 
+768: 1 2 3 4 5 7 8 9 10 11 
+lg: 1 2 3 4 5 7 8 9 10 11 
+1025: 1 2 3 4 5 7 8 9 10 11 
+xl: 1 2 3 4 5 7 8 9 10 11 
+1440: 1 2 3 4 5 7 8 9 10 11 
+xxl: 1 2 3 4 5 7 8 9 10 11 
+1600: 1 2 3 4 5 7 8 9 10 11 
+version: 1 2 3 4 5 7 8 9 10 11 
+11: 1 2 3 4 5 7 8 9 10 11 
+urls: 1 2 3 4 5 7 8 9 10 11 
+assets: 1 2 3 4 5 7 8 9 10 11 
+plugins: 1 2 3 4 5 7 8 9 10 11 
+elementor: 1 2 3 4 5 7 8 9 10 11 
+settings: 1 2 3 4 5 7 8 9 10 11 
+general: 1 2 3 4 5 7 8 9 10 11 
+global: 1 2 3 4 5 7 8 9 10 11 
+lightbox: 1 2 3 4 5 7 8 9 10 11 
+yes: 1 2 3 4 5 7 8 9 10 11 
+enable: 1 2 3 4 5 7 8 9 10 11 
+editor: 1 2 3 4 5 7 8 9 10 11 
+post: 1 2 3 4 5 7 8 9 10 11 
+id: 1 2 3 4 5 7 8 9 10 11 
+67: 1 
+excerpt: 1 2 3 4 5 7 8 9 10 11 
+Juliet: 2 
+Norton: 2 
+NortonPhD: 2 
+CandidateDepartment: 2 
+InformaticsDonald: 2 5 
+Bren: 2 5 8 
+School: 2 5 8 
+Information: 2 3 5 8 9 
+SciencesUniversity: 2 5 
+California: 2 4 5 9 
+PhD: 2 9 10 11 
+student: 2 3 8 11 
+researching: 2 11 
+the: 2 3 4 5 7 8 9 10 11 
+intersection: 2 8 
+information: 2 3 7 8 11 
+systems: 2 3 4 11 
+grassroots: 2 
+sustainable: 2 
+agriculture: 2 
+Candidate: 2 
+Donald: 2 5 8 
+Sciences: 2 5 8 
+University: 2 4 5 7 
+1719: 2 
+MajorSpring: 3 
+2016Professor: 3 
+Theresa: 3 8 9 11 
+Jean: 3 8 9 11 
+Tanenbaum: 3 4 8 9 11 
+Email: 3 11 
+ttanen: 3 
+eduTeaching: 3 
+Assistant: 3 5 
+Daniel: 3 9 
+GardnerEmail: 3 
+dlgardne: 3 
+eduTu: 3 
+Thur: 3 
+30: 3 4 11 
+50pmLocation: 3 
+SSL: 3 
+270Office: 3 
+Hours: 3 
+By: 3 8 
+appointmentCourse: 3 
+Website: 3 8 
+classes: 3 11 
+mobile: 3 
+ubiquitous: 3 
+games: 3 4 5 8 9 10 11 
+Catalog: 3 
+Description: 3 8 11 
+technology: 3 7 8 9 
+including: 3 4 7 8 11 
+mixed: 3 
+reality: 3 8 9 
+gaming: 3 
+urban: 3 
+locative: 3 
+media: 3 8 11 
+Case: 3 8 9 10 
+studies: 3 11 
+significant: 3 
+Uses: 3 
+limitations: 3 
+location: 3 8 
+based: 3 8 9 11 
+technologies: 3 8 
+Infrastructures: 3 
+their: 3 4 8 11 
+relationships: 3 
+gameplay: 3 
+design: 3 4 5 8 9 10 11 
+Course: 3 8 11 
+Objectives: 3 
+PhilosophyThis: 3 
+class: 3 8 11 
+will: 3 4 8 11 
+combine: 3 
+game: 3 4 5 8 9 11 
+playing: 3 
+introduce: 3 11 
+you: 3 4 8 11 
+challenges: 3 4 11 
+opportunities: 3 8 11 
+that: 3 4 7 8 9 10 11 
+currently: 3 7 
+exist: 3 
+within: 3 5 8 9 11 
+space: 3 8 11 
+We: 3 8 10 11 
+be: 3 4 8 10 11 
+many: 3 8 11 
+classic: 3 
+both: 3 4 8 
+digital: 3 7 8 9 11 
+analog: 3 
+designing: 3 4 9 
+implementing: 3 
+testing: 3 4 11 
+our: 3 4 7 8 9 11 
+own: 3 4 8 11 
+new: 3 4 8 11 
+end: 3 8 11 
+should: 3 8 9 11 
+able: 3 11 
+Discuss: 3 8 
+history: 3 9 
+understand: 3 
+how: 3 5 8 10 11 
+situate: 3 
+contemporary: 3 
+context: 3 
+identifying: 3 
+key: 3 8 
+influences: 3 
+on: 3 4 5 7 8 9 10 11 
+current: 3 7 8 
+state: 3 8 11 
+Understand: 3 
+concepts: 3 
+such: 3 8 11 
+as: 3 4 5 8 9 10 11 
+time: 3 8 11 
+synchronicity: 3 
+public: 3 8 9 
+private: 3 8 
+play: 3 4 5 8 9 10 11 
+place: 3 8 
+movement: 3 
+mobility: 3 
+identify: 3 
+differences: 3 
+between: 3 5 
+pervasive: 3 
+vs: 3 8 
+non: 3 
+Develop: 3 
+familiarity: 3 
+with: 3 4 7 8 9 10 11 
+support: 3 
+development: 3 8 11 
+advantages: 3 
+major: 3 8 11 
+facing: 3 
+developers: 3 8 11 
+possible: 3 8 11 
+futures: 3 9 
+these: 3 5 8 11 
+In: 3 4 7 8 9 11 
+small: 3 11 
+group: 3 4 8 11 
+4: 3 4 8 9 11 
+6: 3 8 9 11 
+people: 3 8 11 
+test: 3 11 
+deploy: 3 
+takes: 3 
+advantage: 3 
+specific: 3 8 11 
+unique: 3 8 11 
+affordances: 3 
+UCI: 3 4 8 10 11 
+campus: 3 8 11 
+Document: 3 8 
+describe: 3 
+your: 3 4 8 11 
+or: 3 4 8 11 
+spatial: 3 
+order: 3 4 8 11 
+communicate: 3 11 
+preserve: 3 
+experience: 3 4 8 9 11 
+who: 3 8 11 
+are: 3 4 5 8 10 11 
+unable: 3 
+it: 3 4 8 11 
+themselves: 3 
+This: 3 4 8 11 
+not: 3 4 8 11 
+going: 3 8 11 
+about: 3 4 8 9 11 
+creating: 3 10 11 
+phones: 3 
+tablets: 3 
+made: 3 8 
+may: 3 4 8 11 
+well: 3 4 8 11 
+involve: 3 
+Android: 3 
+iOS: 3 
+but: 3 8 11 
+interested: 3 5 
+making: 3 4 8 9 11 
+Flappy: 3 
+Bird: 3 
+Angry: 3 
+Birds: 3 
+any: 3 4 8 11 
+other: 3 4 8 11 
+bird: 3 
+related: 3 8 11 
+played: 3 11 
+device: 3 
+wrong: 3 
+Some: 3 
+programmers: 3 11 
+Others: 3 
+I: 3 8 9 11 
+am: 3 8 
+programmer: 3 
+so: 3 8 11 
+evaluating: 3 
+code: 3 11 
+understanding: 3 
+sophistication: 3 
+which: 3 7 8 11 
+integrate: 3 
+them: 3 8 11 
+into: 3 8 11 
+designs: 3 11 
+overall: 3 
+create: 3 4 8 
+LogisticsCourse: 3 8 
+WebsiteI: 3 
+syllabus: 3 8 
+assignments: 3 8 11 
+along: 3 8 11 
+reading: 3 9 11 
+quizzes: 3 
+online: 3 8 11 
+resources: 3 8 
+If: 3 8 11 
+we: 3 8 9 10 11 
+make: 3 8 11 
+changes: 3 
+structure: 3 
+deliverables: 3 8 
+reflected: 3 
+there: 3 8 9 11 
+disagreement: 3 
+printed: 3 
+considered: 3 8 
+authoritative: 3 
+up: 3 4 8 11 
+date: 3 8 
+reference: 3 
+EquipmentEvery: 3 
+need: 3 4 8 11 
+access: 3 8 11 
+computer: 3 7 11 
+GPS: 3 
+enabled: 3 
+ideally: 3 
+smartphone: 3 
+less: 3 
+than: 3 8 11 
+years: 3 
+old: 3 
+Internet: 3 11 
+AccessAll: 3 
+students: 3 4 8 11 
+internet: 3 
+submit: 3 8 11 
+Assignments: 3 8 11 
+Grading: 3 8 11 
+ScheduleCourse: 3 
+StructureWe: 3 8 
+meet: 3 4 8 
+twice: 3 
+week: 3 8 11 
+first: 3 8 9 11 
+usually: 3 8 
+some: 3 8 11 
+combination: 3 
+discussion: 3 11 
+lecture: 3 8 
+while: 3 
+second: 3 
+sort: 3 
+activity: 3 
+work: 3 4 7 8 11 
+projects: 3 8 11 
+receive: 3 8 11 
+feedback: 3 4 8 
+Index: 3 
+Cards: 3 
+ParticipationClass: 3 
+attendance: 3 8 11 
+determined: 3 8 11 
+completing: 3 8 11 
+index: 3 8 
+cards: 3 8 
+also: 3 7 8 11 
+means: 3 8 
+me: 3 8 11 
+get: 3 8 11 
+course: 3 8 11 
+For: 3 8 9 11 
+each: 3 8 11 
+please: 3 8 11 
+write: 3 8 11 
+name: 3 8 11 
+card: 3 8 
+ID: 3 8 11 
+comment: 3 8 
+would: 3 8 
+like: 3 8 11 
+an: 3 4 5 7 8 9 11 
+anonymous: 3 8 
+take: 3 4 8 11 
+extra: 3 8 11 
+don: 3 8 
+t: 3 8 
+put: 3 8 11 
+Collecting: 3 
+way: 3 4 8 11 
+useful: 3 
+different: 3 8 11 
+input: 3 
+It: 3 8 11 
+helps: 3 8 
+track: 3 8 
+material: 3 8 11 
+something: 3 8 11 
+writing: 3 
+things: 3 8 
+out: 3 8 11 
+paper: 3 8 11 
+causes: 3 
+say: 3 
+they: 3 4 8 11 
+system: 3 4 
+Readings: 3 8 11 
+Quizzes: 3 
+main: 3 
+textbook: 3 
+Pervasive: 3 9 10 
+Experiences: 3 9 
+Boundary: 3 
+Between: 3 
+Life: 3 8 
+Markus: 3 
+Montola: 3 
+Jakko: 3 
+Sternos: 3 
+Annika: 3 
+Waern: 3 
+Additional: 3 8 
+readings: 3 8 11 
+assigned: 3 11 
+periodically: 3 8 
+include: 3 
+texts: 3 
+videos: 3 
+Most: 3 
+have: 3 4 8 11 
+quiz: 3 
+associated: 3 
+EEE: 3 11 
+There: 3 8 11 
+10: 3 8 9 11 
+worth: 3 
+grade: 3 8 11 
+total: 3 
+20: 3 9 11 
+Assignment: 3 
+Historical: 3 
+AnalysisAssignment: 3 
+short: 3 11 
+individual: 3 8 11 
+assignment: 3 8 11 
+where: 3 7 8 11 
+analyze: 3 8 
+its: 3 
+historical: 3 5 
+details: 3 8 11 
+circulated: 3 
+when: 3 8 11 
+Geocaching: 3 
+JournalAssignment: 3 
+project: 3 8 11 
+require: 3 8 11 
+discover: 3 
+local: 3 8 
+geocaches: 3 
+Final: 3 8 11 
+Implement: 3 
+GameFor: 3 
+final: 3 8 11 
+implement: 3 
+must: 3 4 8 11 
+incorporate: 3 8 
+aspect: 3 
+surroundings: 3 
+meaningful: 3 8 
+Grade: 3 11 
+Breakdown: 3 
+RubricIndex: 3 
+points: 3 8 
+x: 3 
+Look: 3 
+Just: 3 
+showing: 3 
+difference: 3 11 
+entire: 3 11 
+letter: 3 8 11 
+Analysis: 3 8 
+15: 3 4 8 9 11 
+Points: 3 
+point: 3 8 11 
+credit: 3 8 11 
+Journal: 3 9 10 
+40: 3 
+see: 3 8 
+breakdown: 3 
+below: 3 8 
+PointsPreliminary: 3 
+Documentation: 3 8 11 
+pointsFinal: 3 
+Implementation: 3 
+Total: 3 
+available: 3 8 11 
+100: 3 8 11 
+Due: 3 8 11 
+situated: 3 9 
+nature: 3 11 
+cases: 3 8 11 
+only: 3 8 9 11 
+know: 3 8 11 
+what: 3 4 8 11 
+did: 3 8 
+through: 3 4 8 9 10 11 
+documentation: 3 8 11 
+Therefore: 3 
+best: 3 8 11 
+interest: 3 4 7 
+comprehensive: 3 
+much: 3 
+Extra: 3 11 
+Credit: 3 11 
+several: 3 8 
+Master: 3 11 
+AssassinsWe: 3 
+Assassin: 3 
+could: 3 4 8 
+conceivably: 3 
+last: 3 
+quarter: 3 8 11 
+clever: 3 
+At: 3 8 11 
+ranking: 3 
+assassin: 3 
+few: 3 
+follows: 3 8 
+pointsExpert: 3 
+Assassins: 3 
+pointsHonorable: 3 
+pointsAssassins: 3 
+Training: 3 
+31: 3 9 
+70: 3 
+pointDishonorable: 3 
+cheat: 3 
+do: 3 8 11 
+participate: 3 4 11 
+no: 3 8 9 11 
+unlikely: 3 
+master: 3 
+victorious: 3 
+Ninja: 3 8 
+Slap: 3 8 
+used: 3 8 11 
+determine: 3 
+rankings: 3 
+surviving: 3 
+assassins: 3 
+Rankings: 3 
+Masters: 3 
+FutureIn: 3 
+earn: 3 
+single: 3 8 
+proposing: 3 
+convincing: 3 
+future: 3 8 
+scenario: 3 
+evolves: 3 
+from: 3 4 5 8 10 11 
+trajectory: 3 
+outlined: 3 
+rest: 3 
+submission: 3 
+You: 3 4 8 11 
+use: 3 4 8 9 10 11 
+more: 3 8 11 
+200: 3 
+words: 3 8 11 
+MastersTo: 3 
+cache: 3 
+geocaching: 3 
+com: 3 4 8 11 
+full: 3 4 11 
+gets: 3 8 
+approved: 3 
+award: 3 11 
+team: 3 4 8 11 
+offer: 3 
+good: 3 11 
+once: 3 8 
+additional: 3 4 8 11 
+caches: 3 
+yield: 3 
+certainly: 3 
+difficult: 3 4 
+approval: 3 
+process: 3 4 8 
+m: 3 
+certain: 3 8 
+likely: 3 
+accepted: 3 11 
+might: 3 8 11 
+easy: 3 
+virtually: 3 
+impossible: 3 
+That: 3 8 11 
+why: 3 8 9 
+SubmissionIndividual: 3 
+written: 3 7 8 11 
+submitted: 3 11 
+via: 3 4 11 
+turnitin: 3 
+Group: 3 11 
+uploaded: 3 
+Google: 3 7 
+Drive: 3 
+folder: 3 
+completed: 3 8 11 
+ScheduleThis: 3 
+day: 3 8 
+change: 3 8 9 
+refer: 3 8 11 
+schedule: 3 8 
+Rules: 3 
+Target: 3 
+assignmentsCourse: 3 
+ScheduleDayTopicReadings: 3 
+DueIn: 3 
+ActivitiesDeliverablesWeek: 3 
+1Tuesday: 3 
+03: 3 
+29Course: 3 
+overview: 3 
+Welcomesnone: 3 
+Thursday: 3 
+31Games: 3 
+Persuasive: 3 
+GamesPG: 3 
+A: 3 7 8 9 10 11 
+Chapter: 3 11 
+Quiz: 3 
+1Week: 3 
+2Tuesday: 3 
+04: 3 
+5Types: 3 
+B: 3 8 9 
+2Thursday: 3 
+07Pervasive: 3 
+Film: 3 8 
+Festival: 3 
+Week: 3 8 11 
+3Tuesday: 3 
+12History: 3 
+C: 3 9 10 
+3Assign: 3 
+AnalysisQuiz: 3 
+3Thursday: 3 
+14Pervasive: 3 
+Check: 3 8 
+Righteous: 3 
+Kills: 3 
+4Tuesday: 3 
+19Campus: 3 
+Resource: 3 
+Team: 3 8 11 
+BuildingWalk: 3 
+ChalkAssign: 3 
+JournalQuiz: 3 
+4Thursday: 3 
+21: 3 9 
+Designing: 3 9 
+SpacePG: 3 
+D: 3 9 
+4Assign: 3 
+ProjectHistorical: 3 
+5Tuesday: 3 
+26Designing: 3 
+TimePG: 3 
+E: 3 9 
+LARP: 3 
+PrepQuiz: 3 
+5Thursday: 3 
+28Final: 3 
+Think: 3 8 
+Tank: 3 
+Mini: 3 
+proposal: 3 9 
+jamAssassin: 3 
+DueWeek: 3 
+6Tuesday: 3 
+05: 3 
+03Designing: 3 
+Social: 3 9 
+ExpansionPG: 3 
+F: 3 9 
+6Thursday: 3 
+05LARP: 3 
+Day: 3 8 
+LARPDesign: 3 
+7Tuesday: 3 
+10Josh: 3 
+CHI: 3 8 9 
+Dan: 3 
+check: 3 8 11 
+ins: 3 8 11 
+teams: 3 4 8 11 
+Proposal: 3 
+PresentationsQuiz: 3 
+7Thursday: 3 
+12Josh: 3 
+PresentationsAssassin: 3 
+8Tuesday: 3 
+17Pervasive: 3 
+StrategiesPG: 3 
+G: 3 9 
+7: 3 8 11 
+8Thursday: 3 
+19How: 3 
+Movies: 3 
+storyboards: 3 
+photo: 3 
+journals: 3 
+9Tuesday: 3 
+24Information: 3 
+Technology: 3 7 9 10 11 
+H: 3 9 
+9Thursday: 3 
+26Zombie: 3 
+Apocalypse: 3 9 
+Version: 3 
+Zombie: 3 9 
+Playtest: 3 4 
+1Preliminary: 3 
+dueWeek: 3 
+10Tuesday: 3 
+31Zombie: 3 
+GamePG: 3 
+9: 3 8 9 11 
+Collective: 3 
+Re: 3 
+designQuiz: 3 
+10Thursday: 3 
+06: 3 
+02Zombie: 3 
+notices: 3 
+Finals: 3 8 11 
+WeekTuesday: 3 
+June: 3 8 9 11 
+7th: 3 8 
+8pmFinal: 3 
+Presentations: 3 11 
+Teams: 3 4 8 11 
+present: 3 8 
+playable: 3 11 
+Important: 3 8 11 
+Policies: 3 8 11 
+ResourcesAcademic: 3 8 
+HonestyPlease: 3 8 
+read: 3 8 11 
+heed: 3 8 11 
+following: 3 8 11 
+regarding: 3 8 11 
+academic: 3 8 11 
+dishonesty: 3 8 11 
+instructor: 3 8 11 
+cannot: 3 8 11 
+tolerate: 3 8 11 
+Student: 3 7 8 11 
+Handbook: 3 8 11 
+policy: 3 8 11 
+honesty: 3 8 11 
+resides: 3 8 
+here: 3 8 11 
+http: 3 8 11 
+penalty: 3 8 11 
+plagiarism: 3 8 11 
+minimum: 3 8 11 
+reported: 3 8 11 
+Associate: 3 8 11 
+Dean: 3 8 11 
+office: 3 8 11 
+Particularly: 3 8 11 
+flagrant: 3 8 11 
+severe: 3 8 11 
+punishment: 3 8 11 
+notably: 3 8 11 
+failing: 3 8 11 
+What: 3 8 9 11 
+cheating: 3 8 11 
+Supplying: 3 8 11 
+using: 3 8 9 11 
+answers: 3 8 11 
+Providing: 3 8 11 
+accepting: 3 8 11 
+assistance: 3 8 11 
+examinations: 3 8 11 
+Faking: 3 8 11 
+data: 3 8 9 11 
+results: 3 8 11 
+Interfering: 3 8 11 
+someone: 3 8 11 
+else: 3 8 11 
+Stealing: 3 8 11 
+examination: 3 4 8 11 
+solution: 3 8 11 
+teacher: 3 8 11 
+Copying: 3 8 11 
+without: 3 8 11 
+proper: 3 8 11 
+acknowledgment: 3 8 11 
+Buying: 3 8 11 
+research: 3 5 7 8 11 
+service: 3 8 11 
+term: 3 8 11 
+mill: 3 8 11 
+Turning: 3 8 11 
+another: 3 8 11 
+knowledge: 3 8 11 
+materials: 3 4 8 11 
+supplying: 3 8 11 
+leaving: 3 8 11 
+quotation: 3 8 11 
+marks: 3 8 11 
+Paraphrasing: 3 8 11 
+appropriate: 3 8 11 
+guard: 3 8 11 
+against: 3 8 11 
+all: 3 4 7 8 11 
+times: 3 8 11 
+anything: 3 8 11 
+preparation: 3 8 11 
+consciously: 3 8 11 
+recall: 3 8 11 
+heard: 3 8 11 
+prepared: 3 8 11 
+provide: 3 8 11 
+Generally: 3 8 11 
+ideas: 3 8 11 
+either: 3 8 11 
+quote: 3 8 11 
+person: 3 8 11 
+directly: 3 8 11 
+paraphrase: 3 8 11 
+summarize: 3 8 11 
+let: 3 8 11 
+reader: 3 8 11 
+doing: 3 8 11 
+mustPut: 3 8 
+after: 3 8 11 
+wordsLet: 3 8 
+putting: 3 8 11 
+footnote: 3 8 11 
+endnote: 3 8 11 
+number: 3 8 11 
+least: 3 8 11 
+parentheses: 3 8 11 
+being: 3 8 11 
+taken: 3 8 11 
+fieldwork: 3 8 11 
+same: 3 8 11 
+original: 3 4 8 11 
+summary: 3 8 11 
+severely: 3 8 11 
+shortened: 3 8 11 
+mustIntroduce: 3 8 
+manner: 3 8 11 
+beginning: 3 8 11 
+passage: 3 8 11 
+paraphrased: 3 8 11 
+summarized: 3 8 11 
+can: 3 4 8 10 11 
+tell: 3 8 11 
+idea: 3 8 11 
+stops: 3 8 11 
+beginsState: 3 8 
+arrangement: 3 8 11 
+plagiarize: 3 8 11 
+sentence: 3 8 11 
+patterns: 3 8 11 
+exact: 3 8 11 
+handy: 3 8 11 
+rule: 3 4 8 11 
+stretch: 3 8 11 
+three: 3 8 11 
+those: 3 8 11 
+marksProvide: 3 8 
+citation: 3 8 11 
+done: 3 4 8 11 
+passages: 3 8 11 
+parenthetical: 3 8 11 
+references: 3 8 11 
+provides: 3 8 11 
+author: 3 8 11 
+allows: 3 8 11 
+further: 3 8 11 
+study: 3 8 9 11 
+chart: 3 8 11 
+graph: 3 8 11 
+figure: 3 8 11 
+table: 3 8 11 
+derived: 3 8 11 
+sure: 3 8 11 
+copyright: 3 8 11 
+whether: 3 8 11 
+allowed: 3 8 11 
+example: 3 8 11 
+was: 3 4 7 8 11 
+initially: 3 8 11 
+Gillian: 3 8 9 11 
+Hayes: 3 8 11 
+2013: 3 8 9 10 11 
+although: 3 8 11 
+modifications: 3 8 11 
+additions: 3 8 11 
+my: 3 8 11 
+been: 3 4 8 9 11 
+integrated: 3 5 8 11 
+found: 3 4 8 11 
+www: 3 7 8 11 
+gillianhayes: 3 8 11 
+Inf242w13: 3 8 11 
+Professor: 3 5 8 11 
+disclaimer: 3 8 11 
+has: 3 4 7 8 10 11 
+generously: 3 8 11 
+borrowed: 3 8 11 
+slightly: 3 8 11 
+modified: 3 8 11 
+UTC: 3 8 11 
+Center: 3 4 8 11 
+Advisement: 3 8 11 
+Success: 3 8 11 
+Reference: 3 
+Management: 3 9 11 
+Software: 3 8 
+Oftentimes: 3 
+isn: 3 
+intentional: 3 
+happens: 3 
+because: 3 8 11 
+writer: 3 
+habit: 3 
+overhead: 3 
+citing: 3 
+sources: 3 
+turns: 3 
+burden: 3 
+strongly: 3 8 
+encourage: 3 
+adopt: 3 
+management: 3 8 11 
+already: 3 8 
+one: 3 4 8 11 
+investments: 3 
+undertake: 3 
+reward: 3 
+thousand: 3 
+over: 3 8 11 
+workflow: 3 
+Unless: 3 
+heavily: 3 
+invested: 3 
+platform: 3 11 
+recommend: 3 11 
+Zotero: 3 
+free: 3 8 11 
+works: 3 
+stand: 3 
+alone: 3 
+program: 3 8 11 
+browser: 3 
+plug: 3 
+integrates: 3 
+very: 3 8 11 
+smoothly: 3 
+Word: 3 11 
+great: 3 8 11 
+collaboration: 3 8 11 
+AMAZING: 3 
+scrapers: 3 
+repositories: 3 8 
+ACM: 3 9 
+DL: 3 
+JSTOR: 3 
+Springer: 3 9 
+etc: 3 4 8 11 
+database: 3 
+formats: 3 
+install: 3 
+Did: 3 8 
+mention: 3 
+FREE: 3 
+options: 3 
+Library: 3 
+resource: 3 
+libguides: 3 
+lib: 3 
+php: 3 
+pid: 3 
+19606: 3 
+sid: 3 
+583269: 3 
+AccommodationsIf: 3 8 11 
+disability: 3 8 11 
+physical: 3 8 11 
+learning: 3 8 9 11 
+psychiatric: 3 8 11 
+vision: 3 8 11 
+hearing: 3 8 11 
+think: 3 8 11 
+special: 3 8 11 
+accommodation: 3 8 11 
+Disability: 3 8 11 
+visit: 3 8 11 
+Services: 3 8 11 
+Building: 3 4 8 11 
+313: 3 8 11 
+CA: 3 8 9 11 
+92697: 3 8 11 
+5130: 3 8 11 
+having: 3 8 11 
+difficulty: 3 8 
+reasons: 3 8 11 
+needs: 3 7 8 
+reason: 3 8 
+uncomfortable: 3 8 
+discussing: 3 8 
+surrounding: 3 8 
+given: 3 8 11 
+situation: 3 8 
+disclose: 3 8 
+arrangements: 3 8 
+adjust: 3 8 
+fall: 3 8 
+too: 3 8 
+far: 3 8 
+behind: 3 8 
+always: 3 8 
+trouble: 3 8 
+willing: 3 8 
+reasonable: 3 8 11 
+accommodations: 3 8 
+legitimate: 3 8 
+issue: 3 8 
+problem: 3 8 
+control: 3 8 11 
+come: 3 8 11 
+during: 3 4 8 11 
+finals: 3 8 
+explain: 3 8 
+were: 3 8 11 
+hospital: 3 8 
+weeks: 3 8 11 
+couldn: 3 8 
+question: 3 8 11 
+just: 3 8 
+now: 3 8 
+finding: 3 8 
+Counseling: 3 8 11 
+CenterLikewise: 3 8 
+find: 3 4 8 11 
+personal: 3 4 8 11 
+problems: 3 4 8 11 
+career: 3 8 11 
+indecision: 3 8 11 
+difficulties: 3 8 11 
+adversely: 3 8 11 
+impacting: 3 8 11 
+successful: 3 8 11 
+progress: 3 8 11 
+school: 3 8 11 
+often: 3 8 
+adverse: 3 8 
+effects: 3 8 9 
+mental: 3 8 
+health: 3 8 
+better: 3 4 8 11 
+seek: 3 8 
+help: 3 4 8 10 
+early: 3 8 11 
+allow: 3 8 
+trials: 3 8 
+pursing: 3 8 
+advanced: 3 8 
+degree: 3 8 11 
+cause: 3 8 
+serious: 3 8 9 
+harm: 3 8 
+Philosophy: 3 8 
+Logistics: 3 8 
+Equipment: 3 
+Every: 3 8 
+Access: 3 
+All: 3 8 11 
+Schedule: 3 4 8 11 
+Structure: 3 8 
+Participation: 3 8 
+Rubric: 3 
+Preliminary: 3 8 
+Expert: 3 
+Honorable: 3 
+Dishonorable: 3 
+Future: 3 8 9 10 
+To: 3 11 
+Submission: 3 
+Individual: 3 
+DayTopicReadings: 3 
+ActivitiesDeliverables: 3 
+Topic: 3 
+Activities: 3 8 
+Deliverables: 3 8 
+Tuesday: 3 11 
+29: 3 
+Welcomes: 3 11 
+PG: 3 
+Types: 3 
+07: 3 
+History: 3 
+Assign: 3 
+14: 3 9 11 
+19: 3 
+Campus: 3 
+Walk: 3 
+Chalk: 3 9 10 
+Space: 3 4 
+26: 3 8 9 
+Time: 3 8 
+Prep: 3 
+28: 3 8 9 
+jam: 3 
+Expansion: 3 
+Josh: 3 8 11 
+17: 3 9 
+Strategies: 3 
+How: 3 8 9 11 
+24: 3 9 
+due: 3 11 
+02: 3 
+8pm: 3 
+Resources: 3 8 
+Academic: 3 8 11 
+Honesty: 3 8 11 
+Please: 3 8 11 
+Put: 3 8 
+Let: 3 8 
+Introduce: 3 8 
+begins: 3 8 11 
+State: 3 8 
+Provide: 3 8 
+Accommodations: 3 8 11 
+Likewise: 3 8 11 
+651: 3 
+Board: 4 
+Reclaimed: 4 
+Evoke: 4 8 
+Room: 4 
+2100: 4 8 
+Calit2: 4 8 
+UCI1: 4 
+pm: 4 
+February: 4 8 9 
+27: 4 9 
+2017Game: 4 
+designer: 4 
+Heather: 4 
+Logas: 4 
+coming: 4 
+run: 4 
+innovative: 4 11 
+hands: 4 
+workshop: 4 8 9 
+board: 4 11 
+re: 4 8 11 
+Tess: 4 
+Karen: 4 9 
+gives: 4 8 
+opportunity: 4 11 
+explore: 4 9 11 
+iterative: 4 
+creative: 4 8 11 
+playful: 4 
+simple: 4 
+familiar: 4 
+Candyland: 4 
+imagine: 4 
+set: 4 8 11 
+rules: 4 
+dynamics: 4 11 
+interactions: 4 9 10 
+mechanisms: 4 
+participants: 4 8 
+tasked: 4 
+reclaiming: 4 
+physically: 4 
+mechanically: 4 
+choose: 4 
+two: 4 8 11 
+goals: 4 8 
+party: 4 
+college: 4 
+family: 4 
+night: 4 
+every: 4 8 11 
+member: 4 11 
+enjoy: 4 
+younger: 4 
+kids: 4 
+older: 4 
+adults: 4 
+Copies: 4 
+provided: 4 11 
+basic: 4 8 11 
+art: 4 
+supplies: 4 
+dice: 4 
+blank: 4 
+sheets: 4 
+objects: 4 
+bodies: 4 
+wish: 4 
+remake: 4 
+Iterative: 4 
+playtesting: 4 11 
+encouraged: 4 8 
+guide: 4 11 
+conclude: 4 
+reflection: 4 
+learned: 4 9 
+event: 4 
+sponsored: 4 
+Illuminations: 4 
+primarily: 4 
+aimed: 4 
+undergraduates: 4 8 
+Edit: 4 
+Thank: 4 
+Contact: 4 
+karen: 4 
+tanenbaum: 4 
+gmail: 4 
+questions: 4 8 11 
+ParticipantsThe: 4 
+intended: 4 11 
+undergraduate: 4 8 
+Participants: 4 
+prior: 4 11 
+types: 4 11 
+majors: 4 
+welcome: 4 
+Planned: 4 
+ScheduleWorkshop: 4 
+runs: 4 
+5pm: 4 
+Introductory: 4 
+Remarks: 4 
+Welcome: 4 8 
+introductions: 4 
+creation: 4 11 
+First: 4 8 11 
+taking: 4 
+notes: 4 
+changed: 4 8 
+fit: 4 11 
+Making: 4 9 
+Round: 4 
+attempt: 4 
+add: 4 8 
+modify: 4 
+90: 4 
+minutes: 4 11 
+Break: 4 
+Coffee: 4 
+snacks: 4 
+providedSecond: 4 
+chance: 4 8 11 
+give: 4 8 
+discuss: 4 8 11 
+adapting: 4 
+incorporating: 4 
+60: 4 8 
+Closing: 4 
+Wrap: 4 
+About: 4 
+professionally: 4 
+since: 4 
+2004: 4 
+teaching: 4 
+2008: 4 9 10 
+events: 4 
+2010: 4 9 
+specialized: 4 
+form: 4 8 10 
+expression: 4 
+uses: 4 
+raw: 4 
+collaboratively: 4 
+solo: 4 10 
+excellent: 4 
+manifest: 4 
+careful: 4 
+share: 4 8 
+others: 4 8 
+perfect: 4 
+ideation: 4 
+around: 4 7 8 
+makers: 4 
+workshops: 4 
+created: 4 8 
+meditation: 4 
+business: 4 
+strategy: 4 9 
+founder: 4 7 
+consultancy: 4 
+dedicated: 4 11 
+assisting: 4 
+organizations: 4 
+gain: 4 
+clarity: 4 8 
+though: 4 
+analysis: 4 11 
+She: 4 
+MFA: 4 
+Arts: 4 8 9 
+New: 4 8 9 10 
+Santa: 4 
+Cruz: 4 
+lecturer: 4 
+Playable: 4 
+UCSC: 4 
+her: 4 8 
+twitter: 4 
+systemsleuth: 4 
+Workshop: 4 8 9 10 
+Second: 4 8 9 11 
+726: 4 
+Aaron: 5 9 
+Trammell: 5 9 
+TrammellAssistant: 5 
+ProfessorDepartment: 5 
+assistant: 5 
+professor: 5 
+He: 5 7 11 
+graduated: 5 
+Rutgers: 5 
+Communication: 5 9 
+spent: 5 
+year: 5 8 
+Annenberg: 5 
+USC: 5 
+postdoctoral: 5 
+researcher: 5 
+focused: 5 
+revealing: 5 
+connections: 5 
+United: 5 
+States: 5 
+military: 5 
+industrial: 5 
+complex: 5 
+political: 5 
+social: 5 
+ideology: 5 
+practice: 5 8 9 
+perspectives: 5 9 
+negotiated: 5 
+imaginations: 5 
+players: 5 10 11 
+Editor: 5 
+Chief: 5 
+journal: 5 
+Analog: 5 9 10 
+Studies: 5 9 10 
+Multimedia: 5 
+Sounding: 5 
+Out: 5 
+Homepage: 5 7 
+1641: 5 
+Michael: 7 9 
+Cowling: 7 8 9 
+CowlingSenior: 7 
+Lecturer: 7 
+Educational: 7 
+TechnologyCQUniversity: 7 
+Australia: 7 
+Dr: 7 
+communicator: 7 
+evangelist: 7 
+keen: 7 
+educational: 7 
+science: 7 11 
+education: 7 
+ubiquity: 7 
+acceptance: 7 9 
+Senior: 7 
+CQUniversity: 7 
+he: 7 8 11 
+CREATE: 7 
+focuses: 7 
+collaborative: 7 8 9 11 
+thecreatelab: 7 
+recipient: 7 
+Australian: 7 
+Government: 7 
+Citation: 7 
+Outstanding: 7 
+Contributions: 7 
+Learning: 7 9 
+appointed: 7 
+Advance: 7 
+Queensland: 7 
+Community: 7 
+Champion: 7 
+partner: 7 
+Office: 7 
+Teaching: 7 9 10 
+Innovation: 7 
+Development: 7 8 11 
+grant: 7 
+assessor: 7 
+Awards: 7 
+consulting: 7 
+expert: 7 
+Tertiary: 7 
+Education: 7 9 
+Quality: 7 
+Standards: 7 
+Association: 7 9 
+TEQSA: 7 
+frequent: 7 
+radio: 7 
+newspaper: 7 
+commentator: 7 
+society: 7 
+opinion: 7 
+pieces: 7 8 
+national: 7 
+publications: 7 
+Sydney: 7 
+Morning: 7 
+Herald: 7 
+Melbourne: 7 
+Age: 7 9 
+Brisbane: 7 
+Times: 7 
+Conversation: 7 
+As: 7 11 
+tenant: 7 
+his: 7 8 11 
+lives: 7 11 
+mantra: 7 
+pedagogy: 7 
+believes: 7 
+maintain: 7 8 
+underlying: 7 
+purpose: 7 
+enrich: 7 
+Facebook: 7 
+Twitter: 7 
+Linkedin: 7 
+Scholar: 7 
+Profile: 7 
+1525: 7 
+Syllabus: 8 
+TheaterProfessor: 8 
+InformaticsTim: 8 
+Kashani: 8 
+Apples: 8 
+Oranges: 8 
+ProductionsZach: 8 
+Anderson: 8 
+ProductionsTime: 8 
+Mondays: 8 
+6pmLocation: 8 
+DescriptionThis: 8 
+develop: 8 11 
+experimental: 8 
+theater: 8 10 
+augmented: 8 9 
+virtual: 8 
+These: 8 11 
+developed: 8 11 
+Alum: 8 
+Broadway: 8 
+producer: 8 11 
+director: 8 11 
+Tim: 8 
+designers: 8 11 
+Claire: 8 
+Trevor: 8 
+collaborate: 8 
+professional: 8 11 
+artists: 8 11 
+producers: 8 11 
+mentors: 8 
+intellectual: 8 11 
+property: 8 11 
+originated: 8 
+range: 8 11 
+show: 8 
+immersive: 8 
+endeavors: 8 11 
+storytelling: 8 9 11 
+Similar: 8 
+capstone: 8 
+client: 8 
+interdisciplinary: 8 
+closely: 8 11 
+clients: 8 
+partners: 8 
+launch: 8 11 
+engaging: 8 9 
+performance: 8 
+emerging: 8 
+incorporates: 8 
+blend: 8 
+traditional: 8 
+self: 8 
+motivated: 8 11 
+experiential: 8 
+methodology: 8 
+applied: 8 
+startups: 8 
+application: 8 
+Participating: 8 
+committed: 8 
+quarters: 8 
+looking: 8 11 
+diverse: 8 11 
+bridges: 8 
+specializations: 8 
+arts: 8 10 11 
+upper: 8 
+division: 8 
+graduate: 8 
+maturity: 8 
+responsibility: 8 
+communication: 8 
+skills: 8 11 
+professionalism: 8 
+ethic: 8 
+essential: 8 11 
+success: 8 
+IMPORTANT: 8 
+requires: 8 
+commit: 8 
+working: 8 11 
+owned: 8 
+licensed: 8 11 
+external: 8 11 
+collaborators: 8 
+required: 8 11 
+sign: 8 11 
+agreements: 8 
+condition: 8 
+participation: 8 11 
+hours: 8 11 
+meetings: 8 
+meant: 8 
+us: 8 11 
+prototype: 8 11 
+risks: 8 
+Our: 8 
+expectation: 8 
+bulk: 8 
+occurring: 8 
+outside: 8 
+classroom: 8 11 
+essentially: 8 
+laboratory: 8 
+experiment: 8 
+WebsiteThe: 8 
+posted: 8 
+living: 8 
+update: 8 
+throughout: 8 
+reflect: 8 
+evolution: 8 
+GitHub: 8 
+RepositoriesWe: 8 
+store: 8 
+part: 8 
+setup: 8 
+account: 8 11 
+SlackWe: 8 
+Slack: 8 
+Channel: 8 
+workspace: 8 
+distribute: 8 
+links: 8 
+EvaluationsGrading: 8 
+PhilosophyGrading: 8 
+bit: 8 
+untraditional: 8 
+grading: 8 
+culture: 8 
+groups: 8 
+grad: 8 
+driven: 8 
+factors: 8 
+intrinsically: 8 
+succeed: 8 
+merits: 8 
+stake: 8 
+While: 8 
+milestones: 8 11 
+explicit: 8 
+numeric: 8 
+grades: 8 
+nor: 8 
+tests: 8 
+exams: 8 
+tracking: 8 
+notecards: 8 
+tradition: 8 
+ContractsRather: 8 
+purely: 8 
+running: 8 
+contract: 8 
+model: 8 
+similar: 8 11 
+worked: 8 11 
+most: 8 11 
+worthwhile: 8 
+contracts: 8 
+Each: 8 11 
+paragraphs: 8 
+expectations: 8 
+yourself: 8 
+hope: 8 
+learn: 8 
+accomplish: 8 
+evaluated: 8 
+expect: 8 
+instructional: 8 
+detailed: 8 
+exercise: 8 
+goal: 8 11 
+setting: 8 
+scoping: 8 
+Because: 8 
+vary: 8 
+substantially: 8 
+comments: 8 
+realistic: 8 
+unrealistic: 8 
+ones: 8 
+ask: 8 
+push: 8 11 
+ambitious: 8 11 
+enough: 8 
+scale: 8 
+back: 8 11 
+negotiate: 8 
+mail: 8 
+produce: 8 11 
+Ongoing: 8 9 
+regularly: 8 
+informal: 8 
+chances: 8 
+correct: 8 
+needed: 8 
+revisit: 8 
+ll: 8 11 
+addendum: 8 
+Progress: 8 
+Quarter: 8 
+mid: 8 
+still: 8 
+Moving: 8 
+continue: 8 
+Narrative: 8 9 10 
+EvaluationsAt: 8 
+evaluations: 8 
+Self: 8 11 
+Evaluation: 8 11 
+accomplishments: 8 
+paragraph: 8 
+evaluation: 8 
+hadn: 8 
+anticipated: 8 
+lessons: 8 
+differently: 8 11 
+whole: 8 
+succeeded: 8 
+view: 8 
+failed: 8 
+Faculty: 8 
+review: 8 
+assessment: 8 
+consider: 8 
+believe: 8 
+accomplished: 8 
+saw: 8 
+struggling: 8 
+purposes: 8 11 
+transcript: 8 
+translate: 8 
+qualitative: 8 
+Attendance: 8 
+NotecardsClass: 8 
+collect: 8 
+Related: 8 
+Outside: 8 
+ActivitiesGlobal: 8 
+JamSave: 8 
+January: 8 
+coordinating: 8 
+GGJ: 8 
+fourth: 8 
+row: 8 
+Previous: 8 
+GGJs: 8 
+had: 8 9 11 
+amazing: 8 
+turnouts: 8 
+colleges: 8 
+area: 8 
+companies: 8 
+polish: 8 11 
+open: 8 11 
+environment: 8 
+really: 8 
+sense: 8 10 
+capable: 8 
+Global: 8 
+Jam: 8 
+mandatory: 8 11 
+ScreeningsWe: 8 
+hosting: 8 
+screenings: 8 
+showings: 8 
+King: 8 
+Kong: 8 
+micro: 8 
+film: 8 11 
+festival: 8 
+scheduled: 8 
+ad: 8 
+hoc: 8 
+basis: 8 11 
+optional: 8 11 
+Star: 8 
+Wars: 8 
+Secrets: 8 
+Empire: 8 
+Hyper: 8 
+Reality: 8 9 
+Experience: 8 9 10 
+limited: 8 
+spots: 8 
+field: 8 
+trip: 8 
+Downtown: 8 
+Disney: 8 
+Anaheim: 8 
+determining: 8 11 
+feasible: 8 
+stay: 8 
+tuned: 8 
+Code: 8 
+Conduct: 8 
+CultureWe: 8 
+agree: 8 11 
+My: 8 
+everyone: 8 11 
+act: 8 9 
+constructive: 8 
+inclusive: 8 
+respectful: 8 
+empowered: 8 
+contribute: 8 
+fully: 8 
+Central: 8 
+effective: 8 
+ability: 8 
+critical: 8 11 
+builds: 8 
+abilities: 8 
+colleagues: 8 
+generates: 8 
+Certain: 8 
+behaviors: 8 
+undermine: 8 
+permit: 8 
+abide: 8 
+guidelines: 8 
+maintaining: 8 
+thanks: 8 
+Bonnie: 8 
+Bo: 8 
+Ruberg: 8 
+advice: 8 
+language: 8 
+behavior: 8 9 
+conduct: 8 
+adapted: 8 
+Refrain: 8 
+derogatory: 8 
+negative: 8 
+connotations: 8 
+racial: 8 
+ethnic: 8 
+gender: 8 
+sexual: 8 
+identity: 8 10 
+Also: 8 
+avoid: 8 
+ableist: 8 
+disabilities: 8 
+slurs: 8 
+privilege: 8 
+room: 8 
+speak: 8 
+Instead: 8 
+blanket: 8 
+statements: 8 
+cultures: 8 
+draw: 8 
+Always: 8 
+pronouns: 8 
+names: 8 
+classmates: 8 
+Gender: 8 10 
+she: 8 
+him: 8 
+instructors: 8 
+listed: 8 
+roster: 8 
+notify: 8 
+formal: 8 
+Critiques: 8 
+critiques: 8 11 
+Liz: 8 
+Lerhman: 8 
+Critical: 8 9 
+Response: 8 
+employing: 8 
+effect: 8 
+Sound: 8 
+lies: 8 
+Vinnie: 8 
+Oliveri: 8 
+responsibilities: 8 
+responders: 8 
+twofold: 8 
+bring: 8 
+agenda: 8 
+responding: 8 
+and2: 8 
+desire: 8 
+artist: 8 
+Responders: 8 
+attempting: 8 
+piece: 8 11 
+hard: 8 
+bias: 8 
+honest: 8 
+somewhat: 8 
+motivation: 8 
+meaning: 8 
+creator: 8 11 
+clear: 8 
+intent: 8 
+PROCESS: 8 
+STEPS1: 8 
+Statement: 8 
+Goals: 8 
+AssessmentArtist: 8 
+identifies: 8 
+assesses: 8 
+Emphasize: 8 
+Consider: 8 
+clarify: 8 
+frame: 8 
+responses: 8 
+Affirmation: 8 
+ObservationResponders: 8 
+positive: 8 
+moments: 8 
+affected: 8 
+want: 8 
+hear: 8 
+try: 8 
+palette: 8 
+wide: 8 
+Be: 8 11 
+expansive: 8 
+vocabulary: 8 
+Artist: 8 
+Questions: 8 
+RespondersArtist: 8 
+viewers: 8 
+nothing: 8 
+insignificant: 8 
+clarifies: 8 
+becomes: 8 11 
+dialogue: 8 
+Question: 8 
+ArtistResponders: 8 
+neutral: 8 
+judgmental: 8 
+phrasing: 8 
+step: 8 
+criticisms: 8 
+stated: 8 
+explored: 8 
+fashion: 8 
+Criticisms: 8 
+OpinionsIf: 8 
+criticism: 8 
+express: 8 
+opinions: 8 
+asked: 8 
+permission: 8 
+refuse: 8 
+solving: 8 11 
+techniques: 8 11 
+seem: 8 
+redundant: 8 
+sensitive: 8 
+creates: 8 
+albeit: 8 
+Milestones: 8 
+DeliverablesOur: 8 
+iterate: 8 
+rapidly: 8 
+fail: 8 
+fast: 8 
+Ultimately: 8 
+producing: 8 
+software: 8 11 
+exists: 8 
+theatre: 8 
+figuring: 8 
+looks: 8 11 
+together: 8 11 
+establishing: 8 
+go: 8 
+Right: 8 
+intentionally: 8 
+undefined: 8 
+become: 8 
+shape: 8 11 
+Weekly: 8 
+StandupsWe: 8 
+devote: 8 
+domains: 8 
+revision: 8 
+DocumentationEach: 8 
+responsible: 8 
+documents: 8 
+requirements: 8 11 
+timelines: 8 
+task: 8 
+concept: 8 11 
+suitable: 8 
+MaterialsFor: 8 
+moving: 8 11 
+exploration: 8 
+phase: 8 
+Agile: 8 
+methods: 8 
+split: 8 
+long: 8 11 
+sprints: 8 
+demanding: 8 
+forward: 8 
+ready: 8 
+standups: 8 
+blockers: 8 
+meeting: 8 
+daily: 8 11 
+SCRUMThe: 8 
+ManifestoA: 8 
+glossary: 8 
+common: 8 11 
+terminologyOverview: 8 
+ScrumScrum: 8 
+GuidesWeekly: 8 
+ScheduleWeek: 8 
+April: 8 9 11 
+2ndWelcome: 8 
+membersDiscuss: 8 
+recruiting: 8 
+needsDiscuss: 8 
+infrastructure: 8 11 
+needsOverview: 8 
+Audience: 8 
+Interactivity: 8 
+WorkshopTeam: 8 
+Standups: 8 
+MeetingsFor: 8 
+next: 8 
+Read: 8 9 11 
+Striner: 8 
+et: 8 11 
+al: 8 11 
+Common: 8 
+Framework: 8 
+distributed: 8 11 
+9thAudience: 8 
+With: 8 
+guest: 8 
+Alina: 8 
+16thFirst: 8 
+Sprint: 8 
+ReviewsWeek: 8 
+23thProfessor: 8 
+CHIOpen: 8 
+TimeWeek: 8 
+30thSecond: 8 
+May: 8 11 
+7thTBDWeek: 8 
+14thThird: 8 
+21stLogistics: 8 
+showcaseTBDWeek: 8 
+28thFourth: 8 
+4thShowcase: 8 
+prepTBDFinals: 8 
+11th: 8 
+TBD: 8 11 
+Review: 8 
+ShowcaseWinter: 8 
+MaterialsWe: 8 
+weekly: 8 
+relevant: 8 
+recommended: 8 
+evolve: 8 
+particular: 8 
+added: 8 
+narrow: 8 
+objectives: 8 
+Optional: 8 
+Reading: 8 9 
+List: 8 
+Books: 8 9 
+Jack: 8 
+Viertel: 8 
+Secret: 8 
+American: 8 9 
+Musical: 8 
+Shows: 8 
+BuiltEd: 8 
+Catmull: 8 
+Creativity: 8 9 
+Inc: 8 
+Overcoming: 8 
+Unseen: 8 
+Forces: 8 
+Stand: 8 
+Way: 8 
+True: 8 
+InspirationBruce: 8 
+Block: 8 
+Phillip: 8 
+Mcnally: 8 
+3D: 8 9 
+Storytelling: 8 9 10 
+Stereoscopic: 8 
+Works: 8 
+Use: 8 
+ItJason: 8 
+Jerald: 8 
+Book: 8 9 10 
+Human: 8 9 
+Centered: 8 
+Virtual: 8 9 
+RealityJonathan: 8 
+Gottschall: 8 
+Animal: 8 
+Stories: 8 9 10 
+Make: 8 
+Us: 8 
+HumanJanet: 8 
+Murray: 8 
+Inventing: 8 
+Medium: 8 9 
+Principles: 8 11 
+Cultural: 8 9 
+PracticeDavid: 8 
+Mamet: 8 
+TheatreOptional: 8 
+Articles: 8 9 
+Papers: 8 9 
+Jerzy: 8 
+Grotowski: 8 
+Towards: 8 9 10 
+Poor: 8 
+Theatre: 8 
+selections: 8 
+Viola: 8 
+Spolin: 8 
+Improvisation: 8 9 10 
+Augmenting: 8 9 
+Augmented: 8 9 
+Realitymore: 8 
+8thIntroductionsOverview: 8 
+themes: 8 
+mins: 8 
+ExerciseTeambuilding: 8 
+ExerciseFinalize: 8 
+TeamsFor: 8 
+Individually: 8 
+Write: 8 
+ContractsIndividually: 8 
+Literature: 8 9 
+ExcerptIn: 8 
+Complete: 8 
+Unity: 8 11 
+TutorialWeek: 8 
+15th: 8 11 
+Note: 8 
+Monday: 8 
+MLK: 8 
+holiday: 8 
+fun: 8 11 
+Improv: 8 
+Joel: 8 9 
+VeenstraFree: 8 
+TimeFor: 8 
+Kurt: 8 
+Daw: 8 
+Acting: 8 9 10 
+Thought: 8 
+Into: 8 
+Action: 8 
+Peter: 8 
+Lobdell: 8 
+Practicing: 8 
+Paradox: 8 
+Addressing: 8 
+Creative: 8 
+StateWeek: 8 
+22ndDrama: 8 
+Colloquium: 8 
+Magia: 8 9 10 
+Transformo: 8 9 10 
+Rangoli: 8 
+PlaytestingMicro: 8 
+Sensory: 8 
+Work: 8 
+StateDeliverables: 8 
+start: 8 11 
+draft: 8 
+DocumentWhat: 8 
+planning: 8 
+Hardware: 8 
+SoftwareProject: 8 
+ConceptIn: 8 
+ideal: 8 
+world: 8 11 
+look: 8 10 
+Dream: 8 
+big: 8 9 
+FeaturesWhat: 8 
+interesting: 8 
+features: 8 
+utilize: 8 
+hardware: 8 11 
+During: 8 
+Learn: 8 
+Elevator: 8 
+Pitches: 8 11 
+spend: 8 
+30mins: 8 
+pitchDeliver: 8 
+Pitch: 8 
+instructorsFree: 8 
+Johnstone: 8 
+Impro: 8 
+Benedetti: 8 
+Actor: 8 
+29thMicro: 8 
+MasksDeliverables: 8 
+revised: 8 
+focus: 8 11 
+Stakeholder: 8 
+User: 8 9 
+AnalysisWho: 8 
+stakeholders: 8 
+users: 8 
+satisfy: 8 
+Business: 8 
+impact: 8 10 
+projectEarly: 8 
+stage: 8 
+prototypese: 8 
+Storyboards: 8 
+scene: 8 
+descriptions: 8 
+scenes: 8 
+built: 8 
+UnityA: 8 
+pitch: 8 11 
+presentation: 8 11 
+building: 8 
+off: 8 
+elevator: 8 
+Start: 8 
+PitchFollow: 8 
+updateClose: 8 
+timeline: 8 
+deliverablesGet: 8 
+achieve: 8 
+Activity: 8 
+Free: 8 11 
+Sanford: 8 
+Meisner: 8 
+ActingIndividually: 8 
+Brant: 8 
+Pope: 8 
+Redefining: 8 
+Implications: 8 
+MethodWeek: 8 
+5thMicro: 8 
+MethodDeliverables: 8 
+Your: 8 9 
+DocumentA: 8 
+todayThe: 8 
+ve: 8 11 
+farActivity: 8 
+Repetition: 8 
+Exercises: 8 9 10 
+David: 8 9 
+Saltz: 8 
+Doing: 8 
+Real: 8 
+Speech: 8 
+Acts: 8 
+TheatreIndividually: 8 
+Commitment: 8 9 
+Meaning: 8 9 
+Reframing: 8 9 
+Agency: 8 9 10 
+GamesWeek: 8 
+12thMicro: 8 
+MACRO: 8 
+MeaningDeliverables: 8 
+DocumentActivity: 8 
+TBDFor: 8 
+Jeff: 8 
+Wirth: 8 
+Interactive: 8 9 
+Dissertation: 8 10 
+ConclusionIndividually: 8 
+Bizzocchi: 8 9 
+InterfaceIndividually: 8 
+Rock: 8 9 10 
+Band: 8 9 10 
+Study: 8 9 10 
+Embodied: 8 9 10 
+Interface: 8 9 10 
+ExperienceWeek: 8 
+19th: 8 
+President: 8 
+lab: 8 
+gear: 8 
+Open: 8 11 
+labFree: 8 
+26thMicro: 8 
+Narrativized: 8 
+InterfacesActivity: 8 
+Cardboard: 8 
+Prototyping: 8 
+MaKey: 8 
+MaKeyDeliverables: 8 
+tweak: 8 
+remove: 8 
+closer: 8 
+Updated: 8 
+DocumentStatus: 8 
+inThis: 8 
+updated: 8 
+Costumes: 8 9 10 
+Wearables: 8 9 10 
+ControllersIndividually: 8 
+Envisioning: 8 9 10 
+Wearable: 8 9 10 
+Conceptual: 8 9 10 
+Models: 8 9 10 
+Props: 8 9 10 
+ControllersWeek: 8 
+March: 8 11 
+5thWorkshop: 8 
+ControllersDeliverables: 8 
+Status: 8 
+UpdateNecessary: 8 
+Q2: 8 
+DraftFor: 8 
+Empathy: 8 9 10 
+Identity: 8 9 10 
+Theory: 8 9 10 
+PlayWeek: 8 
+Lecture: 8 11 
+VRDeliverables: 8 
+Necessary: 8 
+Q2Final: 8 
+Presentation: 8 9 
+PitchDetails: 8 
+status: 8 
+Timeline: 8 
+Q2Did: 8 
+said: 8 
+19thMid: 8 
+insAdditional: 8 
+College: 8 
+Repositories: 8 
+Evaluations: 8 11 
+Contracts: 8 
+Rather: 8 
+Notecards: 8 
+Save: 8 
+Screenings: 8 
+Culture: 8 9 
+STEPS: 8 
+Assessment: 8 
+Observation: 8 
+Opinions: 8 
+Materials: 8 11 
+SCRUM: 8 
+Guides: 8 9 
+Manifesto: 8 
+terminology: 8 
+Overview: 8 11 
+Scrum: 8 
+2nd: 8 
+members: 8 11 
+Meetings: 8 
+9th: 8 9 
+16th: 8 
+Reviews: 8 
+23th: 8 
+30th: 8 
+14th: 8 
+Third: 8 11 
+21st: 8 
+showcaseTBD: 8 
+showcase: 8 
+28th: 8 
+Fourth: 8 
+4th: 8 9 
+Showcase: 8 
+prepTBD: 8 
+prep: 8 
+Built: 8 
+Ed: 8 9 
+Inspiration: 8 
+Bruce: 8 
+Jason: 8 
+Jonathan: 8 
+Janet: 8 
+Practice: 8 
+8th: 8 9 11 
+th: 8 11 
+IntroductionsOverview: 8 
+Tutorial: 8 
+Introductions: 8 11 
+Exercise: 8 
+Teambuilding: 8 
+Finalize: 8 
+Excerpt: 8 
+Veenstra: 8 
+22nd: 8 11 
+nd: 8 11 
+Drama: 8 
+Playtesting: 8 11 
+Micro: 8 
+Features: 8 
+Deliver: 8 
+instruc: 8 
+29th: 8 11 
+Method: 8 
+Masks: 8 
+Who: 8 
+Early: 8 
+prototypes: 8 11 
+Follow: 8 
+Close: 8 9 
+Get: 8 
+5th: 8 
+today: 8 
+12th: 8 
+Conclusion: 8 
+26th: 8 
+Controllers: 8 9 10 
+Interfaces: 8 9 10 
+Draft: 8 
+Update: 8 
+Details: 8 
+Mid: 8 
+1008: 8 
+Publications: 9 10 
+BooksTanenbaum: 9 
+T: 9 
+J: 9 
+Seif: 9 
+El: 9 
+Nasr: 9 
+M: 9 
+Nixon: 9 
+Eds: 9 
+2014: 9 
+Nonverbal: 9 
+Worlds: 9 
+ETC: 9 
+PressJournal: 9 
+ArticlesPargman: 9 
+Eriksson: 9 
+Pufal: 9 
+Wangel: 9 
+half: 9 
+oil: 9 
+Rewriting: 9 
+envision: 9 
+consequences: 9 11 
+peak: 9 
+Energy: 9 
+September: 9 
+Vol: 9 
+pp: 9 
+170: 9 11 
+178: 9 
+Gardner: 9 
+And: 9 
+Two: 9 10 
+Hermeneutic: 9 
+Inquiry: 9 
+59: 9 
+80Tanenbaum: 9 
+K: 9 
+Hatala: 9 
+Wakkary: 9 
+R: 9 
+Antle: 9 
+N: 9 
+Intended: 9 
+Versus: 9 
+Actual: 9 
+Adaptivity: 9 
+Tangible: 9 
+System: 9 
+Modeling: 9 
+Adapted: 9 
+UMUAI: 9 
+43: 9 
+2012: 9 
+Mass: 9 11 
+Effect: 9 11 
+Bulletin: 9 
+Society: 9 
+October: 9 
+vol: 9 
+32: 9 
+393: 9 
+404Bizzocchi: 9 
+Lin: 9 
+2011: 9 10 
+International: 9 10 
+Art: 9 10 
+IJART: 9 
+460: 9 
+479Tanenbaum: 9 
+Getting: 9 
+Hands: 9 
+Electronic: 9 
+Exploring: 9 10 
+Tactile: 9 
+Fictions: 9 
+Glove: 9 
+iDMAa: 9 
+46: 9 
+57Tanenbaum: 9 
+Communicative: 9 
+Competence: 9 
+2009: 9 10 
+Oblivion: 9 11 
+Character: 9 
+Believability: 9 
+Intelligent: 9 
+Personalization: 9 
+Loading: 9 
+Canadian: 9 
+Tomizu: 9 
+Creation: 9 
+Computational: 9 
+Ron: 9 
+Kevin: 9 
+Muise: 9 
+Marek: 9 
+Leora: 9 
+Kornfeld: 9 
+Situating: 9 
+Approaches: 9 
+Museum: 9 
+Curatorship: 9 
+23: 9 
+No: 9 
+367: 9 
+383: 9 
+Download: 9 
+PDFBook: 9 
+Chapters: 9 
+Conference: 9 
+ProceedingsJackson: 9 
+Walter: 9 
+Plastic: 9 
+Printing: 9 
+Sustainable: 9 
+Playful: 9 
+Allahyari: 9 
+Rourke: 9 
+eds: 9 
+Additivist: 9 
+Cookbook: 9 
+Fabricating: 9 
+Futures: 9 
+Scenarios: 9 
+Fabrication: 9 
+Zagalo: 9 
+Branca: 9 
+P: 9 
+Verlag: 9 
+LondonTanenbaum: 9 
+Challenges: 9 
+Opportunities: 9 
+Understanding: 9 
+Expressive: 9 
+Characters: 9 
+Press: 9 
+Pittsburgh: 9 
+PA: 9 
+355: 9 
+361: 9 
+Basics: 9 
+33: 9 
+Physical: 9 
+World: 9 
+Collection: 9 
+Macaranas: 9 
+Looking: 9 
+models: 9 
+persuasion: 9 
+lens: 9 
+Nijholt: 9 
+ed: 9 
+Invite: 9 
+Embracing: 9 
+Subversive: 9 
+Narratives: 9 10 
+Dark: 9 
+Magic: 9 
+Entertainment: 9 
+Era: 9 
+Big: 9 
+Data: 9 
+Tawny: 9 
+Schlieski: 9 
+Audrey: 9 
+Desjardins: 9 
+Tanenbaun: 9 
+Sociability: 9 
+Elisa: 9 
+Giaccardi: 9 
+Heritage: 9 
+Participatory: 9 
+Routledge: 9 
+217: 9 
+238: 9 
+Williams: 9 
+Palettes: 9 
+Punchcards: 9 
+Politics: 9 
+Beyond: 9 
+Practicality: 9 
+Hedonism: 9 
+Hertz: 9 
+Terms: 9 
+Si: 9 
+Thue: 9 
+Andr: 9 
+Lester: 9 
+Zammitto: 9 
+V: 9 
+Proceedings: 9 
+7069: 9 
+Berlin: 9 
+Heidelberg: 9 
+Well: 9 
+Applying: 9 
+Techniques: 9 
+Gameplay: 9 
+Played: 9 
+Drew: 9 
+Davidson: 9 
+press: 9 
+Magazine: 9 
+ArticlesAugmenting: 9 
+James: 9 
+Birt: 9 
+2016Introduction: 9 
+Smith: 9 
+2016Furious: 9 
+apocalyptic: 9 
+fictions: 9 
+popular: 9 11 
+narratives: 9 
+sustainability: 9 
+Marcel: 9 
+2016Design: 9 
+fictional: 9 
+HCI: 9 
+care: 9 
+stories: 9 
+2014Steampunking: 9 
+interaction: 9 
+principles: 9 
+envisioning: 9 
+imaginative: 9 
+2013Karen: 9 
+Alissa: 9 
+Approach: 9 11 
+Mapping: 9 
+S: 9 10 
+Ao: 9 
+IAENG: 9 
+Transactions: 9 
+Engineering: 9 
+Technologies: 9 
+Volume: 9 
+II: 9 
+Edition: 9 
+Congress: 9 
+CP: 9 
+1127: 9 
+Institute: 9 
+Physics: 9 
+121: 9 
+132: 9 
+Peer: 9 11 
+Reviewed: 9 
+ProceedingsTeaching: 9 
+PLAY: 9 
+Extended: 9 
+Abstracts: 9 
+Publication: 9 
+Annual: 9 
+Symposium: 9 
+2017Designing: 9 
+Hybrid: 9 
+Augmentation: 9 
+Accumulation: 9 
+Idleness: 9 
+2017Magia: 9 
+Ke: 9 
+Jing: 9 
+Natalie: 9 
+Nygaard: 9 
+2017Rickman: 9 
+GeoPoetry: 9 
+Location: 9 11 
+Based: 9 10 
+Combinatorial: 9 
+Soundtracks: 9 
+Roadtrips: 9 
+Paper: 9 10 11 
+presented: 9 
+ICIDS: 9 10 
+November: 9 
+18: 9 
+Los: 9 
+Angeles: 9 
+USA: 9 
+Speculative: 9 
+Designs: 9 
+Printers: 9 
+joint: 9 
+conference: 9 
+Foundations: 9 
+FDG: 9 10 
+DiGRA: 9 10 
+August: 9 
+Dundee: 9 
+Scotland: 9 
+Crenshaw: 9 
+Its: 9 
+Me: 9 
+Mario: 9 
+Costumed: 9 10 
+Gaming: 9 10 
+Effects: 9 10 
+Identification: 9 
+Surviving: 9 
+Fallout: 9 
+Fiction: 9 
+Gatekeeping: 9 
+Topographic: 9 
+Consideration: 9 
+Para: 9 
+Ludic: 9 
+Borderlands: 9 
+limits: 9 
+imagination: 9 
+fiction: 9 
+dystopian: 9 
+LIMITS: 9 
+16: 9 
+Limits: 9 
+2016Penseive: 9 
+Box: 9 
+Themes: 9 
+Memorialization: 9 
+Practices: 9 
+Charu: 9 
+Chaudhari: 9 
+Anjanakshi: 9 
+Prakash: 9 
+Tsaasan: 9 
+Jed: 9 
+Brubaker: 9 
+TEI: 9 10 
+Tenth: 9 
+Embedded: 9 
+2016Why: 9 
+abandon: 9 
+smart: 9 
+devices: 9 
+Amanda: 9 
+Lazar: 9 
+Christian: 9 
+Koehler: 9 
+Nguyen: 9 
+UbiComp: 9 
+Joint: 9 
+2015Tanenbaum: 9 
+22: 9 
+25: 9 
+Pacific: 9 
+Grove: 9 
+Chu: 9 
+L: 9 
+Quek: 9 
+forthcoming: 9 
+Performative: 9 10 
+Authoring: 9 10 
+Nurturing: 9 10 
+Children: 9 10 
+Imaginative: 9 10 
+Enactment: 9 10 
+Istanbul: 9 
+TurkeyTanenbaum: 9 
+stop: 9 
+worrying: 9 
+love: 9 11 
+Gamer: 9 
+Story: 9 10 
+Atlanta: 9 
+GA: 9 
+physicality: 9 
+child: 9 
+Sharon: 9 
+Lynn: 9 
+Francis: 9 
+Luke: 9 
+Gusukuma: 9 
+13: 9 
+Cognition: 9 
+2013Three: 9 
+John: 9 11 
+Robinson: 9 
+SIGCHI: 9 
+Factors: 9 
+Systems: 9 
+2013Democratizing: 9 
+pleasure: 9 
+utility: 9 
+expressiveness: 9 
+DIY: 9 
+maker: 9 
+2013Steampunk: 9 
+WakkaryCHI: 9 
+2012Tanenbaum: 9 
+Imagining: 9 
+Spaces: 9 
+261: 9 
+271: 9 
+rate: 9 
+Being: 9 10 
+Readerly: 9 10 
+Pleasure: 9 10 
+Performing: 9 10 
+Role: 9 10 
+55: 9 
+66: 9 
+Perceptions: 9 
+Exploration: 9 
+Forum: 9 
+Grace: 9 
+Hopper: 9 
+Celebration: 9 
+Women: 9 
+Portland: 9 
+OR: 9 
+88: 9 
+93: 9 
+PDFTanenbaum: 9 
+theInternational: 9 
+Adaptation: 9 
+UMAP: 9 
+Bevans: 9 
+Wang: 9 
+Seaborn: 9 
+Balancing: 9 
+Enabling: 9 
+engagement: 9 
+issues: 9 
+multi: 9 
+touch: 9 11 
+tabletop: 9 
+INTERACT: 9 
+Sept: 9 
+Lisbon: 9 
+Portugal: 9 
+Experiencing: 9 
+glove: 9 
+Jim: 9 
+Magy: 9 
+el: 9 
+fifth: 9 
+international: 9 
+embedded: 9 
+embodied: 9 10 
+2010Futura: 9 
+Allen: 9 
+Katie: 9 
+Sijie: 9 
+2010Authoring: 9 
+tangible: 9 
+interactive: 9 11 
+cognitive: 9 
+hyperlinks: 9 
+INT3: 9 
+III: 9 
+2010The: 9 
+object: 9 
+AH: 9 
+1st: 9 11 
+2010Tanenbaum: 9 
+DAC: 9 
+December: 9 
+USAMarek: 9 
+Bardia: 9 
+Mohabbati: 9 
+Greg: 9 
+Corness: 9 
+Budd: 9 
+Tom: 9 
+Loughin: 9 
+Structuring: 9 
+Affecting: 9 
+Family: 9 
+Visits: 9 
+Museums: 9 
+U: 9 
+Cress: 9 
+Dimitrova: 9 
+Specht: 9 
+Synergy: 9 
+Multiple: 9 
+Disciplines: 9 
+European: 9 
+Enhanced: 9 
+ECTEL09: 9 
+LNCS: 9 
+5794: 9 
+Oct: 9 
+37: 9 
+51: 9 
+PDFRon: 9 
+Everyday: 9 
+Designer: 9 
+Proceeding: 9 
+27th: 9 11 
+annual: 9 
+Boston: 9 
+MA: 9 
+365: 9 
+374: 9 
+Kurio: 9 
+Guide: 9 
+Families: 9 
+InProceedings: 9 
+Cambridge: 9 
+UK: 9 
+215: 9 
+222: 9 
+PDFRock: 9 
+interface: 9 10 
+Sandbox: 9 
+09: 9 
+SIGGRAPH: 9 10 
+Video: 9 
+2009Tanenbaum: 9 
+Performance: 9 10 
+Interacting: 9 10 
+Spierling: 9 
+Szilas: 9 
+5334: 9 
+250: 9 
+263: 9 
+Using: 9 
+Constraints: 9 
+Augment: 9 
+Tabletop: 9 
+Douglas: 9 
+W: 9 
+Grundfest: 9 
+Schruben: 9 
+Burgstone: 9 
+WCECS: 9 
+San: 9 
+Francisco: 9 
+LNECS: 9 
+2186: 9 
+539: 9 
+547: 9 
+PDFKevin: 9 
+Report: 9 
+Workshops: 9 
+Adaptive: 9 
+Collaborative: 9 
+Collaboration: 9 
+Support: 9 
+Hypermedia: 9 
+AH2008: 9 
+Bonn: 9 
+Germany: 9 
+July: 9 
+pages: 9 
+2007: 9 
+Groups: 9 
+Trant: 9 
+Bearman: 9 
+ICHIM07: 9 
+Toronto: 9 
+Canada: 9 
+Archives: 9 
+Online: 9 
+PaperTanenbaum: 9 
+Affective: 9 
+AAAI: 9 
+Arlington: 9 
+USAWorkshopsAugmented: 9 
+Zachary: 9 
+O: 9 
+Toups: 9 
+Nicolas: 9 
+LaLone: 9 
+uz: 9 
+Turan: 9 
+Buruk: 9 
+Jessica: 9 
+Hammer: 9 
+Ansgar: 9 
+Depping: 9 
+2017Digital: 9 
+Craftsmanship: 9 
+Takes: 9 
+Jennifer: 9 
+Jacobs: 9 
+Mellis: 9 
+Amit: 9 
+Zoran: 9 
+Cesar: 9 
+Torres: 9 
+Brandt: 9 
+DIS: 9 
+Companion: 9 
+2016Costumes: 9 
+Katherine: 9 
+Isbister: 9 
+Kaho: 9 
+Abe: 9 
+Anne: 9 
+Sullivan: 9 
+Luigi: 9 
+Anzivino: 9 
+Ninth: 9 
+2015Critical: 9 
+hackathon: 9 
+hacking: 9 
+surveillance: 9 
+Matt: 9 
+Ratto: 9 
+Gabriel: 9 
+Resch: 9 
+Antonio: 9 
+Gamba: 9 
+Bari: 9 
+EA: 9 
+2014Alternate: 9 
+endings: 9 
+Conor: 9 
+Linehan: 9 
+Ben: 9 
+Kirman: 9 
+Stuart: 9 
+Reeves: 9 
+Mark: 9 
+Blythe: 9 
+2014Tanenbaum: 9 
+Syndication: 9 
+FAB: 9 
+proceedings: 9 
+Sixth: 9 
+Interactions: 9 
+Present: 9 
+Mind: 9 
+Abstract: 9 
+Pargman: 9 
+80: 9 
+404: 9 
+479: 9 
+57: 9 
+PDF: 9 
+Jackson: 9 
+London: 9 
+Furious: 9 
+Steampunking: 9 
+Rickman: 9 
+Penseive: 9 
+Why: 9 
+Turkey: 9 
+Three: 9 
+Democratizing: 9 
+Steampunk: 9 
+Futura: 9 
+Alternate: 9 
+96: 9 
+Drawing: 10 
+practices: 10 11 
+performing: 10 
+costumes: 10 11 
+elicit: 10 
+character: 10 
+identification: 10 
+transformation: 10 
+studying: 10 
+wearing: 10 
+masks: 10 
+socially: 10 
+co: 10 
+located: 10 
+player: 10 
+treated: 10 
+narrativized: 10 
+Associated: 10 
+ProjectsMagia: 10 
+Dance: 10 
+TransformationCostumes: 10 
+Studio: 10 
+TEICostumes: 10 
+UCICostumed: 10 
+StudyTheatrical: 10 
+BookAssociated: 10 
+Publications2008: 10 
+Stories2009: 10 
+Experience2011: 10 
+Article: 10 
+Interface2011: 10 
+Role2013: 10 
+Physicality: 10 
+Child: 10 
+Imagination2013: 10 
+Enactment2015: 10 
+Transformation: 10 
+Games2015: 10 
+Controllers2015: 10 
+QGCon: 10 
+Talk: 10 
+Cosplayed: 10 
+Play2016: 10 
+ITS: 10 
+ME: 10 
+MARIO: 10 
+COSTUMED: 10 
+GAMING: 10 
+EFFECTS: 10 
+ON: 10 
+CHARACTER: 10 
+IDENTIFICATION2017: 10 
+Theatrical: 10 
+Imagination: 10 
+IDENTIFICATION: 10 
+1562: 10 
+InformaticsProfessor: 11 
+InformaticsWednesday: 11 
+30pm: 11 
+2015Location: 11 
+ICS2: 11 
+COGS: 11 
+excited: 11 
+announce: 11 
+Topics: 11 
+CGS: 11 
+winning: 11 
+Rango: 11 
+Where: 11 
+Wild: 11 
+Things: 11 
+Are: 11 
+writers: 11 
+musicians: 11 
+animators: 11 
+directors: 11 
+applications: 11 
+commercialization: 11 
+Students: 11 
+studios: 11 
+divide: 11 
+roles: 11 
+parallel: 11 
+configurations: 11 
+industry: 11 
+studio: 11 
+refine: 11 
+secret: 11 
+Carls: 11 
+collaborator: 11 
+Hollywood: 11 
+deliverable: 11 
+package: 11 
+accompany: 11 
+effort: 11 
+specifics: 11 
+quality: 11 
+produced: 11 
+backgrounds: 11 
+departments: 11 
+visual: 11 
+music: 11 
+offered: 11 
+faculty: 11 
+decade: 11 
+starting: 11 
+RPG: 11 
+finally: 11 
+hybrid: 11 
+musician: 11 
+composer: 11 
+returning: 11 
+studied: 11 
+Elder: 11 
+Scrolls: 11 
+trilogy: 11 
+specializes: 11 
+transform: 11 
+characters: 11 
+props: 11 
+narrative: 11 
+interfaces: 11 
+IP: 11 
+agreement: 11 
+job: 11 
+company: 11 
+graded: 11 
+real: 11 
+outcome: 11 
+lay: 11 
+groundwork: 11 
+marketplace: 11 
+especially: 11 
+beyond: 11 
+topics: 11 
+substitute: 11 
+EvaluationsThe: 11 
+majority: 11 
+contributions: 11 
+involved: 11 
+four: 11 
+Presented: 11 
+3An: 11 
+alpha: 11 
+5A: 11 
+report: 11 
+7A: 11 
+beta: 11 
+10An: 11 
+awarded: 11 
+activities: 11 
+sessions: 11 
+kept: 11 
+confidential: 11 
+valuable: 11 
+CreditThere: 11 
+They: 11 
+crazy: 11 
+needing: 11 
+connected: 11 
+bump: 11 
+even: 11 
+Here: 11 
+Hunicke: 11 
+MDA: 11 
+Take: 11 
+hate: 11 
+answer: 11 
+Mechanics: 11 
+Dynamics: 11 
+Aesthetics: 11 
+interact: 11 
+mechanics: 11 
+lead: 11 
+aesthetic: 11 
+Post: 11 
+LeBlanc: 11 
+Tools: 11 
+Creating: 11 
+Dramatic: 11 
+Pick: 11 
+employs: 11 
+inevitability: 11 
+uncertainty: 11 
+drama: 11 
+does: 11 
+then: 11 
+resolve: 11 
+dramatic: 11 
+tension: 11 
+Swink: 11 
+Feel: 11 
+exercises: 11 
+feel: 11 
+notion: 11 
+simulated: 11 
+bad: 11 
+ways: 11 
+improving: 11 
+elements: 11 
+noted: 11 
+above: 11 
+count: 11 
+Thus: 11 
+until: 11 
+thinking: 11 
+aspects: 11 
+BEFORE: 11 
+decisions: 11 
+MaterialsAll: 11 
+PDFs: 11 
+hosted: 11 
+webfiles: 11 
+computing: 11 
+arrive: 11 
+Lectures: 11 
+Much: 11 
+milestone: 11 
+presentations: 11 
+pitching: 11 
+skillsDateDescriptionCourse: 11 
+PlanWeek: 11 
+1April: 11 
+1stIntroductions: 11 
+WelcomesTeam: 11 
+AssignmentsProject: 11 
+AssignmentsDiscussion: 11 
+strategiesOpen: 11 
+brainstorming: 11 
+teamsWeek: 11 
+Huncke: 11 
+Zubek: 11 
+Formal: 11 
+ResearchApril: 11 
+8thGame: 11 
+DevelopmentLecture: 11 
+MDASissyFight: 11 
+Challenge: 11 
+Pitching: 11 
+DevelopmentWeek: 11 
+DynamicsApril: 11 
+15thGuest: 11 
+SpeakerConcept: 11 
+PitchesGuest: 11 
+Speaker: 11 
+Tyler: 11 
+CushingConcept: 11 
+dueTeam: 11 
+eachConcept: 11 
+Discussion: 11 
+eachWeek: 11 
+Defining: 11 
+FeelApril: 11 
+22ndFinding: 11 
+FeelLecture: 11 
+funFree: 11 
+timeWeek: 11 
+5April: 11 
+29thAlpha: 11 
+Intro: 11 
+testingAlpha: 11 
+eachDiscussion: 11 
+eachLecture: 11 
+iterationWeek: 11 
+6May: 11 
+6thPlaytesting: 11 
+iterationIn: 11 
+sessionsTeams: 11 
+rotate: 11 
+hourGroup: 11 
+critique: 11 
+session: 11 
+hourFree: 11 
+hourWeek: 11 
+7May: 11 
+13thTesting: 11 
+reports: 11 
+timeTesting: 11 
+eachFree: 11 
+8May: 11 
+20thGuest: 11 
+timeGuest: 11 
+TBDFree: 11 
+insWeek: 11 
+9May: 11 
+27thGuest: 11 
+Marketing: 11 
+TBDOpen: 11 
+Commercialization: 11 
+MarketingFree: 11 
+10June: 11 
+3rdBeta: 11 
+presentationsBeta: 11 
+eachFinals: 11 
+WeekJune: 11 
+10thFinal: 11 
+dueImportant: 11 
+PoliciesPlease: 11 
+Ignorance: 11 
+policies: 11 
+pertaining: 11 
+excuse: 11 
+observe: 11 
+Intellectual: 11 
+PropertyDue: 11 
+Property: 11 
+discussed: 11 
+orientation: 11 
+instruction: 11 
+31st: 11 
+00PM: 11 
+313Irvine: 11 
+5130Counseling: 11 
+CenterIf: 11 
+BY: 11 
+FAR: 11 
+reliable: 11 
+however: 11 
+inquiries: 11 
+FIRST: 11 
+university: 11 
+email: 11 
+address: 11 
+communications: 11 
+regular: 11 
+When: 11 
+SUBJECT: 11 
+LINE: 11 
+respond: 11 
+emails: 11 
+generally: 11 
+10am: 11 
+6pm: 11 
+weekdays: 11 
+Requirements: 11 
+pretty: 11 
+agnostic: 11 
+shared: 11 
+tools: 11 
+comfortable: 11 
+engines: 11 
+UT4: 11 
+freely: 11 
+various: 11 
+forms: 11 
+aware: 11 
+choice: 11 
+instance: 11 
+financial: 11 
+whatever: 11 
+engine: 11 
+revenue: 11 
+3000: 11 
+paid: 11 
+Unreal: 11 
+royalty: 11 
+seems: 11 
+rolling: 11 
+variety: 11 
+polished: 11 
+Having: 11 
+rather: 11 
+tool: 11 
+established: 11 
+platforms: 11 
+communities: 11 
+inventing: 11 
+solutions: 11 
+scratch: 11 
+house: 11 
+toolkits: 11 
+middleware: 11 
+kinds: 11 
+per: 11 
+Mac: 11 
+Windows: 11 
+amounts: 11 
+save: 11 
+word: 11 
+processing: 11 
+files: 11 
+doc: 11 
+docx: 11 
+Microsoft: 11 
+pdf: 11 
+format: 11 
+sharing: 11 
+submitting: 11 
+expected: 11 
+capability: 11 
+entering: 11 
+announcements: 11 
+communicated: 11 
+Net: 11 
+password: 11 
+contact: 11 
+OIT: 11 
+Plagiarism: 11 
+Cheating: 11 
+infinitely: 11 
+threaten: 11 
+threatens: 11 
+viability: 11 
+enterprise: 11 
+audio: 11 
+video: 11 
+license: 11 
+treating: 11 
+commercial: 11 
+goes: 11 
+accustomed: 11 
+casual: 11 
+piracy: 11 
+developing: 11 
+illegal: 11 
+copies: 11 
+reproducing: 11 
+crediting: 11 
+originators: 11 
+adhering: 11 
+licensing: 11 
+plenty: 11 
+commons: 11 
+resort: 11 
+theft: 11 
+mindful: 11 
+Registrar: 11 
+under: 11 
+Policy: 11 
+senate: 11 
+senateweb: 11 
+default2: 11 
+asp: 11 
+active: 11 
+754: 11 
+mustput: 11 
+mustintroduce: 11 
+Wednesday: 11 
+An: 11 
+DateDescriptionCourse: 11 
+Plan: 11 
+Date: 11 
+st: 11 
+strategies: 11 
+SissyFight: 11 
+Guest: 11 
+Cushing: 11 
+Finding: 11 
+iteration: 11 
+Alpha: 11 
+hour: 11 
+6th: 11 
+13th: 11 
+Testing: 11 
+20th: 11 
+3rd: 11 
+rd: 11 
+Beta: 11 
+10th: 11 
+188: 11 

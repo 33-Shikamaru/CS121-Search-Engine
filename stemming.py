@@ -6,12 +6,12 @@ stemmer2 = LancasterStemmer()
 stemmer3 = Porter2Stemmer()
 # stemmer3 = WordNetLemmatizer()
 
-def hybrid_stemming(token, length_thershold = 10):
+def hybrid_stemming(token, length_threshold = 10):
     word = token[0]
     tag = token[1]
     # if re.search(r"[\-\.]", word):
     #     return (stemmer3.lemmatize(word), tag)
-    if len(word) <= length_thershold:
+    if len(word) <= length_threshold:
         return (stemmer1.stem(word), tag)
     else:
         return (stemmer2.stem(word), tag)
@@ -20,7 +20,7 @@ def hybrid_stemming(token, length_thershold = 10):
 def porter2_stemming_tokens(tokens):
     return [stemmer3.stem(token) for token in tokens]
 
-def hybird_stemming_tokens(tokens):
+def hybrid_stemming_tokens(tokens):
     return [hybrid_stemming(token) for token in tokens]
 
 
