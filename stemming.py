@@ -20,6 +20,10 @@ def hybrid_stemming(token, length_threshold = 10):
 def porter2_stemming_tokens(tokens):
     return [stemmer3.stem(token) for token in tokens]
 
+def porter2_stem_word(word):
+    return stemmer3.stem(word)
+
+
 def hybrid_stemming_tokens(tokens):
     return [hybrid_stemming(token) for token in tokens]
 
