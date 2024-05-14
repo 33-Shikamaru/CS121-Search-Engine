@@ -114,9 +114,10 @@ if __name__ == "__main__":
     # print("END")
     
 
-    # test_query = "cristina lopes"
+
+    test_query = "cristina lopes"
     # test_query = "machine learning"
-    test_query = "ACM"
+    # test_query = "ACM"
     # test_query = "master of software engineering"
 
     trimmed_query = query.remove_stopwords(test_query)

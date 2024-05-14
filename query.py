@@ -1,7 +1,8 @@
 import nltk
 nltk.download('stopwords')
 from nltk.corpus import stopwords
-from stemming import porter2_stemming_tokens as st
+# from stemming import porter2_stemming_tokens as st
+import stemming
 import os
 
 # stopwords_list = set([
@@ -52,14 +53,39 @@ def find_token_index_list(root_folder, token_list) -> list:
                     matching_token_files.extend([os.path.join(folder_path, file) for file in folder_files])
     return matching_token_files
 
+def find_using_index_file(token_list, filename="index.txt") -> list:
+    stemmed_list = stemming.porter2_stemming_tokens(token_list)
+    list_where_found = []
+    with open(filename, 'r') as file:
+        for line in file:
+            word = line.split(":")[0]
+            # print(word.lower())
+            # print(stemmed_list)
+
+            if word.lower() in stemmed_list:
+                print(word)
+                list_where_found.append(word)
+    return list_where_found
+
 
 if __name__ == "__main__": 
+    tokens = ["stresses", "gaps", "gas", "ties", "cries", "stress", "agreed", "feed", "fished", "pirating", "falling", "dripping", "hoping"]
+    sol = find_using_index_file(tokens)
+    print(sol)
+
+    # f = open("index.txt")
+    # f.seek(0)
+    # f.readline()
+    # print(len(f.readline()))
+    # print(f.readline())
+
+
     # At least the following queries should be used to test your retrieval:
     # test_query = "cristina lopes"
     # test_query = "machine learning"
     # test_query = "ACM"
 
-    test_query = "master of software engineering"
+    # test_query = "master of software engineering"
 
     # trimmed_query = remove_stopwords(test_query)
     # print("After removing stopwords:", trimmed_query)
