@@ -4,25 +4,8 @@ import stemming
 from important_text import get_tokens_with_tags, get_text_from_json, get_tokens_without_tags
 import pickle_storing
 import query
-
+from posting import Posting, PostingList, encode_posting, decode_posting, decode_posting_list
 id_to_document = dict()
-
-class Posting:
-    def __init__(self, d_id, frequency, fields=None, positions=None) -> None:
-        self.d_id = d_id
-        self.frequency = frequency  
-        self.fields = fields
-        self.positions = positions
-
-class PostingList:
-    def __init__(self) -> None:
-        self.postings = []
-    
-    def add(self, post: Posting):
-        self.postings.append(post)
-    
-    def get(self):
-        return self.postings
     
 def build_index(documents):
     index = dict()
