@@ -67,7 +67,7 @@ def remove_stopwords(query) -> list:
 #                 list_where_found[word] = found_set
 #     return list_where_found
 
-def print_urls(urls):
+def print_top5_urls(urls):
     for i, url in enumerate(urls, 1):
         if i > 5:
             break
@@ -79,7 +79,6 @@ def process_query(query):
     return trimmed_query
 
 def find_query(query, filepath_index, filepath_index_list):
-    print(query)
     trimmed_query  = process_query(query)
     query_postings = get_query_postings(filepath_index, set(trimmed_query))
     query_postings_id = query_postings_to_id(query_postings)
@@ -109,10 +108,10 @@ if __name__ == "__main__":
     # At least the following queries should be used to test your retrieval:
     index1 = "index.txt"
     index2 = "index_list.txt"
-    query = input("Enter query: ")
+    query = input("Enter query (q to quit): ")
     while query.strip() != "q":  # Check if input is empty or only whitespace
         urls = find_query(query, index1, index2)
-        print_urls(urls)
+        print_top5_urls(urls)
         query = input("Enter query: ")
     print("END")
     
