@@ -61,20 +61,11 @@ def save_index(index:dict[str, PostingList]):
         f.seek(0)
         f.truncate()
         
-        if not os.path.exists("index_folder"):
-            os.mkdir("index_folder")
-        
         for token, posting_list in index.items():
-            token_path = os.path.join("index_folder", token)
-            
-            if not os.path.exists(token_path):
-                os.mkdir(token_path)
-            
             entry = f"{token}: "
+            
             for post in posting_list.get():
-                entry += f"{post.d_id} "
-                file_path = os.path.join(token_path, f"{post.d_id}.pickle")
-                pickle_storing.pickle_data(post, file_path)
+                entry += encode_posting(post)
 
             entry += "\n"
             f.write(entry)
@@ -88,31 +79,31 @@ def save_index(index:dict[str, PostingList]):
 
 
 if __name__ == "__main__":
-    # documents = get_documents("/Users/einargatchalian/Desktop/CS121/Assignment3/DEV", False) # For Pookiebear
+    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", True) # For Pookiebear
     # documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
     
-    # index = build_index(documents)
-    # save_index(index)
+    index = build_index(documents)
+    save_index(index)
     
-    # print("END")
+    print("END")
     
 
 
-    test_query = "cristina lopes"
-    # test_query = "machine learning"
-    # test_query = "ACM"
-    # test_query = "master of software engineering"
+    # test_query = "cristina lopes"
+    # # test_query = "machine learning"
+    # # test_query = "ACM"
+    # # test_query = "master of software engineering"
 
-    trimmed_query = query.remove_stopwords(test_query)
-    print("After removing stopwords:", trimmed_query)
+    # trimmed_query = query.remove_stopwords(test_query)
+    # print("After removing stopwords:", trimmed_query)
 
-    result = stemming.porter2_stemming_tokens(trimmed_query) # porter2stemming works kinda
-    print("After stemming query words:", result)
+    # result = stemming.porter2_stemming_tokens(trimmed_query) # porter2stemming works kinda
+    # print("After stemming query words:", result)
 
         
-    test_list = query.find_token_index_list("index_folder", result)
-    for x in test_list:
-        print(x)
+    # test_list = query.find_token_index_list("index_folder", result)
+    # for x in test_list:
+    #     print(x)
 
     # count = 0
     # for k, v in index.items():

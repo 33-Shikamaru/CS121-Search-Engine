@@ -45,6 +45,7 @@ def print_posting(posting:Posting):
     print(posting.positions)
 
 if __name__ == "__main__":
+
     p1 = Posting(1,10,set(["a","b","c"]), set([8,9,10]))
     e1 = encode_posting(p1).strip("&")
     print(e1)
