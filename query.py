@@ -32,7 +32,11 @@ import os
 # Used the stop word set from nltk
 stop_words = set(stopwords.words("english"))
 
-
+'''
+    query = "the quick brown fox jumps over the lazy dog"
+    result = remove_stopwords(query)
+    print(result) --> ['quick', 'brown', 'fox', 'jumps', 'lazy', 'dog']
+'''
 def remove_stopwords(query) -> list:
     trimmed_query = []
     if query:
@@ -41,7 +45,7 @@ def remove_stopwords(query) -> list:
                 trimmed_query.append(word)
     return trimmed_query
 
-
+    # Find files that match a list of tokens.
 def find_token_index_list(root_folder, token_list) -> list:
     matching_token_files = []
     for root, dirs, _ in os.walk(root_folder):
@@ -53,6 +57,13 @@ def find_token_index_list(root_folder, token_list) -> list:
                     matching_token_files.extend([os.path.join(folder_path, file) for file in folder_files])
     return matching_token_files
 
+''' Stem the tokens in the token list.
+    Open the index file and read it line by line.
+    For each line, split it into the word and the set of document IDs where the word is found.
+    Check if the stemmed version of the word is in the list of stemmed tokens.
+    Collect the document IDs for matching words.
+    Return a dictionary mapping words to the sets of document IDs where they are found.
+'''
 def find_using_index_file(token_list, filename="index.txt") -> list:
     stemmed_list = stemming.porter2_stemming_tokens(token_list)
     list_where_found = dict()
