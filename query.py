@@ -4,7 +4,9 @@ from nltk.corpus import stopwords
 # from stemming import porter2_stemming_tokens as st
 import stemming
 import os
-
+from index_data import get_query_postings, query_postings_to_id, get_files, get_urls
+from intersect import intersect_query_terms
+import json
 # stopwords_list = set([
 #     "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", 
 #     "any", "are", "aren't", "as", "at", "be", "because", "been", "before", "being", 
@@ -45,18 +47,6 @@ def remove_stopwords(query) -> list:
                 trimmed_query.append(word)
     return trimmed_query
 
-    # Find files that match a list of tokens.
-def find_token_index_list(root_folder, token_list) -> list:
-    matching_token_files = []
-    for root, dirs, _ in os.walk(root_folder):
-        for directory in dirs:
-            if any(token.lower() in directory.lower() for token in token_list):
-                folder_path = os.path.join(root, directory)
-                folder_files = os.listdir(folder_path)
-                if folder_files:
-                    matching_token_files.extend([os.path.join(folder_path, file) for file in folder_files])
-    return matching_token_files
-
 ''' Stem the tokens in the token list.
     Open the index file and read it line by line.
     For each line, split it into the word and the set of document IDs where the word is found.
@@ -64,18 +54,44 @@ def find_token_index_list(root_folder, token_list) -> list:
     Collect the document IDs for matching words.
     Return a dictionary mapping words to the sets of document IDs where they are found.
 '''
-def find_using_index_file(token_list, filename="index.txt") -> list:
-    stemmed_list = stemming.porter2_stemming_tokens(token_list)
-    list_where_found = dict()
-    with open(filename, 'r') as file:
-        for line in file:
-            word, found_set = line.split(":")
-            stemmed_word = stemming.porter2_stem_word(word)
-            found_set = set(x for x in found_set if x.isdigit())
-            if stemmed_word in stemmed_list:
-                # print("Original: {} | Stemmed: {} | Found in: {}".format(word, stemmed_word, found_set)) # was just for checking 
-                list_where_found[word] = found_set
-    return list_where_found
+# def find_using_index_file(token_list, filename="index.txt") -> list:
+#     stemmed_list = stemming.porter2_stemming_tokens(token_list)
+#     list_where_found = dict()
+#     with open(filename, 'r') as file:
+#         for line in file:
+#             word, found_set = line.split(":")
+#             stemmed_word = stemming.porter2_stem_word(word)
+#             found_set = set(x for x in found_set if x.isdigit())
+#             if stemmed_word in stemmed_list:
+#                 # print("Original: {} | Stemmed: {} | Found in: {}".format(word, stemmed_word, found_set)) # was just for checking 
+#                 list_where_found[word] = found_set
+#     return list_where_found
+
+def print_urls(urls):
+    for i, url in enumerate(urls, 1):
+        if i > 5:
+            break
+        print(f"{i}: {url}")
+
+def process_query(query):
+    trimmed_query = remove_stopwords(query)
+    trimmed_query = stemming.porter2_stemming_tokens(trimmed_query)
+    return trimmed_query
+
+def find_query(query, filepath_index, filepath_index_list):
+    print(query)
+    trimmed_query  = process_query(query)
+    query_postings = get_query_postings(filepath_index, set(trimmed_query))
+    query_postings_id = query_postings_to_id(query_postings)
+    documents = intersect_query_terms(list(query_postings_id.values()))
+    files = get_files(documents, filepath_index_list)
+    urls = get_urls(files)
+    return urls
+    
+
+
+
+
 
 
 if __name__ == "__main__": 
@@ -91,21 +107,15 @@ if __name__ == "__main__":
 
 
     # At least the following queries should be used to test your retrieval:
-    test_query = "cristina lopes"
-    # test_query = "machine learning"
-    # test_query = "ACM"
-
-    # test_query = "master of software engineering"
-
-    trimmed_query = remove_stopwords(test_query)
-    print("After removing stopwords:", trimmed_query)
-
-    result = stemming.porter2_stemming_tokens(trimmed_query) # porter2stemming works kinda
-    print("After stemming query words:", result)
-
-    sol = find_using_index_file(result)
-    print(sol)
-
+    index1 = "index.txt"
+    index2 = "index_list.txt"
+    query = input("Enter query: ")
+    while query.strip() != "q":  # Check if input is empty or only whitespace
+        urls = find_query(query, index1, index2)
+        print_urls(urls)
+        query = input("Enter query: ")
+    print("END")
+    
     # test_list = get_documents(result)
     # print(test_list)
 
