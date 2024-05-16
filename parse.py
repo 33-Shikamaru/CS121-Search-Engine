@@ -82,10 +82,10 @@ def compute_token_frequencies(tokens):
         if token in frequencies:
             frequencies[token][0] += 1
         else: # token does not exist
-            frequencies[token] = [1, set(), set()] # set token count equal to 1
+            frequencies[token] = [1, set(), list()] # set token count equal to 1
 
         frequencies[token][1].add(tag)
-        frequencies[token][2].add(token_pos)
+        frequencies[token][2].append(token_pos)
         token_pos += 1
     
     return frequencies

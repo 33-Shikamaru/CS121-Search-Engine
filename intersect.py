@@ -16,7 +16,7 @@ def intersect_query_terms(query_list):
             intersection_result.intersection_update(posting)
 
     return intersection_result
-    
+
 # Testing:
 
 if __name__ == "__main__":

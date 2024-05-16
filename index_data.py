@@ -1,9 +1,9 @@
-from posting import decode_posting_list, print_posting
+from posting import decode_posting_list, print_posting, PostingList
 import json
 
 def get_query_postings(filepath, queries):
     count = 0
-    query_postings = dict()
+    query_postings = {query: PostingList() for query in queries}
     
     with open(filepath, "r") as f:
         while count < len(queries):
@@ -13,7 +13,7 @@ def get_query_postings(filepath, queries):
 
             data = line.split(":", 1)
             token = data[0]
-            
+
             if token not in queries:
                 continue     
             

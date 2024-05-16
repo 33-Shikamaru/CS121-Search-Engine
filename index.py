@@ -12,10 +12,10 @@ def build_index(documents):
     for n, d in enumerate(documents, 1):
         id_to_document[n] = d 
         text = get_text_from_json(d)
-        tokens = get_tokens_with_tags(text)
-        stemmed_tokens = stemming.porter2_stemming_tokens(tokens)
-        token_frequencies = compute_token_frequencies(stemmed_tokens)
-        for k, v in token_frequencies.items():
+        stemmed_tokens = get_tokens_with_tags(text)
+        stemming.porter2_stemming_tokens(stemmed_tokens)
+        stemmed_tokens = compute_token_frequencies(stemmed_tokens)
+        for k, v in stemmed_tokens.items():
             if k not in index:
                 index[k] = PostingList()
             index[k].add(Posting(n, v[0], v[1], v[2]))
@@ -79,7 +79,7 @@ def save_index(index:dict[str, PostingList]):
 
 
 if __name__ == "__main__":
-    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", True) # For Pookiebear
+    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
     # documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
     
     index = build_index(documents)
@@ -87,8 +87,9 @@ if __name__ == "__main__":
     
     print("END")
     
-
-
+    # index = build_index(["/Users/egatchal/Desktop/Assignments/CS121/DEV/chenli_ics_uci_edu/0dd51496522b853a3cd23b185ecdd452cb906d3ec82819f2a4c3bce2d39cefe4.json"])
+    # save_index(index)
+    # print("END")
     # test_query = "cristina lopes"
     # # test_query = "machine learning"
     # # test_query = "ACM"

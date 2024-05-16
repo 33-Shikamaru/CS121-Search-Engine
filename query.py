@@ -7,6 +7,7 @@ import os
 from index_data import get_query_postings, query_postings_to_id, get_files, get_urls
 from intersect import intersect_query_terms
 import json
+import time
 # stopwords_list = set([
 #     "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", 
 #     "any", "are", "aren't", "as", "at", "be", "because", "been", "before", "being", 
@@ -73,6 +74,9 @@ def print_top5_urls(urls):
             break
         print(f"{i}: {url}")
 
+def score_query_postings():
+    pass
+
 def process_query(query):
     trimmed_query = remove_stopwords(query)
     trimmed_query = stemming.porter2_stemming_tokens(trimmed_query)
@@ -86,12 +90,6 @@ def find_query(query, filepath_index, filepath_index_list):
     files = get_files(documents, filepath_index_list)
     urls = get_urls(files)
     return urls
-    
-
-
-
-
-
 
 if __name__ == "__main__": 
     # tokens = ["stresses", "gaps", "gas", "ties", "cries", "stress", "agreed", "feed", "fished", "pirating", "falling", "dripping", "hoping"]
@@ -108,10 +106,14 @@ if __name__ == "__main__":
     # At least the following queries should be used to test your retrieval:
     index1 = "index.txt"
     index2 = "index_list.txt"
+    
     query = input("Enter query (q to quit): ")
     while query.strip() != "q":  # Check if input is empty or only whitespace
+        starttime = time.time()
         urls = find_query(query, index1, index2)
         print_top5_urls(urls)
+        endtime = time.time()
+        print(f"Time: {endtime-starttime}")
         query = input("Enter query: ")
     print("END")
     
