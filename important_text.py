@@ -27,7 +27,7 @@ def get_tokens_with_tags(element):
         if tag.get_text().strip():
             tokens = parse_document(tag.get_text().strip())
             for token in tokens:
-                result.append([token, tag.name])
+                result.append([token.lower(), tag.name])
     return result
     # print(element.find_all('b'))
     # print(element.find_all(["strong", "strong class=\{}"]))

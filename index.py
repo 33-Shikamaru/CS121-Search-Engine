@@ -13,7 +13,7 @@ def build_index(documents):
         id_to_document[n] = d 
         text = get_text_from_json(d)
         stemmed_tokens = get_tokens_with_tags(text)
-        stemming.porter2_stemming_tokens(stemmed_tokens)
+        stemming.porter2_stemming_tokens_with_tags(stemmed_tokens)
         stemmed_tokens = compute_token_frequencies(stemmed_tokens)
         for k, v in stemmed_tokens.items():
             if k not in index:

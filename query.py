@@ -79,7 +79,7 @@ def score_query_postings():
 
 def process_query(query):
     trimmed_query = remove_stopwords(query)
-    trimmed_query = stemming.porter2_stemming_tokens(trimmed_query)
+    stemming.porter2_stemming_tokens(trimmed_query)
     return trimmed_query
 
 def find_query(query, filepath_index, filepath_index_list):
