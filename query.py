@@ -9,6 +9,7 @@ from intersect import intersect_query_terms
 import json
 from math import log
 import re
+import time
 # stopwords_list = set([
 #     "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", 
 #     "any", "are", "aren't", "as", "at", "be", "because", "been", "before", "being", 
@@ -72,26 +73,39 @@ def remove_stopwords(query) -> list:
 #     return list_where_found
 
 def print_top5_urls(urls):
-    '''Prints top 5 occurring URLS gathered from a user's query.'''
+    '''Prints top 5 occurring URLs gathered from a user's query.'''
     for i, url in enumerate(urls, 1):
         if i > 5:
             break
         print(f"{i}: {url}")
 
+def get_top5_urls(urls):
+    '''Returns a list of the top 5 URLs gathered from user's query.'''
+    result = []
+    for i, url in enumerate(urls, 1):
+        if i > 5:
+            break
+        result.append(url)
+    return result
+
+def score_query_postings():
+    pass
+
 def process_query(query):
     '''Trims and stems the query and returns a list of tokens in the query'''
     trimmed_query = remove_stopwords(query)
-    trimmed_query = stemming.porter2_stemming_tokens(trimmed_query)
+    stemming.porter2_stemming_tokens(trimmed_query)
     return trimmed_query
 
 def find_query(query, filepath_index, filepath_index_list):
     '''Gathers and returns the intersecting URLs from the query tokens.'''
-    trimmed_query  = process_query(query)
+    trimmed_query  = process_query(query.lower())
     query_postings = get_query_postings(filepath_index, set(trimmed_query))
     query_postings_id = query_postings_to_id(query_postings)
     documents = intersect_query_terms(list(query_postings_id.values()))
     files = get_files(documents, filepath_index_list)
     urls = get_urls(files)
+    urls = get_top5_urls(urls)
     return urls
     
 def get_query_score(query) -> list:
@@ -206,30 +220,22 @@ if __name__ == "__main__":
     print("Posting ID:",postings_id)
     # print("Page Count Size:",get_page_exist_count(postings_id))
 
-    # intersections = intersect_query_terms(list(postings_id.values()))
-    # print("Intersection:", intersections)
-
-    # reduced = reduce_query_pages(postings_id)
-
-    # occurs = query_occurrences_per_page(postings)
-    # print("Occurs for Each Word per Page:",occurs)
-
-    
-
     score_list = get_query_score(query)
     print(score_list)
 
-    # print(find_query(query, "index.txt", "index_list.txt"))
-
-    # # At least the following queries should be used to test your retrieval:
-    # index1 = "index.txt"
-    # index2 = "index_list.txt"
-    # query = input("Enter query (q to quit): ")
-    # while query.strip() != "q":  # Check if input is empty or only whitespace
-    #     urls = find_query(query, index1, index2)
-    #     print_top5_urls(urls)
-    #     query = input("Enter query: ")
-    # print("END")
+    # At least the following queries should be used to test your retrieval:
+    index1 = "/Users/egatchal/Desktop/Projects/ReactFlaskBasic/flask-server/Assignment3/index.txt"
+    index2 = "/Users/egatchal/Desktop/Projects/ReactFlaskBasic/flask-server/Assignment3/index_list.txt"
+    
+    query = input("Enter query (q to quit): ")
+    while query.strip() != "q":  # Check if input is empty or only whitespace
+        starttime = time.time()
+        urls = find_query(query, index1, index2)
+        print_top5_urls(urls)
+        endtime = time.time()
+        # print(f"Time: {endtime-starttime}")
+        query = input("Enter query: ")
+    print("END")
     
     # test_list = get_documents(result)
     # print(test_list)

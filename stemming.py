@@ -21,9 +21,14 @@ def hybrid_stemming(token, length_threshold = 10):
         return (stemmer2.stem(word), tag)
         
         
+def porter2_stemming_tokens_with_tags(tokens):
+    for i in range(len(tokens)):
+        tokens[i][0] = stemmer3.stem(tokens[i][0])
+
 def porter2_stemming_tokens(tokens):
     '''Stems each token using the Porter2Stemmer and returns the list of tokens.'''
-    return [stemmer3.stem(token) for token in tokens]
+    for i in range(len(tokens)):
+        tokens[i] = stemmer3.stem(tokens[i])
 
 def porter2_stem_word(word):
     '''Stems a token using the Porter2Stemmer and returns token.'''
@@ -36,5 +41,7 @@ def hybrid_stemming_tokens(tokens):
 
 
 if __name__ ==  "__main__":
-    tokens = ["stresses", "gaps", "gas", "ties", "cries", "stress", "agreed", "feed", "fished", "pirating", "falling", "dripping", "hoping"]
-    
+    tokens = ["learning", "gaps", "gas", "ties", "cries", "stress", "agreed", "feed", "fished", "pirating", "falling", "dripping", "hoping", "Lopes,"]
+    print(tokens)
+    porter2_stemming_tokens(tokens)
+    print(tokens)
