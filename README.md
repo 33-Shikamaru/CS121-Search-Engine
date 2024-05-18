@@ -17,8 +17,9 @@ TBD
 2. Install dependencies by running `pip install -r requirements.txt`
 
 ## Usage
-1. Execute the program by `python run.py`
-2. Search documents using the custom UI
+1. Exectute the index creation by `python index.py`
+2. Execute the query program by `python query.py`
+3. Search documents using the custom UI
 
 ## Features
 TBD
