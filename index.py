@@ -8,6 +8,7 @@ from posting import Posting, PostingList, encode_posting, decode_posting, decode
 id_to_document = dict()
     
 def build_index(documents):
+    '''Builds an inverted index from list of documents and returns a dict of updated information.'''
     index = dict()
     for n, d in enumerate(documents, 1):
         id_to_document[n] = d 
@@ -23,6 +24,7 @@ def build_index(documents):
     return index
 
 def build_index2(documents):
+    '''Builds an inverted index from list of documents and returns a dict of updated information.'''
     index = dict()
     for n, d in enumerate(documents, 1):
         id_to_document[n] = d 
@@ -38,6 +40,7 @@ def build_index2(documents):
     return index
 
 def get_documents(folder_path, flag = True, file_count = 10):
+    '''Gathers and returns a list of filepaths from a folder passed in.'''
     documents = []
     for root, _, files in os.walk(folder_path):
         if flag and len(documents) > file_count:
@@ -49,6 +52,7 @@ def get_documents(folder_path, flag = True, file_count = 10):
     return documents
     
 def get_stats():
+    '''Loads and prints statistical data from the .txt files using our Pickle storing system.'''
     p1 = pickle_storing.load_pickled_data("index_data.pickle")
     p2 = pickle_storing.load_pickled_data("id_doc_data.pickle")
 
@@ -57,6 +61,10 @@ def get_stats():
     print("Size of Index (in Kilobytes):", pickle_storing.get_pickle_file_size("index_data.pickle"))
 
 def save_index(index:dict[str, PostingList]):
+    '''
+    Saves a string containing page location and token count to to the index.txt file.\n
+    Example: {token_exists_in_page} : {token_occurrence_count}
+    '''
     with open("index.txt", "a+") as f:
         f.seek(0)
         f.truncate()

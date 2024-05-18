@@ -4,6 +4,7 @@ from parse import parse_document
 import re
 
 def get_text_from_json(json_file) -> str:
+    '''Reads file passed in and returns its content in HTML form.'''
 
     with open(json_file, 'rb') as file:
         data = json.load(file)
@@ -12,6 +13,7 @@ def get_text_from_json(json_file) -> str:
     return soup
 
 def get_token_count(list) -> dict:
+    '''Count the unique tokens in a given list and return as a dict.'''
     important_text_dict = dict()
     for token in list:
         if token in important_text_dict:
@@ -22,6 +24,7 @@ def get_token_count(list) -> dict:
         
 
 def get_tokens_with_tags(element):
+    '''Gathers all tokens inside of a tag from the content passed in.'''
     result = []
     for tag in element.find_all():
         if tag.get_text().strip():
@@ -54,12 +57,14 @@ def get_tokens_with_tags(element):
     #                 yield token, element.name
 
 def get_tokens_without_tags(element):
+    '''Returns all token not in a tag, as a list, from the content passed in. '''
     if element.get_text().strip():
         return parse_document(element.get_text().strip())
     else:
         return []
 
 def print_tokens_and_tags(token_tags) -> None:
+    '''Prints tokens and it's tag.'''
     for token,tag in token_tags:
         print("Token: '{}' | Tag: '{}'".format(token,tag))
 

@@ -1,6 +1,7 @@
 import re
 
 def is_alnum(char) -> bool:
+    '''Checks if char passed in as an argument is alphanumeric.'''
     pattern = r"[a-zA-Z0-9]"
     return re.match(pattern, char)
     

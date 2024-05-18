@@ -2,6 +2,7 @@ from posting import decode_posting_list, print_posting
 import json
 
 def get_query_postings(filepath, queries):
+    '''Returns the location of a token (from a query) in the index.txt file.'''
     count = 0
     query_postings = dict()
     
@@ -24,6 +25,7 @@ def get_query_postings(filepath, queries):
     return query_postings
 
 def query_postings_to_id(query_postings):
+    '''Returns a dict of query tokens and the set of pages they exist in.'''
     query_postings_id = dict()
     for k, v in query_postings.items():
         ids = set()
@@ -33,6 +35,7 @@ def query_postings_to_id(query_postings):
     return query_postings_id
 
 def get_files(posting_ids, filepath_index_list):
+    '''Gather and return list of filepaths from posting_ids in index_list.txt file.'''
     filepaths = []
     
     with open(filepath_index_list, "r") as f:
@@ -43,6 +46,7 @@ def get_files(posting_ids, filepath_index_list):
     return filepaths
 
 def get_urls(filepaths):
+    '''Gathers and returns a list of URLs from filepath.'''
     urls = []
     for filepath in filepaths:
         with open(filepath, 'rb') as file:
@@ -52,6 +56,7 @@ def get_urls(filepaths):
 
 if __name__ == "__main__":
     query = get_query_postings("index.txt", set(["Classes", "The", "Transformative", "Irvine", "2020ICS"]))
+    print(query)
     query_id = query_postings_to_id(query)
 
     print(query_id)

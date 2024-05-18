@@ -7,6 +7,8 @@ import os
 from index_data import get_query_postings, query_postings_to_id, get_files, get_urls
 from intersect import intersect_query_terms
 import json
+from math import log
+import re
 # stopwords_list = set([
 #     "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", 
 #     "any", "are", "aren't", "as", "at", "be", "because", "been", "before", "being", 
@@ -33,6 +35,7 @@ import json
 
 # Used the stop word set from nltk
 stop_words = set(stopwords.words("english"))
+size_of_index = 0
 
 '''
     query = "the quick brown fox jumps over the lazy dog"
@@ -40,6 +43,7 @@ stop_words = set(stopwords.words("english"))
     print(result) --> ['quick', 'brown', 'fox', 'jumps', 'lazy', 'dog']
 '''
 def remove_stopwords(query) -> list:
+    '''Removes all stopwords from the query and returns a list of query words.'''
     trimmed_query = []
     if query:
         for word in query.split():
@@ -68,17 +72,20 @@ def remove_stopwords(query) -> list:
 #     return list_where_found
 
 def print_top5_urls(urls):
+    '''Prints top 5 occurring URLS gathered from a user's query.'''
     for i, url in enumerate(urls, 1):
         if i > 5:
             break
         print(f"{i}: {url}")
 
 def process_query(query):
+    '''Trims and stems the query and returns a list of tokens in the query'''
     trimmed_query = remove_stopwords(query)
     trimmed_query = stemming.porter2_stemming_tokens(trimmed_query)
     return trimmed_query
 
 def find_query(query, filepath_index, filepath_index_list):
+    '''Gathers and returns the intersecting URLs from the query tokens.'''
     trimmed_query  = process_query(query)
     query_postings = get_query_postings(filepath_index, set(trimmed_query))
     query_postings_id = query_postings_to_id(query_postings)
@@ -87,7 +94,98 @@ def find_query(query, filepath_index, filepath_index_list):
     urls = get_urls(files)
     return urls
     
+def get_query_score(query) -> list:
+    '''Returns a total query score from the intersecting pages of the query tokens.\n
+    (based on token occurrence and total size of the indexer)
+    '''
+    scores_per_page = dict()
+    trimmed_query = process_query(query)
+    query_postings = get_query_postings("index.txt", trimmed_query)
+    query_postings_id = query_postings_to_id(query_postings) # used only for the tf_idf
 
+
+    reduced = reduce_query_pages(query_postings_id)
+    occurrences_per_page = query_occurrences_per_page(query_postings)
+
+    for word in trimmed_query:
+        if word in reduced:
+            scores_per_page[word] = {}
+            df = len(query_postings_id[word])
+            idf = log(get_size_of_index()/ df)
+            count = 0
+            for page_id in occurrences_per_page[word]:
+                # print(page_id)
+                tf = page_id.split(':')[1]
+                # print("Occurs:",tf)
+                tf_idf = (1 + log(int(tf))) * idf
+                occurrences_per_page[word][count] = tf_idf
+                count += 1
+
+    return occurrences_per_page
+
+
+# def get_page_exist_count(query_dict):
+#     '''
+#     Gets the size of a query's token set of pages (where it exists), and returns the counts as a list.\n
+#     (Returned list maintains order of the query tokens)
+#     '''
+#     list_of_occurs = []
+#     for key in query_dict:
+#         list_of_occurs.append(len(query_dict[key]))
+#     return list_of_occurs
+
+
+def get_size_of_index() -> int:
+    '''Updates and returns the size of the index.txt file.'''
+    global size_of_index
+    if size_of_index == 0:
+        count = 0
+        with open("index.txt", 'r') as file:
+            for line in file:
+                count += 1
+        size_of_index = count
+    return size_of_index
+
+
+def query_occurrences_per_page(dictionary) -> dict:
+    '''Returns a dict of tokens and their list of page existences along with their token occurrence count. '''
+    pattern = r'\d+:\d+'
+    word_with_occurs = dict()
+
+    # NOTE: !!!
+    # if we are looking for all tokens that are similar too, use this
+    # for example, "Classes" gets trimmed to "Class", but when we find all occurrences we will
+    # get the list from BOTH "Classes" & "Class" even tho its been trimmed
+    # with open("index.txt", 'r') as file:
+    #     for line in file:
+    #         for word in dictionary:
+    #             if word in line:
+    #                 matches = re.findall(pattern, line)
+    #                 if word not in word_with_occurs:
+    #                     word_with_occurs[word] = list(matches)
+    #                 break
+
+
+    with open("index.txt", 'r') as file:
+        for line in file:
+            for word in dictionary:
+                if word == line.split(':')[0]:
+                    matches = re.findall(pattern, line)
+                    if word not in word_with_occurs:
+                        word_with_occurs[word] = list(matches)
+                    break
+    return word_with_occurs
+
+
+def reduce_query_pages(postings_id):
+    ''''''
+    intersections = intersect_query_terms(list(postings_id.values()))
+    for key, page_set in postings_id.items():
+        for page in page_set:
+            if page in intersections:
+                postings_id[key] = intersections
+                break
+    return postings_id
 
 
 
@@ -98,22 +196,40 @@ if __name__ == "__main__":
     # sol = find_using_index_file(tokens)
     # print(sol)
 
-    # f = open("index.txt")
-    # f.seek(0)
-    # f.readline()
-    # print(len(f.readline()))
-    # print(f.readline())
+    query = "Classes The Transformative Irvine 2020ICS"
+    trimmed = process_query(query)
+    print("List of query:", query)
+    print("List of trimmed query:", trimmed)
 
+    postings = get_query_postings("index.txt", trimmed)
+    postings_id = query_postings_to_id(postings)
+    print("Posting ID:",postings_id)
+    # print("Page Count Size:",get_page_exist_count(postings_id))
 
-    # At least the following queries should be used to test your retrieval:
-    index1 = "index.txt"
-    index2 = "index_list.txt"
-    query = input("Enter query (q to quit): ")
-    while query.strip() != "q":  # Check if input is empty or only whitespace
-        urls = find_query(query, index1, index2)
-        print_top5_urls(urls)
-        query = input("Enter query: ")
-    print("END")
+    # intersections = intersect_query_terms(list(postings_id.values()))
+    # print("Intersection:", intersections)
+
+    # reduced = reduce_query_pages(postings_id)
+
+    # occurs = query_occurrences_per_page(postings)
+    # print("Occurs for Each Word per Page:",occurs)
+
+    
+
+    score_list = get_query_score(query)
+    print(score_list)
+
+    # print(find_query(query, "index.txt", "index_list.txt"))
+
+    # # At least the following queries should be used to test your retrieval:
+    # index1 = "index.txt"
+    # index2 = "index_list.txt"
+    # query = input("Enter query (q to quit): ")
+    # while query.strip() != "q":  # Check if input is empty or only whitespace
+    #     urls = find_query(query, index1, index2)
+    #     print_top5_urls(urls)
+    #     query = input("Enter query: ")
+    # print("END")
     
     # test_list = get_documents(result)
     # print(test_list)

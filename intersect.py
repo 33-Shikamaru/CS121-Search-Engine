@@ -1,5 +1,5 @@
 def intersect_query_terms(query_list):
-    
+    '''Returns a set of documents that the query terms have in common.'''
     if not query_list:
         return set()
     
