@@ -74,6 +74,14 @@ def print_top5_urls(urls):
             break
         print(f"{i}: {url}")
 
+def get_top5_urls(urls):
+    result = []
+    for i, url in enumerate(urls, 1):
+        if i > 5:
+            break
+        result.append(url)
+    return result
+
 def score_query_postings():
     pass
 
@@ -83,12 +91,13 @@ def process_query(query):
     return trimmed_query
 
 def find_query(query, filepath_index, filepath_index_list):
-    trimmed_query  = process_query(query)
+    trimmed_query  = process_query(query.lower())
     query_postings = get_query_postings(filepath_index, set(trimmed_query))
     query_postings_id = query_postings_to_id(query_postings)
     documents = intersect_query_terms(list(query_postings_id.values()))
     files = get_files(documents, filepath_index_list)
     urls = get_urls(files)
+    urls = get_top5_urls(urls)
     return urls
 
 if __name__ == "__main__": 
@@ -104,8 +113,8 @@ if __name__ == "__main__":
 
 
     # At least the following queries should be used to test your retrieval:
-    index1 = "index.txt"
-    index2 = "index_list.txt"
+    index1 = "/Users/egatchal/Desktop/Projects/ReactFlaskBasic/flask-server/Assignment3/index.txt"
+    index2 = "/Users/egatchal/Desktop/Projects/ReactFlaskBasic/flask-server/Assignment3/index_list.txt"
     
     query = input("Enter query (q to quit): ")
     while query.strip() != "q":  # Check if input is empty or only whitespace
@@ -113,7 +122,7 @@ if __name__ == "__main__":
         urls = find_query(query, index1, index2)
         print_top5_urls(urls)
         endtime = time.time()
-        print(f"Time: {endtime-starttime}")
+        # print(f"Time: {endtime-starttime}")
         query = input("Enter query: ")
     print("END")
     
