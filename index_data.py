@@ -5,6 +5,7 @@ def get_query_postings(filepath, queries):
     '''Returns the location of a token (from a query) in the index.txt file.'''
     count = 0
     query_postings = {query: PostingList() for query in queries}
+    # query_postings = dict()
     
     with open(filepath, "r") as f:
         while count < len(queries):

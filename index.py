@@ -5,8 +5,9 @@ from important_text import get_tokens_with_tags, get_text_from_json, get_tokens_
 import pickle_storing
 import query
 from posting import Posting, PostingList, encode_posting, decode_posting, decode_posting_list
+from math import log
 id_to_document = dict()
-    
+
 def build_index(documents):
     '''Builds an inverted index from list of documents and returns a dict of updated information.'''
     index = dict()
@@ -21,7 +22,37 @@ def build_index(documents):
                 index[k] = PostingList()
             index[k].add(Posting(n, v[0], v[1], v[2]))
         print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
+    index = dict(sorted(index.items()))
+
+    # temp_container = dict()
+    # for token, postings_dict in index.items():
+    #     page_freq_pairs = []
+    #     for posting in postings_dict.postings:
+    #         page_freq_pairs.append(f"{posting.d_id}:{posting.frequency}")
+    #     print(f"{token}: {', '.join(page_freq_pairs)}")
+
+        # temp_container[token] = set(page_freq_pairs)
+    
+    len_of_docs = len(id_to_document) # move to the top
+
+    for token, postings_list in index.items():
+        postings = postings_list.get()
+        for posting in postings_list.get():
+            len_of_postings =len(postings)
+            tf = 1 + log(posting.frequency)
+            idf = log(len_of_docs/len_of_postings)
+            tf_idf = tf * idf
+            posting.tf_idf = tf_idf 
+
     return index
+
+
+def get_query_score(query) -> list:
+    '''Returns a total query score from the intersecting pages of the query tokens.\n
+    (based on token occurrence and total size of the indexer)
+    '''
+    
+    return 
 
 def build_index2(documents):
     '''Builds an inverted index from list of documents and returns a dict of updated information.'''
@@ -85,15 +116,24 @@ def save_index(index:dict[str, PostingList]):
             entry = f"{k}: {v}\n"
             f.write(entry)
 
+def get_size_of_index(index_dict) -> int:
+    '''Gets the size of the index file.'''
+    return len(index_dict)
+
+def index_chunker(index) -> int:
+    '''Split the index file into three separate chunks for efficiency.'''
+    chunk_size = int(get_size_of_index(index)/3) + 1
+    return chunk_size
 
 if __name__ == "__main__":
-    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
-    # documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
+    # documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
+    documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
     
     index = build_index(documents)
     save_index(index)
     
     print("END")
+
     
     # index = build_index(["/Users/egatchal/Desktop/Assignments/CS121/DEV/chenli_ics_uci_edu/0dd51496522b853a3cd23b185ecdd452cb906d3ec82819f2a4c3bce2d39cefe4.json"])
     # save_index(index)

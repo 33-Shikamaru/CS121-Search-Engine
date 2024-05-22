@@ -1,9 +1,10 @@
 class Posting:
-    def __init__(self, d_id, frequency, fields=None, positions=None) -> None:
+    def __init__(self, d_id, frequency, fields=None, positions=None, tf_idf=0) -> None:
         self.d_id = d_id
         self.frequency = frequency  
         self.fields = fields
         self.positions = positions
+        self.tf_idf = tf_idf
 
 class PostingList:
     def __init__(self) -> None:
@@ -17,7 +18,7 @@ class PostingList:
 
 def encode_posting(posting_obj:Posting) -> str:
     '''Encodes a posting object's information and returns it as a string.'''
-    encoded_posting = f"{posting_obj.d_id}/{posting_obj.frequency}/{posting_obj.fields}/{posting_obj.positions}&"
+    encoded_posting = f"{posting_obj.d_id}/{posting_obj.frequency}/{posting_obj.fields}/{posting_obj.positions}/{posting_obj.tf_idf}&"
     return encoded_posting
 
     
@@ -26,12 +27,13 @@ def decode_posting(posting_str:str) -> Posting:
     '''Decodes a string representation of a posting, into a Posting object.'''
     posting_fields = posting_str.strip().split("/")
     id = int(posting_fields[0])
-    td_idf = int(posting_fields[1])
+    frequency = int(posting_fields[1])
     fields = posting_fields[2]
     fields = set([tag.strip().strip("'") for tag in fields[1:len(fields)-1].split(',')])
     positions = posting_fields[3]
     positions = [int(position) for position in positions[1:len(positions)-1].split(',')]
-    return Posting(id, td_idf, fields, positions)
+    tf_idf = float(posting_fields[4])
+    return Posting(id, frequency, fields, positions, tf_idf)
 
 def decode_posting_list(postings_string:str) -> PostingList:
     '''Decodes a string representation of a posting, into a Posting object.'''

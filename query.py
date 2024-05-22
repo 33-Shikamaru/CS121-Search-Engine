@@ -36,7 +36,7 @@ import time
 
 # Used the stop word set from nltk
 stop_words = set(stopwords.words("english"))
-size_of_index = 0
+# size_of_index = 0
 
 '''
     query = "the quick brown fox jumps over the lazy dog"
@@ -88,11 +88,14 @@ def get_top5_urls(urls):
         result.append(url)
     return result
 
-def score_query_postings():
-    pass
 
-def process_query(query):
+def process_query(query) -> list:
     '''Trims and stems the query and returns a list of tokens in the query'''
+    token_list = query.split()
+    if len(token_list) <= 3 or get_query_proportion(token_list) <= 0.35:
+        stemming.porter2_stemming_tokens(token_list)
+        return token_list
+
     trimmed_query = remove_stopwords(query)
     stemming.porter2_stemming_tokens(trimmed_query)
     return trimmed_query
@@ -108,34 +111,33 @@ def find_query(query, filepath_index, filepath_index_list):
     urls = get_top5_urls(urls)
     return urls
     
-def get_query_score(query) -> list:
-    '''Returns a total query score from the intersecting pages of the query tokens.\n
-    (based on token occurrence and total size of the indexer)
-    '''
-    scores_per_page = dict()
-    trimmed_query = process_query(query)
-    query_postings = get_query_postings("index.txt", trimmed_query)
-    query_postings_id = query_postings_to_id(query_postings) # used only for the tf_idf
+# def get_query_score(query) -> list:
+#     '''Returns a total query score from the intersecting pages of the query tokens.\n
+#     (based on token occurrence and total size of the indexer)
+#     '''
+#     scores_per_page = dict()
+#     trimmed_query = process_query(query)
+#     query_postings = get_query_postings("index.txt", trimmed_query)
+#     query_postings_id = query_postings_to_id(query_postings) # used only for the tf_idf
 
+#     reduced = reduce_query_pages(query_postings_id)
+#     occurrences_per_page = query_occurrences_per_page(query_postings)
 
-    reduced = reduce_query_pages(query_postings_id)
-    occurrences_per_page = query_occurrences_per_page(query_postings)
+#     for word in trimmed_query:
+#         if word in reduced:
+#             scores_per_page[word] = {}
+#             df = len(query_postings_id[word])
+#             idf = log(get_size_of_index()/ df)
+#             count = 0
+#             for page_id in occurrences_per_page[word]:
+#                 # print(page_id)
+#                 tf = page_id.split(':')[1]
+#                 # print("Occurs:",tf)
+#                 tf_idf = (1 + log(int(tf))) * idf
+#                 occurrences_per_page[word][count] = tf_idf
+#                 count += 1
 
-    for word in trimmed_query:
-        if word in reduced:
-            scores_per_page[word] = {}
-            df = len(query_postings_id[word])
-            idf = log(get_size_of_index()/ df)
-            count = 0
-            for page_id in occurrences_per_page[word]:
-                # print(page_id)
-                tf = page_id.split(':')[1]
-                # print("Occurs:",tf)
-                tf_idf = (1 + log(int(tf))) * idf
-                occurrences_per_page[word][count] = tf_idf
-                count += 1
-
-    return occurrences_per_page
+#     return occurrences_per_page
 
 
 # def get_page_exist_count(query_dict):
@@ -148,17 +150,6 @@ def get_query_score(query) -> list:
 #         list_of_occurs.append(len(query_dict[key]))
 #     return list_of_occurs
 
-
-def get_size_of_index() -> int:
-    '''Updates and returns the size of the index.txt file.'''
-    global size_of_index
-    if size_of_index == 0:
-        count = 0
-        with open("index.txt", 'r') as file:
-            for line in file:
-                count += 1
-        size_of_index = count
-    return size_of_index
 
 
 def query_occurrences_per_page(dictionary) -> dict:
@@ -191,17 +182,19 @@ def query_occurrences_per_page(dictionary) -> dict:
     return word_with_occurs
 
 
-def reduce_query_pages(postings_id):
-    ''''''
-    intersections = intersect_query_terms(list(postings_id.values()))
-    for key, page_set in postings_id.items():
-        for page in page_set:
-            if page in intersections:
-                postings_id[key] = intersections
-                break
-    return postings_id
+# def reduce_query_pages(postings_id):
+#     ''''''
+#     intersections = intersect_query_terms(list(postings_id.values()))
+#     for key, page_set in postings_id.items():
+#         for page in page_set:
+#             if page in intersections:
+#                 postings_id[key] = intersections
+#                 break
+#     return postings_id
 
-
+def get_query_proportion(token_list) -> float:
+    count = sum(1 for token in token_list if token.lower() not in stop_words)
+    return count / len(token_list)
 
 
 
@@ -210,32 +203,29 @@ if __name__ == "__main__":
     # sol = find_using_index_file(tokens)
     # print(sol)
 
-    query = "Classes The Transformative Irvine 2020ICS"
+    # query = "Classes The Transformative Irvine 2020ICS"
+    query = "to be or not to be"
     trimmed = process_query(query)
     print("List of query:", query)
     print("List of trimmed query:", trimmed)
 
-    postings = get_query_postings("index.txt", trimmed)
-    postings_id = query_postings_to_id(postings)
-    print("Posting ID:",postings_id)
-    # print("Page Count Size:",get_page_exist_count(postings_id))
+    # print(get_query_proportion(query.split()))
 
-    score_list = get_query_score(query)
-    print(score_list)
+
 
     # At least the following queries should be used to test your retrieval:
-    index1 = "/Users/egatchal/Desktop/Projects/ReactFlaskBasic/flask-server/Assignment3/index.txt"
-    index2 = "/Users/egatchal/Desktop/Projects/ReactFlaskBasic/flask-server/Assignment3/index_list.txt"
+    # index1 = "/Users/egatchal/Desktop/Projects/ReactFlaskBasic/flask-server/Assignment3/index.txt"
+    # index2 = "/Users/egatchal/Desktop/Projects/ReactFlaskBasic/flask-server/Assignment3/index_list.txt"
     
-    query = input("Enter query (q to quit): ")
-    while query.strip() != "q":  # Check if input is empty or only whitespace
-        starttime = time.time()
-        urls = find_query(query, index1, index2)
-        print_top5_urls(urls)
-        endtime = time.time()
-        # print(f"Time: {endtime-starttime}")
-        query = input("Enter query: ")
-    print("END")
+    # query = input("Enter query (q to quit): ")
+    # while query.strip() != "q":  # Check if input is empty or only whitespace
+    #     starttime = time.time()
+    #     urls = find_query(query, index1, index2)
+    #     print_top5_urls(urls)
+    #     endtime = time.time()
+    #     # print(f"Time: {endtime-starttime}")
+    #     query = input("Enter query: ")
+    # print("END")
     
     # test_list = get_documents(result)
     # print(test_list)
