@@ -111,7 +111,7 @@ def find_query(query, filepath_index, filepath_index_list):
     urls = get_top5_urls(urls)
     return urls
     
-# def get_query_score(query) -> list:
+# def get_query_score(query_list) -> list:
 #     '''Returns a total query score from the intersecting pages of the query tokens.\n
 #     (based on token occurrence and total size of the indexer)
 #     '''

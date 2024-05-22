@@ -7,6 +7,8 @@ import query
 from posting import Posting, PostingList, encode_posting, decode_posting, decode_posting_list
 from math import log
 id_to_document = dict()
+len_of_docs = len(id_to_document)
+
 
 def build_index(documents):
     '''Builds an inverted index from list of documents and returns a dict of updated information.'''
@@ -24,17 +26,6 @@ def build_index(documents):
         print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
     index = dict(sorted(index.items()))
 
-    # temp_container = dict()
-    # for token, postings_dict in index.items():
-    #     page_freq_pairs = []
-    #     for posting in postings_dict.postings:
-    #         page_freq_pairs.append(f"{posting.d_id}:{posting.frequency}")
-    #     print(f"{token}: {', '.join(page_freq_pairs)}")
-
-        # temp_container[token] = set(page_freq_pairs)
-    
-    len_of_docs = len(id_to_document) # move to the top
-
     for token, postings_list in index.items():
         postings = postings_list.get()
         for posting in postings_list.get():
@@ -46,13 +37,6 @@ def build_index(documents):
 
     return index
 
-
-def get_query_score(query) -> list:
-    '''Returns a total query score from the intersecting pages of the query tokens.\n
-    (based on token occurrence and total size of the indexer)
-    '''
-    
-    return 
 
 def build_index2(documents):
     '''Builds an inverted index from list of documents and returns a dict of updated information.'''
@@ -125,13 +109,81 @@ def index_chunker(index) -> int:
     chunk_size = int(get_size_of_index(index)/3) + 1
     return chunk_size
 
+def merge_indexes(batches) -> None:
+
+    list_of_files = []
+    for i in range(batches):
+        list_of_files.append(open(f"index{i+1}.txt"))
+    
+    list_of_tokens = []    
+    for index in list_of_files:
+        try:
+            index.readline()
+            line = index.split(":",1)
+            token = line[0]
+            posting_list = line[1]
+            list_of_tokens.append(tuple(token,posting_list))
+        except:
+            continue
+    count = batches
+    with open('large_index.txt', 'a+') as file_out:
+        file_out.seek(0)
+        file_out.truncate()
+        while(count > 0):
+            min_token, min_index = list_of_tokens[0], 0
+            length = len(list_of_tokens)
+            for i, token_i in enumerate(range(1, length), 1):
+                value = list_of_tokens[token_i]
+                if value[0] < min_token:
+                    min_token, min_index = value, i  
+
+            check = file_out.readlines()[-1]
+            value = check.split(":",1)
+            if check and value[0] == min_token[0]:
+                # value.append(decode_posting(min_token))
+                # find the last "\n" char and go one back and append to the posting
+                # make sure to use .strip() ^
+            else:
+                entry = f"{min_token[0]}: {encode_posting(min_token[1])}\n"
+                file_out.write(entry)
+
+            line = list_of_files[min_index].readline()
+            if line == "":
+                list_of_tokens.pop(min_index)
+                list_of_files.pop(min_index)
+        
+            
+        # lines = [file.readline() for file in list_of_files]
+
+
+    #     # with open(index1, 'r') as f1, open(index2, 'r') as f2:
+    # # with open('index1.txt', 'r') as f1, open('index2.txt', 'r') as f2:
+    #     index1_contents = f1.readlines()
+    #     index2_contents = f2.readlines()
+
+    #     sorted1 = sorted(index1_contents)
+    #     sorted2 = sorted(index2_contents)
+
+    count1 = count2 = 0
+    for line in sorted1:
+        if line[count1] < sorted2[count2]:
+            merged_index = sorted1[line].split(" ")
+            count1 += 1
+        else:
+            merged_index = sorted2[line].split(" ")
+            count2 += 1
+    with open('large_index.txt', 'w') as file_out:
+        file_out.writelines(merged_index)
+
 if __name__ == "__main__":
     # documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
     documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
     
-    index = build_index(documents)
-    save_index(index)
+    # index = build_index(documents)
+    # save_index(index)
     
+    merge_indexes("test1.txt", "test2.txt")
+
     print("END")
 
     
