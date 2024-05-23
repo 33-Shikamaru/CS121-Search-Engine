@@ -10,8 +10,6 @@ import json
 from math import log
 import re
 import time
-# from posting import encode_posting
-import posting
 # stopwords_list = set([
 #     "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", 
 #     "any", "are", "aren't", "as", "at", "be", "because", "been", "before", "being", 
@@ -199,6 +197,9 @@ def get_query_proportion(token_list) -> float:
     return count / len(token_list)
 
 def get_query_score(query_list) -> float:
+    '''Returns a total query score from the intersecting pages of the query tokens.\n
+    (based on token occurrence and total size of the indexer)
+    '''
     scores = []
     postings = get_query_postings("index.txt", query_list)
     for token, postings_list in postings.items():
@@ -220,7 +221,7 @@ if __name__ == "__main__":
     print("List of trimmed query:", trimmed)
 
     # print(get_query_proportion(query.split()))
-    
+
     total_query_score = get_query_score(trimmed)
     print(total_query_score)
 

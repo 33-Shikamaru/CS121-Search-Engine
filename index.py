@@ -6,25 +6,92 @@ import pickle_storing
 import query
 from posting import Posting, PostingList, encode_posting, decode_posting, decode_posting_list
 from math import log
+from chunker import chunk_index
 id_to_document = dict()
 
+# returns list of batches
+def get_batches(documents, num_batches = 3):
+    docs_len = len(documents)
+    base_size = docs_len // num_batches
+    remainder = docs_len % num_batches
+    
+    batches = []
+    start_index = 0
+    
+    for i in range(num_batches):
+        batch_size = base_size + (1 if i < remainder else 0)
+        batch = documents[start_index:start_index + batch_size]
+        batches.append(batch)
+        start_index += batch_size
+        
+    return batches
 
-def build_index(documents):
+def build_index(documents, batch_size):
     '''Builds an inverted index from list of documents and returns a dict of updated information.'''
+    chunk = 1
+    id_to_document = dict()
     index = dict()
-    for n, d in enumerate(documents, 1):
-        id_to_document[n] = d 
-        text = get_text_from_json(d)
-        stemmed_tokens = get_tokens_with_tags(text)
-        stemming.porter2_stemming_tokens_with_tags(stemmed_tokens)
-        stemmed_tokens = compute_token_frequencies(stemmed_tokens)
-        for k, v in stemmed_tokens.items():
-            if k not in index:
-                index[k] = PostingList()
-            index[k].add(Posting(n, v[0], v[1], v[2]))
-        print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
-    index = dict(sorted(index.items()))
+                                                        
+                                            # get batch of documents
+                                                # check if batch is empty if true then exit
+                                                # run parser and stemmer
+                                            # If batch is finished save the chunk
+                                            # create final index
+                                            
+                                            # 1. get a batch of documents
+                                            # 2. parse and stem batch, and add into index
+                                            # 3. save index onto disk (index1.txt)
+                                            # 4. clear index
+        
+    
+    batch_list = get_batches(documents, batch_size)
+    n = 1
+    for batch in batch_list:
+        for d in batch:
+            id_to_document[n] = d 
+            text = get_text_from_json(d)
+            stemmed_tokens = get_tokens_with_tags(text)
+            stemming.porter2_stemming_tokens_with_tags(stemmed_tokens)
+            stemmed_tokens = compute_token_frequencies(stemmed_tokens)
+            for k, v in stemmed_tokens.items():
+                if k not in index:
+                    index[k] = PostingList()
+                index[k].add(Posting(n, v[0], v[1], v[2]))
+            print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
+            n += 1
+            
+        index = dict(sorted(index.items()))
+        chunk_index(index, id_to_document, chunk)
+        index.clear()
+        id_to_document.clear()
+        chunk += 1
+    
+    '''
+    # for n, d in enumerate(documents, 1):
+    #     id_to_document[n] = d 
+    #     text = get_text_from_json(d)
+    #     stemmed_tokens = get_tokens_with_tags(text)
+    #     stemming.porter2_stemming_tokens_with_tags(stemmed_tokens)
+    #     stemmed_tokens = compute_token_frequencies(stemmed_tokens)
+    #     for k, v in stemmed_tokens.items():
+    #         if k not in index:
+    #             index[k] = PostingList()
+    #         index[k].add(Posting(n, v[0], v[1], v[2]))
+    #     print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
+    # index = dict(sorted(index.items()))
+    
+    # chunk_index(index, chunk)
 
+    # temp_container = dict()
+    # for token, postings_dict in index.items():
+    #     page_freq_pairs = []
+    #     for posting in postings_dict.postings:
+    #         page_freq_pairs.append(f"{posting.d_id}:{posting.frequency}")
+    #     print(f"{token}: {', '.join(page_freq_pairs)}")
+
+        # temp_container[token] = set(page_freq_pairs)
+    '''
+    # merge the index
     len_of_docs = len(id_to_document)
 
     for token, postings_list in index.items():
@@ -37,7 +104,6 @@ def build_index(documents):
             posting.tf_idf = tf_idf 
 
     return index
-
 
 def build_index2(documents):
     '''Builds an inverted index from list of documents and returns a dict of updated information.'''
@@ -125,8 +191,7 @@ def merge_indexes(batches) -> None:
             list_of_tokens.append(tuple(token,posting_list))
         except:
             continue
-    # print("Size of files list:", len(list_of_files))
-    # print("Size of tokens list:", len(list_of_tokens))
+
     count = batches
     with open('large_index.txt', 'a+') as file_out:
         file_out.seek(0)
@@ -161,14 +226,10 @@ def merge_indexes(batches) -> None:
 if __name__ == "__main__":
     # documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
     documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
+    # documents = get_documents("/Users/hearty/Assignment3_CS_121/Assignment3/DEV", True) # harpy
     
-    index = build_index(documents)
-    save_index(index)
-    
-    # merge_indexes("test1.txt", "test2.txt")
-
+    index = build_index(documents, 4)
     print("END")
-
     
     # index = build_index(["/Users/egatchal/Desktop/Assignments/CS121/DEV/chenli_ics_uci_edu/0dd51496522b853a3cd23b185ecdd452cb906d3ec82819f2a4c3bce2d39cefe4.json"])
     # save_index(index)
