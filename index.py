@@ -66,6 +66,8 @@ def build_index(documents, batch_size):
         id_to_document.clear()
         chunk += 1
     
+    merge_indexes(chunk-1)
+    
     '''
     # for n, d in enumerate(documents, 1):
     #     id_to_document[n] = d 
@@ -91,19 +93,19 @@ def build_index(documents, batch_size):
 
         # temp_container[token] = set(page_freq_pairs)
     '''
-    # merge the index
-    len_of_docs = len(id_to_document)
+    # # merge the index
+    # len_of_docs = len(id_to_document)
 
-    for token, postings_list in index.items():
-        postings = postings_list.get()
-        for posting in postings_list.get():
-            len_of_postings = len(postings)
-            tf = 1 + log(posting.frequency)
-            idf = log(len_of_docs/len_of_postings)
-            tf_idf = tf * idf
-            posting.tf_idf = tf_idf 
+    # for token, postings_list in index.items():
+    #     postings = postings_list.get()
+    #     for posting in postings_list.get():
+    #         len_of_postings = len(postings)
+    #         tf = 1 + log(posting.frequency)
+    #         idf = log(len_of_docs/len_of_postings)
+    #         tf_idf = tf * idf
+    #         posting.tf_idf = tf_idf 
 
-    return index
+    # return index
 
 def build_index2(documents):
     '''Builds an inverted index from list of documents and returns a dict of updated information.'''
@@ -183,49 +185,57 @@ def merge_indexes(batches) -> None:
     
     list_of_tokens = []    
     for index in list_of_files:
-        try:
-            index.readline()
-            line = index.split(":",1)
-            token = line[0]
-            posting_list = line[1]
-            list_of_tokens.append(tuple(token,posting_list))
-        except:
-            continue
-
+        value = index.readline()
+        print(value)
+        line = value.split(":",1)
+        token = line[0]
+        posting_list = line[1]
+        list_of_tokens.append((token,posting_list))
+        
+    print(list_of_tokens)
     count = batches
-    with open('large_index.txt', 'a+') as file_out:
+    with open('large_index.txt', 'r+') as file_out:
         file_out.seek(0)
         file_out.truncate()
+        last_token = None
         while(count > 0):
+            current_position = file_out.tell()
             min_token, min_index = list_of_tokens[0], 0
             length = len(list_of_tokens)
-            for i, token_i in enumerate(range(1, length), 1):
-                value = list_of_tokens[token_i]
-                if value[0] < min_token:
-                    min_token, min_index = value, i  
 
-            check = file_out.readlines()[-1]
-            value = check.split(":",1)
-            if check and value[0] == min_token[0]:
+            for i in range(1, length):
+                value = list_of_tokens[i]
+                if value[0] < min_token[0]:
+                    min_token, min_index = value, i  
+            
+            if last_token and last_token == min_token[0]:
                 # value.append(decode_posting(min_token)) # prob not the way you want to be doing this
-                new_last_line = check.rstrip('\n') + f"{min_token}\n"
-                file_out.readlines()[-1] = new_last_line
+                file_out.seek(current_position-1)
+                file_out.write(min_token[1].strip())
 
                 # find the last "\n" char and go one back and append to the posting
                 # make sure to use .strip() ^
             else:
-                entry = f"{min_token[0]}: {encode_posting(min_token[1])}\n"
+                entry = f"{min_token[0]}: {min_token[1].strip()}\n"
                 file_out.write(entry)
+            
+            last_token = min_token[0]
+            value = list_of_files[min_index].readline()
 
-            line = list_of_files[min_index].readline()
-            if line == "":
+            if value == "":
                 list_of_tokens.pop(min_index)
                 list_of_files.pop(min_index)
+                count -= 1
+            else:
+                line = value.split(":",1)
+                token = line[0]
+                posting_list = line[1]
+                list_of_tokens[min_index] = (token, posting_list)
 
 
 if __name__ == "__main__":
-    # documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
-    documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
+    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", True) # For Pookiebear
+    # documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
     # documents = get_documents("/Users/hearty/Assignment3_CS_121/Assignment3/DEV", True) # harpy
     
     index = build_index(documents, 4)
