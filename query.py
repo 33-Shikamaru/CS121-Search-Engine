@@ -10,6 +10,8 @@ import json
 from math import log
 import re
 import time
+# from posting import encode_posting
+import posting
 # stopwords_list = set([
 #     "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", 
 #     "any", "are", "aren't", "as", "at", "be", "because", "been", "before", "being", 
@@ -196,6 +198,14 @@ def get_query_proportion(token_list) -> float:
     count = sum(1 for token in token_list if token.lower() not in stop_words)
     return count / len(token_list)
 
+def get_query_score(query_list) -> float:
+    scores = []
+    postings = get_query_postings("index.txt", query_list)
+    for token, postings_list in postings.items():
+        for post in postings_list.get():
+            scores.append(post.tf_idf)
+    return sum(scores)
+        
 
 
 if __name__ == "__main__": 
@@ -210,7 +220,9 @@ if __name__ == "__main__":
     print("List of trimmed query:", trimmed)
 
     # print(get_query_proportion(query.split()))
-
+    
+    total_query_score = get_query_score(trimmed)
+    print(total_query_score)
 
 
     # At least the following queries should be used to test your retrieval:

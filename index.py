@@ -7,7 +7,6 @@ import query
 from posting import Posting, PostingList, encode_posting, decode_posting, decode_posting_list
 from math import log
 id_to_document = dict()
-len_of_docs = len(id_to_document)
 
 
 def build_index(documents):
@@ -26,10 +25,12 @@ def build_index(documents):
         print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
     index = dict(sorted(index.items()))
 
+    len_of_docs = len(id_to_document)
+
     for token, postings_list in index.items():
         postings = postings_list.get()
         for posting in postings_list.get():
-            len_of_postings =len(postings)
+            len_of_postings = len(postings)
             tf = 1 + log(posting.frequency)
             idf = log(len_of_docs/len_of_postings)
             tf_idf = tf * idf
@@ -110,7 +111,6 @@ def index_chunker(index) -> int:
     return chunk_size
 
 def merge_indexes(batches) -> None:
-
     list_of_files = []
     for i in range(batches):
         list_of_files.append(open(f"index{i+1}.txt"))
@@ -125,6 +125,8 @@ def merge_indexes(batches) -> None:
             list_of_tokens.append(tuple(token,posting_list))
         except:
             continue
+    # print("Size of files list:", len(list_of_files))
+    # print("Size of tokens list:", len(list_of_tokens))
     count = batches
     with open('large_index.txt', 'a+') as file_out:
         file_out.seek(0)
@@ -140,7 +142,10 @@ def merge_indexes(batches) -> None:
             check = file_out.readlines()[-1]
             value = check.split(":",1)
             if check and value[0] == min_token[0]:
-                # value.append(decode_posting(min_token))
+                # value.append(decode_posting(min_token)) # prob not the way you want to be doing this
+                new_last_line = check.rstrip('\n') + f"{min_token}\n"
+                file_out.readlines()[-1] = new_last_line
+
                 # find the last "\n" char and go one back and append to the posting
                 # make sure to use .strip() ^
             else:
@@ -151,38 +156,16 @@ def merge_indexes(batches) -> None:
             if line == "":
                 list_of_tokens.pop(min_index)
                 list_of_files.pop(min_index)
-        
-            
-        # lines = [file.readline() for file in list_of_files]
 
-
-    #     # with open(index1, 'r') as f1, open(index2, 'r') as f2:
-    # # with open('index1.txt', 'r') as f1, open('index2.txt', 'r') as f2:
-    #     index1_contents = f1.readlines()
-    #     index2_contents = f2.readlines()
-
-    #     sorted1 = sorted(index1_contents)
-    #     sorted2 = sorted(index2_contents)
-
-    count1 = count2 = 0
-    for line in sorted1:
-        if line[count1] < sorted2[count2]:
-            merged_index = sorted1[line].split(" ")
-            count1 += 1
-        else:
-            merged_index = sorted2[line].split(" ")
-            count2 += 1
-    with open('large_index.txt', 'w') as file_out:
-        file_out.writelines(merged_index)
 
 if __name__ == "__main__":
     # documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
     documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
     
-    # index = build_index(documents)
-    # save_index(index)
+    index = build_index(documents)
+    save_index(index)
     
-    merge_indexes("test1.txt", "test2.txt")
+    # merge_indexes("test1.txt", "test2.txt")
 
     print("END")
 
