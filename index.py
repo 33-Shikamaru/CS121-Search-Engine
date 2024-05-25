@@ -165,7 +165,8 @@ def merge_indexes(batches, len_of_docs) -> None:
     list_of_files = []
     for i in range(batches):
         list_of_files.append(open(f"index{i+1}.txt"))
-    
+
+    files_to_close = list(list_of_files)
     list_of_tokens = []    
     for index in list_of_files:
         value = index.readline()
@@ -173,7 +174,7 @@ def merge_indexes(batches, len_of_docs) -> None:
         token = line[0]
         posting_list = line[1]
         list_of_tokens.append((token,posting_list))
-    
+
     with open('index.txt', 'a+') as file:
         with open('entry.txt', 'w+') as file_out:
             file.seek(0)
@@ -216,6 +217,48 @@ def merge_indexes(batches, len_of_docs) -> None:
                     token = line[0]
                     posting_list = line[1]
                     list_of_tokens[min_index] = (token, posting_list)
+    if files_to_close:
+        for file in files_to_close:
+            file.close()
+
+# this needs some work 
+def binary_search(tokens, text_file="index.txt"):
+    locations = {}
+
+    with open(text_file, 'r') as f:
+        for token in tokens:
+            f.seek(0, 0)  # Move to the beginning of the file
+            file_size = f.seek(0, 2)  # Move to the end of the file and get the file size
+
+            min_pos = 0
+            max_pos = file_size
+
+            while min_pos <= max_pos:
+                mid_pos = (min_pos + max_pos) // 2
+                f.seek(mid_pos)
+
+                # Move to the start of the next line to read a full line
+                if mid_pos > 0:
+                    f.seek(mid_pos - 1)  # Move one byte back
+                    f.readline()  # Skip the partial line
+
+                line = f.readline().split(':', 1)[0]
+
+                print(line)
+
+                if line == token:
+                    locations[token] = f.tell() - len(line) - 1
+                    break
+                elif line[0] < token[0]:
+                    min_pos = f.tell() 
+                else:
+                    max_pos = mid_pos - 1
+
+            if token not in locations:
+                locations[token] = -1
+
+    return locations
+        
 
 
 if __name__ == "__main__":
@@ -225,6 +268,9 @@ if __name__ == "__main__":
     
     build_index(documents, 4)
     print("END")
+
+    result = binary_search(["software", "machine", "0"])
+    print("print result", result)
     
     # index = build_index(["/Users/egatchal/Desktop/Assignments/CS121/DEV/chenli_ics_uci_edu/0dd51496522b853a3cd23b185ecdd452cb906d3ec82819f2a4c3bce2d39cefe4.json"])
     # save_index(index)
