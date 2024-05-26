@@ -15,6 +15,10 @@ class PostingList:
     
     def get(self):
         return self.postings
+    
+    def get_by_doc_id(self, doc_id):
+        # find all postings with the given doc_id
+        return [post for post in self.postings if post.d_id == doc_id]
 
 def encode_posting(posting_obj:Posting) -> str:
     '''Encodes a posting object's information and returns it as a string.'''

@@ -103,14 +103,25 @@ def process_query(query) -> list:
 def find_query(query, filepath_index, filepath_index_list):
     '''Gathers and returns the intersecting URLs from the query tokens.'''
     trimmed_query  = process_query(query.lower())
-    query_postings = get_query_postings(filepath_index, set(trimmed_query))
+        # query_postings = get_query_postings(filepath_index, set(trimmed_query))
+    query_postings = get_query_postings(filepath_index, trimmed_query) # modified intersect_query terms to accept a list and output a list
     query_postings_id = query_postings_to_id(query_postings)
-    documents = intersect_query_terms(list(query_postings_id.values()))
+        # documents = intersect_query_terms(list(query_postings_id.values()))
+    documents = intersect_query_terms(query_postings_id.values())
+        # look at code to map doc id to postings
     files = get_files(documents, filepath_index_list)
     urls = get_urls(files)
     urls = get_top5_urls(urls)
     return urls
+
+    # code to map doc id to postings
+    docID_posting_dict = {}
+    for docId in documents:
+        postings_for_docID = posting_list.get_by_doc_id(docID) # new function in posting.py
+        docId_posting_dict[doc_id] = postings_for_docID
+    return docID_posting_dict
     
+
 # def get_query_score(query_list) -> list:
 #     '''Returns a total query score from the intersecting pages of the query tokens.\n
 #     (based on token occurrence and total size of the indexer)
