@@ -168,8 +168,10 @@ def write_tf_idf(file, file_out, len_of_docs):
 
 def merge_indexes(batches, len_of_docs) -> None:
     list_of_files = []
+    list_of_files_index = []
     for i in range(batches):
         list_of_files.append(open(f"index{i+1}.txt"))
+        list_of_files_index.append(open(f"index{i+1}_list.txt"))
 
     files_to_close = list(list_of_files)
     list_of_tokens = []    
@@ -179,52 +181,71 @@ def merge_indexes(batches, len_of_docs) -> None:
         token = line[0]
         posting_list = line[1]
         list_of_tokens.append((token,posting_list))
+    with open('index_seek.txt', 'a+') as seek_file:
+        with open('index.txt', 'a+') as file:
+            with open('entry.txt', 'w+') as file_out:
+                file.seek(0)
+                file.truncate()
 
-    with open('index.txt', 'a+') as file:
-        with open('entry.txt', 'w+') as file_out:
-            file.seek(0)
-            file.truncate()
+                file_out.seek(0)
+                file_out.truncate()
 
-            file_out.seek(0)
-            file_out.truncate()
+                seek_file.seek(0)
+                seek_file.truncate(0)
 
-            last_token = None
 
-            while(list_of_files):
-                current_position = file_out.tell()
-                min_token, min_index = list_of_tokens[0], 0
-                length = len(list_of_tokens)
+                last_token = None
 
-                for i in range(1, length):
-                    value = list_of_tokens[i]
-                    if value[0] < min_token[0]:
-                        min_token, min_index = value, i  
-                
-                if last_token and last_token == min_token[0]: # same token
-                    file_out.seek(current_position-1)
-                    file_out.write(min_token[1].strip())
-                else: # new token
-                    if last_token:
-                        write_tf_idf(file, file_out, len_of_docs)
-                        file_out.seek(0)
-                        file_out.truncate()
-                    entry = f"{min_token[0]}: {min_token[1].strip()}\n"
-                    file_out.write(entry) # write the new entry
-                
-                last_token = min_token[0]
-                value = list_of_files[min_index].readline()
+                while(list_of_files):
+                    current_position = file_out.tell()
+                    min_token, min_index = list_of_tokens[0], 0
+                    length = len(list_of_tokens)
 
-                if value == "":
-                    list_of_tokens.pop(min_index)
-                    list_of_files.pop(min_index)
-                else:
-                    line = value.split(":",1)
-                    token = line[0]
-                    posting_list = line[1]
-                    list_of_tokens[min_index] = (token, posting_list)
-    if files_to_close:
-        for file in files_to_close:
+                    for i in range(1, length):
+                        value = list_of_tokens[i]
+                        if value[0] < min_token[0]:
+                            min_token, min_index = value, i  
+                    
+                    if last_token and last_token == min_token[0]: # same token
+                        file_out.seek(current_position-1)
+                        file_out.write(min_token[1].strip())
+                    else: # new token
+                        if last_token:
+                            seek_file.write(f"{last_token}: {file.tell()}\n")
+                            write_tf_idf(file, file_out, len_of_docs)
+                            file_out.seek(0)
+                            file_out.truncate()
+                        entry = f"{min_token[0]}: {min_token[1].strip()}\n"
+                        file_out.write(entry) # write the new entry
+                    
+                    last_token = min_token[0]
+                    value = list_of_files[min_index].readline()
+
+                    if value == "":
+                        list_of_tokens.pop(min_index)
+                        list_of_files[min_index].close()
+                        list_of_files.pop(min_index)
+                    else:
+                        line = value.split(":",1)
+                        token = line[0]
+                        posting_list = line[1]
+                        list_of_tokens[min_index] = (token, posting_list)
+    
+    with open("index_list.txt", "a+") as f:
+        f.seek(0)
+        f.truncate()
+        
+        count = 1
+        for file in list_of_files_index:
+            line = file.readline()
+            while(line):
+                f.write(f"{count}:{line.split(":", 1)[1]}")
+                line = file.readline()
+                count += 1
             file.close()
+
+    
+
 
 # this needs some work 
 def binary_search(tokens, text_file="index.txt"):
@@ -264,16 +285,26 @@ def binary_search(tokens, text_file="index.txt"):
 
     return locations
         
+def convert_seek_into_dict():
+    result = dict()
+    with open("index_seek.txt") as seek_file:
+        line = seek_file.readline()
+        while(line):
+            value = line.split(":")
+            token = value[0]
+            seek = int(value[1])
+            result[token] = seek
+            line = seek_file.readline()
+    return result
 
 
 if __name__ == "__main__":
-    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", True) # For Pookiebear
+    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
     # documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
     # documents = get_documents("/Users/hearty/Assignment3_CS_121/Assignment3/DEV", True) # harpy
     
     build_index(documents, 4)
     print("END")
-    print(set())
 
     # result = binary_search(["software", "machine", "0"])
     # print("print result", result)
