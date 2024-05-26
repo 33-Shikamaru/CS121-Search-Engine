@@ -2,6 +2,7 @@ from bs4 import BeautifulSoup
 import json
 from parse import parse_document
 import re
+import stemming
 
 def get_text_from_json(json_file) -> str:
     '''Reads file passed in and returns its content in HTML form.'''
@@ -25,43 +26,30 @@ def get_token_count(list) -> dict:
 
 def get_tokens_with_tags(element):
     '''Gathers all tokens inside of a tag from the content passed in.'''
-    result = []
-    for tag in element.find_all():
+    result = dict()
+    
+    for tag in element.find_all(["title", "header", "h1", "h2", "h3", "h4", "h5", "h6", "strong", "b",]):
         if tag.get_text().strip():
             tokens = parse_document(tag.get_text().strip())
             for token in tokens:
-                result.append([token.lower(), tag.name])
+                token = stemming.porter2_stem_token(token)
+                if token not in result:
+                    result[token] = set()
+                result[token].add(tag.name)
+                
     return result
-    # print(element.find_all('b'))
-    # print(element.find_all(["strong", "strong class=\{}"]))
-    # bold = [element.find_all(["strong", 'b'])]
-    # if x in bold:
-    #     print(x)
-    # if hasattr(element, 'children'):
-    #     for child in element.children:
-    #         if child.name:
-    #             yield from get_tokens_with_tags(child)
-
-    #         # elif child.find_all():
-
-    #         #     if child.get_text().strip():
-    #         #         tokens = parse_document(child.get_text().strip())
-    #         #         for token in tokens:
-    #         #             yield token, element.name
-                
-    #         #     yield from get_tokens_with_tags(child.find_all())
-                
-    #         elif child.get_text().strip():
-    #             tokens = parse_document(child.get_text().strip())
-    #             for token in tokens:
-    #                 yield token, element.name
 
 def get_tokens_without_tags(element):
     '''Returns all token not in a tag, as a list, from the content passed in. '''
+    result = []
+    
     if element.get_text().strip():
-        return parse_document(element.get_text().strip())
-    else:
-        return []
+        tokens = parse_document(element.get_text().strip())
+        for token in tokens:
+            token = stemming.porter2_stem_token(token)
+            result.append(token)
+
+    return result
 
 def print_tokens_and_tags(token_tags) -> None:
     '''Prints tokens and it's tag.'''

@@ -29,7 +29,7 @@ def decode_posting(posting_str:str) -> Posting:
     id = int(posting_fields[0])
     frequency = int(posting_fields[1])
     fields = posting_fields[2]
-    fields = set([tag.strip().strip("'") for tag in fields[1:len(fields)-1].split(',')])
+    fields = set() if fields == "set()" else set([tag.strip().strip("'") for tag in fields[1:len(fields)-1].split(',')])
     positions = posting_fields[3]
     positions = [int(position) for position in positions[1:len(positions)-1].split(',')]
     tf_idf = float(posting_fields[4])

@@ -20,7 +20,9 @@ def hybrid_stemming(token, length_threshold = 10):
     else:
         return (stemmer2.stem(word), tag)
         
-        
+def porter2_stem_token(token):
+    return stemmer3.stem(token)
+
 def porter2_stemming_tokens_with_tags(tokens):
     for i in range(len(tokens)):
         tokens[i][0] = stemmer3.stem(tokens[i][0])

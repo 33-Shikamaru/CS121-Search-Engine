@@ -50,13 +50,18 @@ def build_index(documents, batch_size):
         for d in batch:
             id_to_document[n] = d 
             text = get_text_from_json(d)
-            stemmed_tokens = get_tokens_with_tags(text)
-            stemming.porter2_stemming_tokens_with_tags(stemmed_tokens)
+            stemmed_tokens = get_tokens_without_tags(text)
+            stemmed_token_tags_dict = get_tokens_with_tags(text)
             stemmed_tokens = compute_token_frequencies(stemmed_tokens)
+            
             for k, v in stemmed_tokens.items():
                 if k not in index:
                     index[k] = PostingList()
-                index[k].add(Posting(n, v[0], v[1], v[2]))
+                if k in stemmed_token_tags_dict:
+                    index[k].add(Posting(n, v[0], stemmed_token_tags_dict[k], v[1]))
+                else:
+                    index[k].add(Posting(n, v[0], set(), v[1]))
+            
             print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
             n += 1
             
@@ -268,9 +273,10 @@ if __name__ == "__main__":
     
     build_index(documents, 4)
     print("END")
+    print(set())
 
-    result = binary_search(["software", "machine", "0"])
-    print("print result", result)
+    # result = binary_search(["software", "machine", "0"])
+    # print("print result", result)
     
     # index = build_index(["/Users/egatchal/Desktop/Assignments/CS121/DEV/chenli_ics_uci_edu/0dd51496522b853a3cd23b185ecdd452cb906d3ec82819f2a4c3bce2d39cefe4.json"])
     # save_index(index)
