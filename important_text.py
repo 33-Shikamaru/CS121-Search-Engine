@@ -9,9 +9,8 @@ def get_text_from_json(json_file) -> str:
 
     with open(json_file, 'rb') as file:
         data = json.load(file)
-
-    soup = BeautifulSoup(data["content"], "html.parser")
-    return soup
+        
+    return data
 
 def get_token_count(list) -> dict:
     '''Count the unique tokens in a given list and return as a dict.'''

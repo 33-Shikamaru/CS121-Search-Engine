@@ -14,7 +14,7 @@ import time
 
 def convert_seek_into_dict():
     result = dict()
-    with open("index_seek.txt") as seek_file:
+    with open("/Users/egatchal/Desktop/Projects/index_data/index_seek.txt") as seek_file:
         line = seek_file.readline()
         while(line):
             value = line.split(":")
@@ -24,31 +24,20 @@ def convert_seek_into_dict():
             line = seek_file.readline()
     return result
 
-index_list = list(convert_seek_into_dict.items())
-# stopwords_list = set([
-#     "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", 
-#     "any", "are", "aren't", "as", "at", "be", "because", "been", "before", "being", 
-#     "below", "between", "both", "but", "by", "can't", "cannot", "could", "couldn't", 
-#     "did", "didn't", "do", "does", "doesn't", "doing", "don't", "down", "during", 
-#     "each", "few", "for", "from", "further", "had", "hadn't", "has", "hasn't", 
-#     "have", "haven't", "having", "he", "he'd", "he'll", "he's", "her", "here", 
-#     "here's", "hers", "herself", "him", "himself", "his", "how", "how's", "i", 
-#     "i'd", "i'll", "i'm", "i've", "if", "in", "into", "is", "isn't", "it", "it's", 
-#     "its", "itself", "let's", "me", "more", "most", "mustn't", "my", "myself", 
-#     "no", "nor", "not", "of", "off", "on", "once", "only", "or", "other", "ought", 
-#     "our", "ours", "ourselves", "out", "over", "own", "same", "shan't", "she", 
-#     "she'd", "she'll", "she's", "should", "shouldn't", "so", "some", "such", "than", 
-#     "that", "that's", "the", "their", "theirs", "them", "themselves", "then", "there", 
-#     "there's", "these", "they", "they'd", "they'll", "they're", "they've", "this", 
-#     "those", "through", "to", "too", "under", "until", "up", "very", "was", "wasn't", 
-#     "we", "we'd", "we'll", "we're", "we've", "were", "weren't", "what", "what's", 
-#     "when", "when's", "where", "where's", "which", "while", "who", "who's", "whom", 
-#     "why", "why's", "with", "won't", "would", "wouldn't", "you", "you'd", "you'll", 
-#     "you're", "you've", "your", "yours", "yourself", "yourselves", "b", "c", "d", "e", 
-#     "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", 
-#     "w", "x", "y", "z", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"
-# ])
+def convert_index_list_into_dict():
+    result = dict()
+    with open("/Users/egatchal/Desktop/Projects/index_data/index_list.txt") as index_list_file:
+        line = index_list_file.readline()
+        while(line):
+            value = line.split(":")
+            token = int(value[0])
+            url = value[1].strip()
+            result[token] = url
+            line = index_list_file.readline()
+    return result
 
+index_index = list(convert_seek_into_dict().items())
+index_list = convert_index_list_into_dict()
 # Used the stop word set from nltk
 stop_words = set(stopwords.words("english"))
 # size_of_index = 0
@@ -115,19 +104,28 @@ def process_query(query) -> list:
     stemming.porter2_stemming_tokens(trimmed_query)
     return trimmed_query
 
-def find_query(query, filepath_index, filepath_index_list):
-    index_list = list(convert_seek_into_dict().items())
-    with open(filepath_index, "r+") as index_file:
-        '''Gathers and returns the intersecting URLs from the query tokens.'''
-        trimmed_query  = process_query(query)
-        query_postings = dict([binary_search(token, index_list, index_file) for token in trimmed_query]) # modified intersect_query terms to accept a list and output a list
-            # documents = intersect_query_terms(list(query_postings_id.values()))
-        documents = intersect_query_terms(query_postings)
-            # look at code to map doc id to postings
-        files = get_files(documents, filepath_index_list)
-        urls = get_urls(files)
-        urls = get_top5_urls(urls)
-    # return urls
+def find_query(query, index_file):
+    '''Gathers and returns the intersecting URLs from the query tokens.'''
+    starttime = time.time()
+    trimmed_query  = process_query(query)
+    print(f"P1 Time: {time.time()-starttime}")
+    query_postings = list()
+    for token in trimmed_query:
+        data = binary_search(token, index_index, index_file)
+        if data is None:
+            return []
+        query_postings.append(data)
+        print(f"P2 Time: {time.time()-starttime}")
+    query_postings = dict(query_postings)
+    print(f"P3 Time: {time.time()-starttime}")
+    documents = intersect_query_terms(query_postings)
+    print(f"P4 Time: {time.time()-starttime}")
+    files = get_files(documents.keys(), index_list)
+    print(f"P5 Time: {time.time()-starttime}")
+    urls = get_urls(files)
+    print(f"P6 Time: {time.time()-starttime}")
+    urls = get_top5_urls(urls)
+    return urls
 
     # code to map doc id to postings
     # docID_posting_dict = {}
@@ -284,17 +282,16 @@ if __name__ == "__main__":
 
 
     # At least the following queries should be used to test your retrieval:
-    index1 = "/Users/egatchal/Desktop/Assignments/CS121/Assignment3/index_seek.txt"
-    index2 = "/Users/egatchal/Desktop/Assignments/CS121/Assignment3/index.txt"
-    
-    query = input("Enter query (q to quit): ")
-    while query.strip() != "q":  # Check if input is empty or only whitespace
-        starttime = time.time()
-        urls = find_query(query, index2, index1)
-        print_top5_urls(urls)
-        endtime = time.time()
-        # print(f"Time: {endtime-starttime}")
-        query = input("Enter query: ")
+    index1 = "/Users/egatchal/Desktop/Projects/index_data/index.txt"
+    with open(index1, "r+") as f1:
+        query = input("Enter query (q to quit): ")
+        while query.strip() != "q":  # Check if input is empty or only whitespace
+            starttime = time.time()
+            urls = find_query(query, f1)
+            endtime = time.time()
+            print(f"Time: {endtime-starttime}")
+            print_top5_urls(urls)
+            query = input("Enter query: ")
     print("END")
     
     # test_list = get_documents(result)

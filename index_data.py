@@ -35,14 +35,12 @@ def query_postings_to_id(query_postings):
         query_postings_id[k] = ids
     return query_postings_id
 
-def get_files(posting_ids, filepath_index_list):
+def get_files(posting_ids, index_list):
     '''Gather and return list of filepaths from posting_ids in index_list.txt file.'''
     filepaths = []
     
-    with open(filepath_index_list, "r") as f:
-        lines = f.readlines()
-        for id in posting_ids:
-            filepaths.append(lines[id-1].split(":",1)[1].strip())
+    for id in posting_ids:
+        filepaths.append(index_list[id])
         
     return filepaths
 

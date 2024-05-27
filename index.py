@@ -6,6 +6,8 @@ import pickle_storing
 from posting import Posting, PostingList, encode_posting, decode_posting, decode_posting_list
 from math import log
 from chunker import chunk_index
+from bs4 import BeautifulSoup
+
 id_to_document = dict()
 
 # returns list of batches
@@ -30,6 +32,7 @@ def build_index(documents, batch_size):
     chunk = 1
     id_to_document = dict()
     index = dict()
+    index_urls = dict()
                                                         
                                             # get batch of documents
                                                 # check if batch is empty if true then exit
@@ -48,7 +51,9 @@ def build_index(documents, batch_size):
     for batch in batch_list:
         for d in batch:
             id_to_document[n] = d 
-            text = get_text_from_json(d)
+            data = get_text_from_json(d)
+            index_urls[n] = data["url"]
+            text = BeautifulSoup(data["content"], "html.parser")
             stemmed_tokens = get_tokens_without_tags(text)
             stemmed_token_tags_dict = get_tokens_with_tags(text)
             stemmed_tokens = compute_token_frequencies(stemmed_tokens)
@@ -65,9 +70,10 @@ def build_index(documents, batch_size):
             n += 1
             
         index = dict(sorted(index.items()))
-        chunk_index(index, id_to_document, chunk)
+        chunk_index(index, id_to_document, index_urls, chunk)
         index.clear()
         id_to_document.clear()
+        index_urls.clear()
         chunk += 1
     
     merge_indexes(chunk-1, len(documents))
@@ -168,9 +174,12 @@ def write_tf_idf(file, file_out, len_of_docs):
 def merge_indexes(batches, len_of_docs) -> None:
     list_of_files = []
     list_of_files_index = []
+    list_of_files_urls = []
+
     for i in range(batches):
         list_of_files.append(open(f"index{i+1}.txt"))
         list_of_files_index.append(open(f"index{i+1}_list.txt"))
+        list_of_files_urls.append(open(f"index{i+1}_urls.txt"))
 
     files_to_close = list(list_of_files)
     list_of_tokens = []    
@@ -180,6 +189,7 @@ def merge_indexes(batches, len_of_docs) -> None:
         token = line[0]
         posting_list = line[1]
         list_of_tokens.append((token,posting_list))
+    
     with open('index_seek.txt', 'a+') as seek_file:
         with open('index.txt', 'a+') as file:
             with open('entry.txt', 'w+') as file_out:
@@ -242,6 +252,20 @@ def merge_indexes(batches, len_of_docs) -> None:
                 line = file.readline()
                 count += 1
             file.close()
+    
+    with open("index_urls.txt", "a+") as f:
+        f.seek(0)
+        f.truncate()
+        
+        count = 1
+        for file in list_of_files_urls:
+            line = file.readline()
+            while(line):
+                f.write(f"{count}:{line.split(":", 1)[1]}")
+                line = file.readline()
+                count += 1
+            file.close()
+
         
 def convert_seek_into_dict():
     result = dict()

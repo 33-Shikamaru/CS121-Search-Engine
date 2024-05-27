@@ -1,32 +1,45 @@
+from posting import PostingList
 # input is a list of LISTS of doc_ids that different tokens appears in
-def intersect_query_terms(doc_ID_list):
+def intersect_query_terms(query_postings):
     '''Returns a set of documents that the query terms have in common.'''
-    if not doc_ID_list:
-        return []
+    result = dict()
     
-     # find smallest set and remove it from the list
-    min_list = min(doc_ID_list, key=len)
-    doc_ID_list.remove(min_list)
+    if not query_postings:
+        return result
+
+    # find smallest set and remove it from the list
+    min_key = min(query_postings, key=lambda k: len(query_postings[k].get()))
+    min_list = query_postings[min_key].get() # list of postings
+    query_postings.pop(min_key)
+
+    for posting in min_list:
+        if posting.d_id not in result:
+            result[posting.d_id] = PostingList()
+        result[posting.d_id].add(posting)
     
-    for doc_list in doc_ID_list:
-        intersect_list = []
+    if len(query_postings) == 0:
+        return result
+    
+    for k, v in query_postings.items():
+        posting_list = v.get()
   
         index1 = 0
         index2 = 0
 
-        while index1 < len(min_list) and index2 < len(doc_list):
-            if min_list[index1] == doc_list[index2]:
-                intersect_list.append(min_list[index1])
+        while index1 < len(min_list) and index2 < len(posting_list):
+            id1 = min_list[index1].d_id
+            id2 = posting_list[index2].d_id
+            if id1 == id2:
+                result[id2].add(posting_list[index2])
                 index1 += 1
                 index2 += 1
-            elif min_list[index1] < doc_list[index2]:
-                index1 += 1
-            else: # (min_set[index1] > doc_set[index2]):
+            elif id1 < id2:
+                result.pop(id1)
+                min_list.pop(index1)
+            else:
                 index2 += 1
-                
-        min_list = intersect_list
-                
-    return min_list
+    
+    return result
                 
 
 # Testing:
