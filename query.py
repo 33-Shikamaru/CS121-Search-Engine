@@ -1,4 +1,5 @@
 import nltk
+import threading
 nltk.download('stopwords')
 from nltk.corpus import stopwords
 # from stemming import porter2_stemming_tokens as st
@@ -11,13 +12,28 @@ from math import log
 from posting import decode_posting_list
 import re
 import time
+from cache import Cache
+
+seek_lock = threading.Lock()
+query_lock = threading.Lock()
+query_postings = []
+query_cache = Cache(200)
+
+def worker_thread_binary_search(token, seek_index, file_index, query_lock, seek_lock):
+    data = query_cache.get(token)
+    print("Checked Cache")
+    if not data:
+        print("Performing Binary Search")
+        data = binary_search(token, seek_index, file_index, seek_lock)
+    with query_lock:
+        query_postings.append(data)
 
 def convert_seek_into_dict():
     result = dict()
     with open("/Users/egatchal/Desktop/Projects/index_data/index_seek.txt") as seek_file:
         line = seek_file.readline()
         while(line):
-            value = line.split(":")
+            value = line.split(":", 1)
             token = value[0]
             seek = int(value[1])
             result[token] = seek
@@ -29,15 +45,29 @@ def convert_index_list_into_dict():
     with open("/Users/egatchal/Desktop/Projects/index_data/index_list.txt") as index_list_file:
         line = index_list_file.readline()
         while(line):
-            value = line.split(":")
+            value = line.split(":", 1)
             token = int(value[0])
             url = value[1].strip()
             result[token] = url
             line = index_list_file.readline()
     return result
 
+def convert_index_urls_into_dict():
+    result = dict()
+    with open("/Users/egatchal/Desktop/Projects/index_data/index_urls.txt") as index_urls:
+        line = index_urls.readline()
+        while(line):
+            value = line.split(":", 1)
+            token = int(value[0])
+            url = value[1].strip()
+            result[token] = url
+            line = index_urls.readline()
+    return result
+
+# data that is small enough to store in memory
 index_index = list(convert_seek_into_dict().items())
 index_list = convert_index_list_into_dict()
+index_urls = convert_index_urls_into_dict()
 # Used the stop word set from nltk
 stop_words = set(stopwords.words("english"))
 # size_of_index = 0
@@ -109,71 +139,24 @@ def find_query(query, index_file):
     starttime = time.time()
     trimmed_query  = process_query(query)
     print(f"P1 Time: {time.time()-starttime}")
-    query_postings = list()
+    
+    threads = []
     for token in trimmed_query:
-        data = binary_search(token, index_index, index_file)
-        if data is None:
-            return []
-        query_postings.append(data)
-        print(f"P2 Time: {time.time()-starttime}")
-    query_postings = dict(query_postings)
-    print(f"P3 Time: {time.time()-starttime}")
+        thread = threading.Thread(target=worker_thread_binary_search, args=(token, index_index, index_file, query_lock, seek_lock))
+        thread.start()
+        threads.append(thread)
+    
+    for thread in threads:
+        thread.join()
+    print(f"P2 Time: {time.time()-starttime}")
     documents = intersect_query_terms(query_postings)
     print(f"P4 Time: {time.time()-starttime}")
-    files = get_files(documents.keys(), index_list)
+    # files = get_files(documents.keys(), index_list)
     print(f"P5 Time: {time.time()-starttime}")
-    urls = get_urls(files)
+    urls = get_urls(documents.keys(), index_urls)
     print(f"P6 Time: {time.time()-starttime}")
     urls = get_top5_urls(urls)
     return urls
-
-    # code to map doc id to postings
-    # docID_posting_dict = {}
-    # for docId in documents:
-    #     postings_for_docID = posting_list.get_by_doc_id(docID) # new function in posting.py
-    #     docId_posting_dict[doc_id] = postings_for_docID
-    # return docID_posting_dict
-    
-
-# def get_query_score(query_list) -> list:
-#     '''Returns a total query score from the intersecting pages of the query tokens.\n
-#     (based on token occurrence and total size of the indexer)
-#     '''
-#     scores_per_page = dict()
-#     trimmed_query = process_query(query)
-#     query_postings = get_query_postings("index.txt", trimmed_query)
-#     query_postings_id = query_postings_to_id(query_postings) # used only for the tf_idf
-
-#     reduced = reduce_query_pages(query_postings_id)
-#     occurrences_per_page = query_occurrences_per_page(query_postings)
-
-#     for word in trimmed_query:
-#         if word in reduced:
-#             scores_per_page[word] = {}
-#             df = len(query_postings_id[word])
-#             idf = log(get_size_of_index()/ df)
-#             count = 0
-#             for page_id in occurrences_per_page[word]:
-#                 # print(page_id)
-#                 tf = page_id.split(':')[1]
-#                 # print("Occurs:",tf)
-#                 tf_idf = (1 + log(int(tf))) * idf
-#                 occurrences_per_page[word][count] = tf_idf
-#                 count += 1
-
-#     return occurrences_per_page
-
-
-# def get_page_exist_count(query_dict):
-#     '''
-#     Gets the size of a query's token set of pages (where it exists), and returns the counts as a list.\n
-#     (Returned list maintains order of the query tokens)
-#     '''
-#     list_of_occurs = []
-#     for key in query_dict:
-#         list_of_occurs.append(len(query_dict[key]))
-#     return list_of_occurs
-
 
 def convert_seek_into_dict():
     result = dict()
@@ -216,7 +199,7 @@ def query_occurrences_per_page(dictionary) -> dict:
                     break
     return word_with_occurs
 
-def binary_search(token, seek_index, index_file):
+def binary_search(token, seek_index, index_file, lock):
     min_pos = 0
     max_pos = len(seek_index)-1
 
@@ -227,8 +210,9 @@ def binary_search(token, seek_index, index_file):
         
         if token == mid_token:
             seek_pos = int(value[1])
-            index_file.seek(seek_pos)
-            line = index_file.readline()
+            with lock:
+                index_file.seek(seek_pos)
+                line = index_file.readline()
             data = line.split(':', 1)
             return (data[0], decode_posting_list(data[1]))
         elif token < mid_token:
@@ -237,15 +221,6 @@ def binary_search(token, seek_index, index_file):
             min_pos = mid_pos+1
 
     return None
-# def reduce_query_pages(postings_id):
-#     ''''''
-#     intersections = intersect_query_terms(list(postings_id.values()))
-#     for key, page_set in postings_id.items():
-#         for page in page_set:
-#             if page in intersections:
-#                 postings_id[key] = intersections
-#                 break
-#     return postings_id
 
 def get_query_proportion(token_list) -> float:
     count = sum(1 for token in token_list if token.lower() not in stop_words)
@@ -291,6 +266,10 @@ if __name__ == "__main__":
             endtime = time.time()
             print(f"Time: {endtime-starttime}")
             print_top5_urls(urls)
+            for query in query_postings:
+                query_cache.put(query[0], query)
+            query_postings.clear()
+
             query = input("Enter query: ")
     print("END")
     

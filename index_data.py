@@ -44,13 +44,13 @@ def get_files(posting_ids, index_list):
         
     return filepaths
 
-def get_urls(filepaths):
+def get_urls(posting_ids, index_urls):
     '''Gathers and returns a list of URLs from filepath.'''
     urls = []
-    for filepath in filepaths:
-        with open(filepath, 'rb') as file:
-            data = json.load(file)
-            urls.append(data["url"])
+
+    for id in posting_ids:
+        urls.append(index_urls[id])
+
     return urls
 
 if __name__ == "__main__":

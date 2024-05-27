@@ -8,19 +8,24 @@ def intersect_query_terms(query_postings):
         return result
 
     # find smallest set and remove it from the list
-    min_key = min(query_postings, key=lambda k: len(query_postings[k].get()))
-    min_list = query_postings[min_key].get() # list of postings
-    query_postings.pop(min_key)
+    min_index = min(range(len(query_postings)), key=lambda i: len(query_postings[i][1].get()))
+    min_list = query_postings[min_index][1].get() # list of postings
 
     for posting in min_list:
         if posting.d_id not in result:
             result[posting.d_id] = PostingList()
         result[posting.d_id].add(posting)
     
-    if len(query_postings) == 0:
+    if len(query_postings) == 1:
         return result
     
-    for k, v in query_postings.items():
+    for i, data in enumerate(query_postings):
+        k = data[0]
+        v = data[1]
+        
+        if i == min_index:
+            continue
+
         posting_list = v.get()
   
         index1 = 0
