@@ -8,8 +8,23 @@ from index_data import get_query_postings, query_postings_to_id, get_files, get_
 from intersect import intersect_query_terms
 import json
 from math import log
+from posting import decode_posting_list
 import re
 import time
+
+def convert_seek_into_dict():
+    result = dict()
+    with open("index_seek.txt") as seek_file:
+        line = seek_file.readline()
+        while(line):
+            value = line.split(":")
+            token = value[0]
+            seek = int(value[1])
+            result[token] = seek
+            line = seek_file.readline()
+    return result
+
+index_list = list(convert_seek_into_dict.items())
 # stopwords_list = set([
 #     "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", 
 #     "any", "are", "aren't", "as", "at", "be", "because", "been", "before", "being", 
@@ -101,25 +116,25 @@ def process_query(query) -> list:
     return trimmed_query
 
 def find_query(query, filepath_index, filepath_index_list):
-    '''Gathers and returns the intersecting URLs from the query tokens.'''
-    trimmed_query  = process_query(query.lower())
-        # query_postings = get_query_postings(filepath_index, set(trimmed_query))
-    query_postings = get_query_postings(filepath_index, trimmed_query) # modified intersect_query terms to accept a list and output a list
-    query_postings_id = query_postings_to_id(query_postings)
-        # documents = intersect_query_terms(list(query_postings_id.values()))
-    documents = intersect_query_terms(query_postings_id.values())
-        # look at code to map doc id to postings
-    files = get_files(documents, filepath_index_list)
-    urls = get_urls(files)
-    urls = get_top5_urls(urls)
-    return urls
+    index_list = list(convert_seek_into_dict().items())
+    with open(filepath_index, "r+") as index_file:
+        '''Gathers and returns the intersecting URLs from the query tokens.'''
+        trimmed_query  = process_query(query)
+        query_postings = dict([binary_search(token, index_list, index_file) for token in trimmed_query]) # modified intersect_query terms to accept a list and output a list
+            # documents = intersect_query_terms(list(query_postings_id.values()))
+        documents = intersect_query_terms(query_postings)
+            # look at code to map doc id to postings
+        files = get_files(documents, filepath_index_list)
+        urls = get_urls(files)
+        urls = get_top5_urls(urls)
+    # return urls
 
     # code to map doc id to postings
-    docID_posting_dict = {}
-    for docId in documents:
-        postings_for_docID = posting_list.get_by_doc_id(docID) # new function in posting.py
-        docId_posting_dict[doc_id] = postings_for_docID
-    return docID_posting_dict
+    # docID_posting_dict = {}
+    # for docId in documents:
+    #     postings_for_docID = posting_list.get_by_doc_id(docID) # new function in posting.py
+    #     docId_posting_dict[doc_id] = postings_for_docID
+    # return docID_posting_dict
     
 
 # def get_query_score(query_list) -> list:
@@ -162,6 +177,17 @@ def find_query(query, filepath_index, filepath_index_list):
 #     return list_of_occurs
 
 
+def convert_seek_into_dict():
+    result = dict()
+    with open("index_seek.txt") as seek_file:
+        line = seek_file.readline()
+        while(line):
+            value = line.split(":")
+            token = value[0]
+            seek = int(value[1])
+            result[token] = seek
+            line = seek_file.readline()
+    return result
 
 def query_occurrences_per_page(dictionary) -> dict:
     '''Returns a dict of tokens and their list of page existences along with their token occurrence count. '''
@@ -192,7 +218,27 @@ def query_occurrences_per_page(dictionary) -> dict:
                     break
     return word_with_occurs
 
+def binary_search(token, seek_index, index_file):
+    min_pos = 0
+    max_pos = len(seek_index)-1
 
+    while min_pos <= max_pos:
+        mid_pos = min_pos + (max_pos-min_pos) // 2
+        value = seek_index[mid_pos]
+        mid_token = value[0]
+        
+        if token == mid_token:
+            seek_pos = int(value[1])
+            index_file.seek(seek_pos)
+            line = index_file.readline()
+            data = line.split(':', 1)
+            return (data[0], decode_posting_list(data[1]))
+        elif token < mid_token:
+            max_pos = mid_pos-1
+        else:
+            min_pos = mid_pos+1
+
+    return None
 # def reduce_query_pages(postings_id):
 #     ''''''
 #     intersections = intersect_query_terms(list(postings_id.values()))
@@ -226,30 +272,30 @@ if __name__ == "__main__":
     # print(sol)
 
     # query = "Classes The Transformative Irvine 2020ICS"
-    query = "to be or not to be"
-    trimmed = process_query(query)
-    print("List of query:", query)
-    print("List of trimmed query:", trimmed)
+    # query = "to be or not to be"
+    # trimmed = process_query(query)
+    # print("List of query:", query)
+    # print("List of trimmed query:", trimmed)
 
-    # print(get_query_proportion(query.split()))
+    # # print(get_query_proportion(query.split()))
 
-    total_query_score = get_query_score(trimmed)
-    print(total_query_score)
+    # total_query_score = get_query_score(trimmed)
+    # print(total_query_score)
 
 
     # At least the following queries should be used to test your retrieval:
-    # index1 = "/Users/egatchal/Desktop/Projects/ReactFlaskBasic/flask-server/Assignment3/index.txt"
-    # index2 = "/Users/egatchal/Desktop/Projects/ReactFlaskBasic/flask-server/Assignment3/index_list.txt"
+    index1 = "/Users/egatchal/Desktop/Assignments/CS121/Assignment3/index_seek.txt"
+    index2 = "/Users/egatchal/Desktop/Assignments/CS121/Assignment3/index.txt"
     
-    # query = input("Enter query (q to quit): ")
-    # while query.strip() != "q":  # Check if input is empty or only whitespace
-    #     starttime = time.time()
-    #     urls = find_query(query, index1, index2)
-    #     print_top5_urls(urls)
-    #     endtime = time.time()
-    #     # print(f"Time: {endtime-starttime}")
-    #     query = input("Enter query: ")
-    # print("END")
+    query = input("Enter query (q to quit): ")
+    while query.strip() != "q":  # Check if input is empty or only whitespace
+        starttime = time.time()
+        urls = find_query(query, index2, index1)
+        print_top5_urls(urls)
+        endtime = time.time()
+        # print(f"Time: {endtime-starttime}")
+        query = input("Enter query: ")
+    print("END")
     
     # test_list = get_documents(result)
     # print(test_list)

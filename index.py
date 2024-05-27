@@ -3,7 +3,6 @@ from parse import parse_document, compute_token_frequencies, compute_token_frequ
 import stemming
 from important_text import get_tokens_with_tags, get_text_from_json, get_tokens_without_tags
 import pickle_storing
-import query
 from posting import Posting, PostingList, encode_posting, decode_posting, decode_posting_list
 from math import log
 from chunker import chunk_index
@@ -243,47 +242,6 @@ def merge_indexes(batches, len_of_docs) -> None:
                 line = file.readline()
                 count += 1
             file.close()
-
-    
-
-
-# this needs some work 
-def binary_search(tokens, text_file="index.txt"):
-    locations = {}
-
-    with open(text_file, 'r') as f:
-        for token in tokens:
-            f.seek(0, 0)  # Move to the beginning of the file
-            file_size = f.seek(0, 2)  # Move to the end of the file and get the file size
-
-            min_pos = 0
-            max_pos = file_size
-
-            while min_pos <= max_pos:
-                mid_pos = (min_pos + max_pos) // 2
-                f.seek(mid_pos)
-
-                # Move to the start of the next line to read a full line
-                if mid_pos > 0:
-                    f.seek(mid_pos - 1)  # Move one byte back
-                    f.readline()  # Skip the partial line
-
-                line = f.readline().split(':', 1)[0]
-
-                print(line)
-
-                if line == token:
-                    locations[token] = f.tell() - len(line) - 1
-                    break
-                elif line[0] < token[0]:
-                    min_pos = f.tell() 
-                else:
-                    max_pos = mid_pos - 1
-
-            if token not in locations:
-                locations[token] = -1
-
-    return locations
         
 def convert_seek_into_dict():
     result = dict()
