@@ -1,0 +1,11 @@
+1: https://transformativeplay.ics.uci.edu/classes/
+2: https://transformativeplay.ics.uci.edu/juliet-norton/
+3: https://transformativeplay.ics.uci.edu/classes/ics-163-mobile-ubiquitous-games/
+4: https://transformativeplay.ics.uci.edu/events/board-games-reclaimed/
+5: https://transformativeplay.ics.uci.edu/aaron-trammell/
+6: https://transformativeplay.ics.uci.edu/
+7: https://transformativeplay.ics.uci.edu/michael-a-cowling/
+8: https://transformativeplay.ics.uci.edu/arvr-theater-syllabus/
+9: https://transformativeplay.ics.uci.edu/research/publications/
+10: https://transformativeplay.ics.uci.edu/transformative-costumed-play/
+11: https://transformativeplay.ics.uci.edu/inf-190-games-from-concept-to-pitchable-prototype/

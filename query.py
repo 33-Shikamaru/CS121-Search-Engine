@@ -31,6 +31,7 @@ def worker_thread_binary_search(token, seek_index, file_index, query_lock, seek_
 def convert_seek_into_dict():
     result = dict()
     with open("/Users/egatchal/Desktop/Projects/index_data/index_seek.txt") as seek_file:
+    # with open("/Users/shika/Assignment3/index_seek.txt") as seek_file:
         line = seek_file.readline()
         while(line):
             value = line.split(":", 1)
@@ -43,6 +44,7 @@ def convert_seek_into_dict():
 def convert_index_list_into_dict():
     result = dict()
     with open("/Users/egatchal/Desktop/Projects/index_data/index_list.txt") as index_list_file:
+    # with open("/Users/shika/Assignment3/index_list.txt") as index_list_file:
         line = index_list_file.readline()
         while(line):
             value = line.split(":", 1)
@@ -55,6 +57,7 @@ def convert_index_list_into_dict():
 def convert_index_urls_into_dict():
     result = dict()
     with open("/Users/egatchal/Desktop/Projects/index_data/index_urls.txt") as index_urls:
+    # with open("/Users/shika/Assignment3/index_urls.txt") as index_urls:
         line = index_urls.readline()
         while(line):
             value = line.split(":", 1)
@@ -150,6 +153,13 @@ def find_query(query, index_file):
         thread.join()
     print(f"P2 Time: {time.time()-starttime}")
     documents = intersect_query_terms(query_postings)
+    
+    page_rank_desc = get_query_score(documents)
+
+    print("Page Rank", page_rank_desc) # just to show the ranking of pages, can be deleted tho
+    for pair in page_rank_desc:
+        print("pg", pair[0])
+
     print(f"P4 Time: {time.time()-starttime}")
     # files = get_files(documents.keys(), index_list)
     print(f"P5 Time: {time.time()-starttime}")
@@ -226,16 +236,48 @@ def get_query_proportion(token_list) -> float:
     count = sum(1 for token in token_list if token.lower() not in stop_words)
     return count / len(token_list)
 
-def get_query_score(query_list) -> float:
+
+def get_query_score(docs) -> list:
     '''Returns a total query score from the intersecting pages of the query tokens.\n
     (based on token occurrence and total size of the indexer)
     '''
-    scores = []
-    postings = get_query_postings("index.txt", query_list)
-    for token, postings_list in postings.items():
-        for post in postings_list.get():
-            scores.append(post.tf_idf)
-    return sum(scores)
+    scores = dict()
+    for pg, postings_list in docs.items():
+        postings_list = postings_list.get()
+        for post in postings_list:
+            weight = tag_to_weight(post.fields)
+            value = post.tf_idf + weight
+            if pg not in scores:
+                scores[pg] = value 
+            else:
+                scores[pg] += value
+    tuple_list = [(key, value) for key,value in scores.items()]
+    sorted_tuple_list = sorted(tuple_list, key=lambda x: x[1], reverse=True)
+    return sorted_tuple_list
+
+def tag_to_weight(tag_set) -> float:
+    if not tag_set:
+        return 0.0
+
+    tag_weights = {
+        'title': 1.0,
+        'header': 0.9,
+        'h1': 0.9,
+        'h2': 0.8,
+        'h3': 0.8,
+        'h4': 0.5,
+        'h5': 0.4,
+        'h6': 0.3,
+        'strong': 0.8,
+        'b':0.8
+    }
+    
+    value = 0
+    for tag in tag_set:
+        value += tag_weights.get(tag, 0.0)
+
+    normalized_score = value / len(tag_set)
+    return normalized_score
         
 
 
@@ -258,6 +300,7 @@ if __name__ == "__main__":
 
     # At least the following queries should be used to test your retrieval:
     index1 = "/Users/egatchal/Desktop/Projects/index_data/index.txt"
+    # index1 = "/Users/shika/Assignment3/index.txt"
     with open(index1, "r+") as f1:
         query = input("Enter query (q to quit): ")
         while query.strip() != "q":  # Check if input is empty or only whitespace

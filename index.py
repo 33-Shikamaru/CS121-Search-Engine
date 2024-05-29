@@ -248,7 +248,7 @@ def merge_indexes(batches, len_of_docs) -> None:
         for file in list_of_files_index:
             line = file.readline()
             while(line):
-                f.write(f"{count}:{line.split(":", 1)[1]}")
+                f.write(f"{count}:{line.split(':', 1)[1]}")
                 line = file.readline()
                 count += 1
             file.close()
@@ -261,7 +261,7 @@ def merge_indexes(batches, len_of_docs) -> None:
         for file in list_of_files_urls:
             line = file.readline()
             while(line):
-                f.write(f"{count}:{line.split(":", 1)[1]}")
+                f.write(f"{count}:{line.split(':', 1)[1]}")
                 line = file.readline()
                 count += 1
             file.close()
