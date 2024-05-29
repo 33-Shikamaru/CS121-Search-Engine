@@ -30,8 +30,8 @@ def worker_thread_binary_search(token, seek_index, file_index, query_lock, seek_
 
 def convert_seek_into_dict():
     result = dict()
-    # with open("/Users/egatchal/Desktop/Projects/index_data/index_seek.txt") as seek_file:
-    with open("/Users/shika/Assignment3/index_seek.txt") as seek_file:
+    with open("/Users/egatchal/Desktop/Projects/index_data/index_seek.txt") as seek_file:
+    # with open("/Users/shika/Assignment3/index_seek.txt") as seek_file:
         line = seek_file.readline()
         while(line):
             value = line.split(":", 1)
@@ -43,8 +43,8 @@ def convert_seek_into_dict():
 
 def convert_index_list_into_dict():
     result = dict()
-    # with open("/Users/egatchal/Desktop/Projects/index_data/index_list.txt") as index_list_file:
-    with open("/Users/shika/Assignment3/index_list.txt") as index_list_file:
+    with open("/Users/egatchal/Desktop/Projects/index_data/index_list.txt") as index_list_file:
+    # with open("/Users/shika/Assignment3/index_list.txt") as index_list_file:
         line = index_list_file.readline()
         while(line):
             value = line.split(":", 1)
@@ -56,8 +56,8 @@ def convert_index_list_into_dict():
 
 def convert_index_urls_into_dict():
     result = dict()
-    # with open("/Users/egatchal/Desktop/Projects/index_data/index_urls.txt") as index_urls:
-    with open("/Users/shika/Assignment3/index_urls.txt") as index_urls:
+    with open("/Users/egatchal/Desktop/Projects/index_data/index_urls.txt") as index_urls:
+    # with open("/Users/shika/Assignment3/index_urls.txt") as index_urls:
         line = index_urls.readline()
         while(line):
             value = line.split(":", 1)
@@ -154,7 +154,8 @@ def find_query(query, index_file):
     print(f"P2 Time: {time.time()-starttime}")
     documents = intersect_query_terms(query_postings)
     
-    page_rank_desc = get_query_score(documents)
+    page_rank_desc = get_query_score(trimmed_query, documents)
+    # print(page_rank_desc)
 
     print(f"P4 Time: {time.time()-starttime}")
     # files = get_files(documents.keys(), index_list)
@@ -176,34 +177,34 @@ def convert_seek_into_dict():
             line = seek_file.readline()
     return result
 
-def query_occurrences_per_page(dictionary) -> dict:
-    '''Returns a dict of tokens and their list of page existences along with their token occurrence count. '''
-    pattern = r'\d+:\d+'
-    word_with_occurs = dict()
+# def query_occurrences_per_page(dictionary) -> dict:
+#     '''Returns a dict of tokens and their list of page existences along with their token occurrence count. '''
+#     pattern = r'\d+:\d+'
+#     word_with_occurs = dict()
 
-    # NOTE: !!!
-    # if we are looking for all tokens that are similar too, use this
-    # for example, "Classes" gets trimmed to "Class", but when we find all occurrences we will
-    # get the list from BOTH "Classes" & "Class" even tho its been trimmed
-    # with open("index.txt", 'r') as file:
-    #     for line in file:
-    #         for word in dictionary:
-    #             if word in line:
-    #                 matches = re.findall(pattern, line)
-    #                 if word not in word_with_occurs:
-    #                     word_with_occurs[word] = list(matches)
-    #                 break
+#     # NOTE: !!!
+#     # if we are looking for all tokens that are similar too, use this
+#     # for example, "Classes" gets trimmed to "Class", but when we find all occurrences we will
+#     # get the list from BOTH "Classes" & "Class" even tho its been trimmed
+#     # with open("index.txt", 'r') as file:
+#     #     for line in file:
+#     #         for word in dictionary:
+#     #             if word in line:
+#     #                 matches = re.findall(pattern, line)
+#     #                 if word not in word_with_occurs:
+#     #                     word_with_occurs[word] = list(matches)
+#     #                 break
 
 
-    with open("index.txt", 'r') as file:
-        for line in file:
-            for word in dictionary:
-                if word == line.split(':')[0]:
-                    matches = re.findall(pattern, line)
-                    if word not in word_with_occurs:
-                        word_with_occurs[word] = list(matches)
-                    break
-    return word_with_occurs
+#     with open("index.txt", 'r') as file:
+#         for line in file:
+#             for word in dictionary:
+#                 if word == line.split(':')[0]:
+#                     matches = re.findall(pattern, line)
+#                     if word not in word_with_occurs:
+#                         word_with_occurs[word] = list(matches)
+#                     break
+#     return word_with_occurs
 
 def binary_search(token, seek_index, index_file, lock):
     min_pos = 0
@@ -233,20 +234,22 @@ def get_query_proportion(token_list) -> float:
     return count / len(token_list)
 
 
-def get_query_score(query,docs) -> list:
+def get_query_score(query_list,docs) -> list:
     '''Returns a total query score from the intersecting pages of the query tokens.\n
     (based on token occurrence and total size of the indexer)
     '''
     scores = dict()
-    for pg, postings_list in docs.items():
-        postings_list = postings_list.get()
-        value = 0
-        for post in postings_list:
-            # add cosine sim
-            weight = tag_to_weight(post.fields)
-            value = post.tf_idf + weight
-        if pg not in scores:
-            scores[pg] = value / len(postings_list)
+    query_len = len(query_list)
+    for term in query_list:
+        for pg, postings_list in docs.items():
+            postings_list = postings_list.get()
+            value = 0
+            for post in postings_list:
+                cosine_score = cosine_sim_score(query_len, post) 
+                weight = tag_to_weight(post.fields)
+                value = (post.tf_idf + weight + cosine_score) / 3
+            if pg not in scores:
+                scores[pg] = value / len(postings_list)
 
     tuple_list = [(key, value) for key,value in scores.items()]
     tuple_list.sort(key=lambda x: x[1], reverse=True)
@@ -276,8 +279,10 @@ def tag_to_weight(tag_set) -> float:
     normalized_score = value / len(tag_set)
     return normalized_score
 
-def cosine_sim() -> float:
-    pass
+def cosine_sim_score(query_len, post) -> float:
+    score = (post.frequency * post.tf_idf) / query_len
+    return score
+
 
 
 if __name__ == "__main__": 
@@ -298,8 +303,8 @@ if __name__ == "__main__":
 
 
     # At least the following queries should be used to test your retrieval:
-    # index1 = "/Users/egatchal/Desktop/Projects/index_data/index.txt"
-    index1 = "/Users/shika/Assignment3/index.txt"
+    index1 = "/Users/egatchal/Desktop/Projects/index_data/index.txt"
+    # index1 = "/Users/shika/Assignment3/index.txt"
     with open(index1, "r+") as f1:
         query = input("Enter query (q to quit): ")
         while query.strip() != "q":  # Check if input is empty or only whitespace

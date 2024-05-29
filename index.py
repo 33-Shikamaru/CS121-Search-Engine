@@ -281,8 +281,8 @@ def convert_seek_into_dict():
 
 
 if __name__ == "__main__":
-    # documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
-    documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
+    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
+    # documents = get_documents("/Users/shika/Desktop/DEV", True) # For Jeff
     # documents = get_documents("/Users/hearty/Assignment3_CS_121/Assignment3/DEV", True) # harpy
     
     build_index(documents, 4)
