@@ -3,7 +3,6 @@ from posting import PostingList
 def intersect_query_terms(query_postings):
     '''Returns a set of documents that the query terms have in common.'''
     result = dict()
-    
     if not query_postings:
         return result
 
@@ -22,7 +21,6 @@ def intersect_query_terms(query_postings):
     for i, data in enumerate(query_postings):
         k = data[0]
         v = data[1]
-        
         if i == min_index:
             continue
 
@@ -45,6 +43,7 @@ def intersect_query_terms(query_postings):
                 index2 += 1
     
     return result
+
                 
 
 # Testing:

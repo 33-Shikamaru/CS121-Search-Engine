@@ -30,8 +30,8 @@ def worker_thread_binary_search(token, seek_index, file_index, query_lock, seek_
 
 def convert_seek_into_dict():
     result = dict()
-    with open("/Users/egatchal/Desktop/Projects/index_data/index_seek.txt") as seek_file:
-    # with open("/Users/shika/Assignment3/index_seek.txt") as seek_file:
+    # with open("/Users/egatchal/Desktop/Projects/index_data/index_seek.txt") as seek_file:
+    with open("/Users/shika/Assignment3/index_seek.txt") as seek_file:
         line = seek_file.readline()
         while(line):
             value = line.split(":", 1)
@@ -43,8 +43,8 @@ def convert_seek_into_dict():
 
 def convert_index_list_into_dict():
     result = dict()
-    with open("/Users/egatchal/Desktop/Projects/index_data/index_list.txt") as index_list_file:
-    # with open("/Users/shika/Assignment3/index_list.txt") as index_list_file:
+    # with open("/Users/egatchal/Desktop/Projects/index_data/index_list.txt") as index_list_file:
+    with open("/Users/shika/Assignment3/index_list.txt") as index_list_file:
         line = index_list_file.readline()
         while(line):
             value = line.split(":", 1)
@@ -56,8 +56,8 @@ def convert_index_list_into_dict():
 
 def convert_index_urls_into_dict():
     result = dict()
-    with open("/Users/egatchal/Desktop/Projects/index_data/index_urls.txt") as index_urls:
-    # with open("/Users/shika/Assignment3/index_urls.txt") as index_urls:
+    # with open("/Users/egatchal/Desktop/Projects/index_data/index_urls.txt") as index_urls:
+    with open("/Users/shika/Assignment3/index_urls.txt") as index_urls:
         line = index_urls.readline()
         while(line):
             value = line.split(":", 1)
@@ -125,10 +125,19 @@ def get_top5_urls(urls):
         result.append(url)
     return result
 
+def is_in_cache(token_list, query_cache) -> bool:
+    for token in token_list:
+        if token not in query_cache.cache:
+            return False
+    return True
 
 def process_query(query) -> list:
     '''Trims and stems the query and returns a list of tokens in the query'''
     token_list = query.split()
+
+    if is_in_cache(token_list, query_cache):
+        return token_list
+
     if len(token_list) <= 3 or get_query_proportion(token_list) <= 0.35:
         stemming.porter2_stemming_tokens(token_list)
         return token_list
@@ -153,8 +162,12 @@ def find_query(query, index_file):
         thread.join()
     print(f"P2 Time: {time.time()-starttime}")
     documents = intersect_query_terms(query_postings)
-    
-    page_rank_desc = get_query_score(trimmed_query, documents)
+
+    # print(f"P333 Time: {time.time()-starttime}")
+    # print(query_cache.cache)
+
+    # print(query_order)
+    page_rank_desc = get_query_score(trimmed_query, documents, dict(query_postings))
     # print(page_rank_desc)
 
     print(f"P4 Time: {time.time()-starttime}")
@@ -234,26 +247,49 @@ def get_query_proportion(token_list) -> float:
     return count / len(token_list)
 
 
-def get_query_score(query_list,docs) -> list:
+def get_query_score(query_list,docs,query_postings) -> list:
     '''Returns a total query score from the intersecting pages of the query tokens.\n
     (based on token occurrence and total size of the indexer)
     '''
     scores = dict()
     query_len = len(query_list)
+    query_freq = to_dict(query_list)
     for term in query_list:
-        for pg, postings_list in docs.items():
-            postings_list = postings_list.get()
-            value = 0
-            for post in postings_list:
-                cosine_score = cosine_sim_score(query_len, post) 
-                weight = tag_to_weight(post.fields)
-                value = (post.tf_idf + weight + cosine_score) / 3
-            if pg not in scores:
-                scores[pg] = value / len(postings_list)
+        list_list = query_postings[term].get()
+        for elem in list_list:
+            if elem not in scores:
+                scores[elem.d_id] = 0 
+            tf_idf = elem.tf_idf
+            freq = query_freq[term]
+            weight = tag_to_weight(elem.fields)
+            scores[elem.d_id] += tf_idf * freq + weight
+        
+        # for pg, postings_list in docs.items():
+        #     postings_list = postings_list.get()
+        #     value = 0
+        #     for post in postings_list:
+        #         # cosine_score = cosine_sim_score(query_len, post, query_freq[term]) 
+        #         weight = tag_to_weight(post.fields)
+        #         # value = (post.tf_idf + weight + cosine_score) / 3
+        #         value = post.tf_idf + weight
+        #     if pg not in scores:
+        #         scores[pg] = value / len(postings_list)
+    for pg, postings_list in docs.items():
+        postings_list = postings_list.get()
+        scores[pg] /=len(postings_list)
 
     tuple_list = [(key, value) for key,value in scores.items()]
     tuple_list.sort(key=lambda x: x[1], reverse=True)
     return tuple_list
+
+def to_dict(query_list) -> dict:
+    query_freq = dict()
+    for elem in query_list:
+        if elem not in query_freq:            
+            query_freq[elem] = 1
+        else:
+            query_freq[elem] += 1
+    return query_freq
 
 def tag_to_weight(tag_set) -> float:
     if not tag_set:
@@ -279,8 +315,8 @@ def tag_to_weight(tag_set) -> float:
     normalized_score = value / len(tag_set)
     return normalized_score
 
-def cosine_sim_score(query_len, post) -> float:
-    score = (post.frequency * post.tf_idf) / query_len
+def cosine_sim_score(query_len, post, value) -> float:
+    score = (post.frequency * value) / query_len
     return score
 
 
@@ -303,8 +339,8 @@ if __name__ == "__main__":
 
 
     # At least the following queries should be used to test your retrieval:
-    index1 = "/Users/egatchal/Desktop/Projects/index_data/index.txt"
-    # index1 = "/Users/shika/Assignment3/index.txt"
+    # index1 = "/Users/egatchal/Desktop/Projects/index_data/index.txt"
+    index1 = "/Users/shika/Assignment3/index.txt"
     with open(index1, "r+") as f1:
         query = input("Enter query (q to quit): ")
         while query.strip() != "q":  # Check if input is empty or only whitespace
