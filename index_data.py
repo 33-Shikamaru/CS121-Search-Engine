@@ -44,11 +44,11 @@ def get_files(posting_ids, index_list):
         
     return filepaths
 
-def get_urls(posting_ids, index_urls):
+def get_urls(docs_ranked, index_urls):
     '''Gathers and returns a list of URLs from filepath.'''
     urls = []
 
-    for id in posting_ids:
+    for id, score in docs_ranked:
         urls.append(index_urls[id])
 
     return urls

@@ -7,8 +7,10 @@ from posting import Posting, PostingList, encode_posting, decode_posting, decode
 from math import log
 from chunker import chunk_index
 from bs4 import BeautifulSoup
+from simhashing import sim_hash, compute_sim_hash_similarity
 
 id_to_document = dict()
+content_hashes = set()
 
 # returns list of batches
 def get_batches(documents, num_batches = 3):
@@ -34,27 +36,36 @@ def build_index(documents, batch_size):
     index = dict()
     index_urls = dict()
                                                         
-                                            # get batch of documents
-                                                # check if batch is empty if true then exit
-                                                # run parser and stemmer
-                                            # If batch is finished save the chunk
-                                            # create final index
-                                            
-                                            # 1. get a batch of documents
-                                            # 2. parse and stem batch, and add into index
-                                            # 3. save index onto disk (index1.txt)
-                                            # 4. clear index
-        
+    # get batch of documents
+        # check if batch is empty if true then exit
+        # run parser and stemmer
+    # If batch is finished save the chunk
+    # create final index
+    
+    # 1. get a batch of documents
+    # 2. parse and stem batch, and add into index
+    # 3. save index onto disk (index1.txt)
+    # 4. clear index
+
     
     batch_list = get_batches(documents, batch_size)
     n = 1
     for batch in batch_list:
         for d in batch:
-            id_to_document[n] = d 
             data = get_text_from_json(d)
-            index_urls[n] = data["url"]
             text = BeautifulSoup(data["content"], "html.parser")
+            
             stemmed_tokens = get_tokens_without_tags(text)
+            tokens_dict = compute_token_frequencies2(stemmed_tokens)
+            
+            hash_vector = sim_hash(tokens_dict)
+            if not check_content(hash_vector, similarity_threshold=60): # content unique get links
+                continue
+            
+            id_to_document[n] = d 
+            index_urls[n] = data["url"]
+            content_hashes.add(hash_vector)
+
             stemmed_token_tags_dict = get_tokens_with_tags(text)
             stemmed_tokens = compute_token_frequencies(stemmed_tokens)
             
@@ -95,6 +106,34 @@ def build_index2(documents):
             index[k].append(Posting(n, v))
         print(f"Document #: {n}, Document: {d}, Tokens: {len(index)}")
     return index
+
+def check_content(new_hash_vector, similarity_threshold = 64):
+    """Check if the new content set is exact or approximately similar to existing sets.
+    
+    Parameters
+    ----------
+    new_hash_vector : tuple
+        a tuple containing the hash of a URL's tokens
+    similarity_threshold : int
+        an arbitrary value set to 64 for a similarity score threshold
+
+    Return
+    ------
+    bool
+        a bool indicating how similar the content is to the threshold\n
+        (Very Similar = False, Not Similar = True)
+    """
+
+    # Check for exact match first
+    if new_hash_vector in content_hashes:
+        return False  # Exact match found, content is not unique
+
+    # Check for approximate similarity
+    for hash_vector in content_hashes:
+        if compute_sim_hash_similarity(new_hash_vector, hash_vector) > similarity_threshold:
+            return False  # Similar content found, content is not unique
+
+    return True  # Content is unique
 
 def get_documents(folder_path, flag = True, file_count = 10):
     '''Gathers and returns a list of filepaths from a folder passed in.'''
@@ -281,8 +320,8 @@ def convert_seek_into_dict():
 
 
 if __name__ == "__main__":
-    # documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
-    documents = get_documents("/Users/shika/Desktop/DEV", False) # For Jeff
+    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", True, 1000) # For Pookiebear
+    # documents = get_documents("/Users/shika/Desktop/DEV", False) # For Jeff
     # documents = get_documents("/Users/hearty/Assignment3_CS_121/Assignment3/DEV", True) # harpy
     
     build_index(documents, 4)

@@ -20,21 +20,21 @@ def hybrid_stemming(token, length_threshold = 10):
     else:
         return (stemmer2.stem(word), tag)
         
-def porter2_stem_token(token):
-    return stemmer3.stem(token)
+def stem_token(token):
+    return stemmer2.stem(token)
 
-def porter2_stemming_tokens_with_tags(tokens):
+def stemming_tokens_with_tags(tokens):
     for i in range(len(tokens)):
-        tokens[i][0] = stemmer3.stem(tokens[i][0])
+        tokens[i][0] = stemmer2.stem(tokens[i][0])
 
-def porter2_stemming_tokens(tokens):
+def stemming_tokens(tokens):
     '''Stems each token using the Porter2Stemmer and returns the list of tokens.'''
     for i in range(len(tokens)):
-        tokens[i] = stemmer3.stem(tokens[i])
+        tokens[i] = stemmer2.stem(tokens[i])
 
-def porter2_stem_word(word):
+def stem_word(word):
     '''Stems a token using the Porter2Stemmer and returns token.'''
-    return stemmer3.stem(word)
+    return stemmer2.stem(word)
 
 
 def hybrid_stemming_tokens(tokens):
@@ -45,5 +45,9 @@ def hybrid_stemming_tokens(tokens):
 if __name__ ==  "__main__":
     tokens = ["learning", "gaps", "gas", "ties", "cries", "stress", "agreed", "feed", "fished", "pirating", "falling", "dripping", "hoping", "Lopes,"]
     print(tokens)
-    porter2_stemming_tokens(tokens)
+    stemming_tokens(tokens)
     print(tokens)
+    
+    tokens = "the and".split()
+    print([stemmer2.stem(t) for t in tokens])
+    print([stemmer2.stem(t) for t in tokens])
