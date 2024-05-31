@@ -205,35 +205,50 @@ def get_query_proportion(token_list) -> float:
     return count / len(token_list)
 
 
-def get_query_score(query_list, query_postings) -> list:
+def pos_to_weight(positions, threshold=50):
+    """
+    Calculate the positional weight based on the positions of the tokens.
+    
+    Parameters:
+    - positions: List of positions where the token appears in the document.
+    - threshold: Position threshold to determine importance.
+
+    Returns:
+    - A proportion representing the positional weight.
+    """
+    if not positions:
+        return 0
+
+    count = sum(1 for pos in positions if pos <= threshold)
+    weight = count / len(positions)
+
+    return weight
+
+
+def get_query_score(query_list,docs,query_postings) -> list:
     '''Returns a total query score from the intersecting pages of the query tokens.\n
     (based on token occurrence and total size of the indexer)
     '''
     scores = dict()
-    lengths = dict()
+    query_len = len(query_list)
     query_freq = to_dict(query_list)
-
     for term in query_list:
-        if term in query_postings:
-            postings = query_postings[term].get()
-            for post in postings:
-                if post not in scores:
-                    scores[post.d_id] = 0 
-                    lengths[post.d_id] = 0
-                
-                tf_idf = post.tf_idf
-                freq = query_freq[term]
-                weight = tag_to_weight(post.fields)
-                
-                scores[post.d_id] += tf_idf * freq + weight
-                lengths[post.d_id] += 1
-        
-    for k, v in scores.items():
-        scores[k] = v / lengths[k]
+        list_list = query_postings[term].get()
+        for elem in list_list:
+            if elem not in scores:
+                scores[elem.d_id] = 0 
+            tf_idf = elem.tf_idf
+            freq = query_freq[term]
+            weight = tag_to_weight(elem.fields)
+            pos_weight = pos_to_weight(elem.positions)
+            scores[elem.d_id] += tf_idf * freq + weight + pos_weight
+           
+    for pg, postings_list in docs.items():
+        postings_list = postings_list.get()
+        scores[pg] /=len(postings_list)
 
     tuple_list = [(key, value) for key,value in scores.items()]
     tuple_list.sort(key=lambda x: x[1], reverse=True)
-
     return tuple_list
 
 def to_dict(query_list) -> dict:
