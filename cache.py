@@ -39,7 +39,7 @@ def load_cache(load_size):
             while line and count < load_size:
                 data = line.split(":",2)
                 key = data[0]
-                usage_count = data[1]
+                usage_count = int(data[1])
                 posting_list = posting.decode_posting_list(data[2])
 
                 result.put(key, posting_list)

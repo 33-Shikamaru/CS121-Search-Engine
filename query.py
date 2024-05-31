@@ -2,22 +2,26 @@ import nltk
 import threading
 nltk.download('stopwords')
 from nltk.corpus import stopwords
-# from stemming import porter2_stemming_tokens as st
 import stemming
-import os
 from index_data import get_query_postings, query_postings_to_id, get_files, get_urls
 from intersect import intersect_query_terms
-import json
-from math import log
 from posting import decode_posting_list
-import re
 import time
 from cache import Cache, load_cache, save_cache
 
+# filepath1 = "/Users/egatchal/Desktop/Projects/index_data/index_NOSH/index.txt"
+# filepath2 = "/Users/egatchal/Desktop/Projects/index_data/index_NOSH/index_urls.txt"
+# filepath3 = "/Users/egatchal/Desktop/Projects/index_data/index_NOSH/index_seek.txt"
+# filepath4 = "/Users/egatchal/Desktop/Projects/index_data/index_NOSH/index_list.txt"
+
+filepath1 = "/Users/egatchal/Desktop/Projects/index_data/index_SH/index.txt"
+filepath2 = "/Users/egatchal/Desktop/Projects/index_data/index_SH/index_urls.txt"
+filepath3 = "/Users/egatchal/Desktop/Projects/index_data/index_SH/index_seek.txt"
+filepath4 = "/Users/egatchal/Desktop/Projects/index_data/index_SH/index_list.txt"
 seek_lock = threading.Lock()
 query_lock = threading.Lock()
 query_postings = dict()
-query_cache = load_cache(200)
+query_cache = load_cache(500)
 
 
 def worker_thread_binary_search(token, seek_index, file_index, query_lock, seek_lock):
@@ -45,7 +49,7 @@ def perform_binary_search_on_query(trimmed_query, index_file):
 
 def convert_seek_into_dict():
     result = dict()
-    with open("/Users/egatchal/Desktop/Projects/index_data/index_seek.txt") as seek_file:
+    with open(filepath3) as seek_file:
         # with open("/Users/shika/Assignment3/index_seek.txt") as seek_file:
         line = seek_file.readline()
         while(line):
@@ -58,7 +62,7 @@ def convert_seek_into_dict():
 
 def convert_index_list_into_dict():
     result = dict()
-    with open("/Users/egatchal/Desktop/Projects/index_data/index_list.txt") as index_list_file:
+    with open(filepath4) as index_list_file:
         # with open("/Users/shika/Assignment3/index_list.txt") as index_list_file:
         line = index_list_file.readline()
         while(line):
@@ -71,7 +75,7 @@ def convert_index_list_into_dict():
 
 def convert_index_urls_into_dict():
     result = dict()
-    with open("/Users/egatchal/Desktop/Projects/index_data/index_urls.txt") as index_urls:
+    with open(filepath2) as index_urls:
         # with open("/Users/shika/Assignment3/index_urls.txt") as index_urls:
         line = index_urls.readline()
         while(line):
@@ -130,7 +134,7 @@ def get_top5_urls(urls):
 
 def process_query(query) -> list:
     '''Trims and stems the query and returns a list of tokens in the query'''
-    token_list = query.split(" ")
+    token_list = query.lower().split(" ")
     if len(token_list) <= 3 or get_query_proportion(token_list) <= 0.35:
         stemming.stemming_tokens(token_list)
         return token_list
@@ -143,24 +147,21 @@ def find_query(query, index_file):
     '''Gathers and returns the intersecting URLs from the query tokens.'''
     starttime = time.time()
     trimmed_query  = process_query(query)
-    print("END:", trimmed_query)
-
+    
     print(f"P1 Time: {time.time()-starttime}")
     perform_binary_search_on_query(trimmed_query, index_file)
-
+    
     print(f"P2 Time: {time.time()-starttime}")
-    intersect_query_terms(query_postings)
-    for k, v in query_postings.items():
-        print(f"{k}: {len(v.get())}")
+    query_intersection = intersect_query_terms(query_postings)
 
     print(f"P3 Time: {time.time()-starttime}")
-    docs_ranked = get_query_score(trimmed_query, query_postings)
+    docs_ranked = get_query_score(trimmed_query, query_intersection)
 
     print(f"P4 Time: {time.time()-starttime}")
     urls = get_urls(docs_ranked, index_urls)
     
-    print(f"P5 Time: {time.time()-starttime}")
-    urls = get_top5_urls(urls)
+    # print(f"P5 Time: {time.time()-starttime}")
+    # urls = get_top5_urls(urls)
 
     return urls
 
@@ -298,25 +299,39 @@ def cosine_sim_score(query_len, post, value) -> float:
     score = (post.frequency * value) / query_len
     return score
 
-
-
 if __name__ == "__main__": 
-    # At least the following queries should be used to test your retrieval:
-    index1 = "/Users/egatchal/Desktop/Projects/index_data/index.txt"
-    # index1 = "/Users/shika/Assignment3/index.txt"
+    # # At least the following queries should be used to test your retrieval:
+    index1 = filepath1
+    # # # index1 = "/Users/shika/Assignment3/index.txt"
     with open(index1, "r+") as f1:
         query = input("Enter query (q to quit): ")
         while query.strip() != "q":  # Check if input is empty or only whitespace
             starttime = time.time()
             urls = find_query(query, f1)
             endtime = time.time()
-            print(f"Time: {endtime-starttime}")
-            print_top5_urls(urls)
+            print(f"Time: {endtime-starttime}, Size: {len(urls)}")
+            
             for k, v in query_postings.items():
                 query_cache.put(k, v)
             query_postings.clear()
+
             query = input("Enter query (q to quit): ")
     save_cache(query_cache)
     print("END")
+
+    # index1 = "/Users/egatchal/Desktop/Projects/index_data/index.txt"
+    # # index1 = "/Users/shika/Assignment3/index.txt"
+    # with open(index1, "r+") as f1:
+    #     for query in stop_words:
+    #         starttime = time.time()
+    #         urls = find_query(query, f1)
+    #         endtime = time.time()
+    #         print(f"Time: {endtime-starttime}")
+    #         print_top5_urls(urls)
+    #         for k, v in query_postings.items():
+    #             query_cache.put(k, v)
+    #         query_postings.clear()
+    # save_cache(query_cache)
+    # print("END")
 
 

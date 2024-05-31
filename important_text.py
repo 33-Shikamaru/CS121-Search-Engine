@@ -27,7 +27,7 @@ def get_tokens_with_tags(element):
     
     for tag in element.find_all(["title", "header", "h1", "h2", "h3", "h4", "h5", "h6", "strong", "b",]):
         if tag.get_text().strip():
-            tokens = parse_document(tag.get_text().strip())
+            tokens = parse_document(tag.get_text().strip().lower())
             for token in tokens:
                 token = stemming.stem_token(token)
                 if token not in result:
@@ -41,7 +41,7 @@ def get_tokens_without_tags(element):
     result = []
     
     if element.get_text().strip():
-        tokens = parse_document(element.get_text().strip())
+        tokens = parse_document(element.get_text().strip().lower())
         for token in tokens:
             token = stemming.stem_token(token)
             result.append(token)

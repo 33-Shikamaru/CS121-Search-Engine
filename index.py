@@ -56,15 +56,15 @@ def build_index(documents, batch_size):
             text = BeautifulSoup(data["content"], "html.parser")
             
             stemmed_tokens = get_tokens_without_tags(text)
-            tokens_dict = compute_token_frequencies2(stemmed_tokens)
+            # tokens_dict = compute_token_frequencies2(stemmed_tokens)
             
-            hash_vector = sim_hash(tokens_dict)
-            if not check_content(hash_vector, similarity_threshold=60): # content unique get links
-                continue
+            # hash_vector = sim_hash(tokens_dict)
+            # if not check_content(hash_vector, similarity_threshold=60): # content unique get links
+            #     continue
             
             id_to_document[n] = d 
             index_urls[n] = data["url"]
-            content_hashes.add(hash_vector)
+            # content_hashes.add(hash_vector)
 
             stemmed_token_tags_dict = get_tokens_with_tags(text)
             stemmed_tokens = compute_token_frequencies(stemmed_tokens)
@@ -320,7 +320,7 @@ def convert_seek_into_dict():
 
 
 if __name__ == "__main__":
-    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", True, 1000) # For Pookiebear
+    documents = get_documents("/Users/egatchal/Desktop/Assignments/CS121/DEV", False) # For Pookiebear
     # documents = get_documents("/Users/shika/Desktop/DEV", False) # For Jeff
     # documents = get_documents("/Users/hearty/Assignment3_CS_121/Assignment3/DEV", True) # harpy
     

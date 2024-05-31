@@ -2,16 +2,27 @@ from posting import PostingList
 # input is a list of LISTS of doc_ids that different tokens appears in
 def intersect_query_terms(query_postings):
     '''Returns a set of documents that the query terms have in common.'''
-    if not query_postings or len(query_postings) == 1:
-        return
+    result = dict()
+    if not query_postings:
+        return result
 
-    # find smallest set and remove it from the list
+    key_order = []
     min_key = min(query_postings, key=lambda k: len(query_postings[k].get()))
-    min_list = query_postings[min_key].get() # list of postings
+    min_list = [p for p in query_postings[min_key].get()] # list of postings
+    key_order.append(min_key)
+
+    for p in min_list:
+        if (p.d_id == 37092): print("TRUE")
+        result[p.d_id] = PostingList()
+        result[p.d_id].add(p)
+
     
     for k, v in query_postings.items():
         if k == min_key:
             continue
+        
+        key_order.append(k)
+        result[k] = PostingList()
 
         posting_list = v.get()
   
@@ -22,21 +33,29 @@ def intersect_query_terms(query_postings):
             id1 = min_list[index1].d_id
             id2 = posting_list[index2].d_id
             if id1 == id2:
+                result[id1].add(posting_list[index2])
                 index1 += 1
                 index2 += 1
             elif id1 < id2:
                 min_list.pop(index1)
+                result.pop(id1)
             else:
-                posting_list.pop(index2)
+                index2 += 1
         
         while index1 < len(min_list):
-            min_list.pop(index1)
-            index1 += 1
-        
-        while index2 < len(posting_list):
-            posting_list.pop(index2)
-            index2 += 1
+            p = min_list.pop(index1)
+            result.pop(p.d_id)
+    
+    final_result = dict()
 
+    for k, v in result.items():
+        for i, p in enumerate(v.get()):
+            token = key_order[i]
+            if token not in final_result:
+                final_result[token] = PostingList()
+            final_result[token].add(p)
+    
+    return final_result
                 
 
 # Testing:
