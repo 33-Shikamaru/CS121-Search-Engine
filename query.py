@@ -12,12 +12,13 @@ from math import log
 from posting import decode_posting_list
 import re
 import time
-from cache import Cache
+from cache import Cache, load_cache, save_cache
 
 seek_lock = threading.Lock()
 query_lock = threading.Lock()
 query_postings = dict()
-query_cache = Cache(200)
+query_cache = load_cache(200)
+
 
 def worker_thread_binary_search(token, seek_index, file_index, query_lock, seek_lock):
     posting_list = query_cache.get(token)
@@ -205,7 +206,7 @@ def get_query_proportion(token_list) -> float:
     return count / len(token_list)
 
 
-def pos_to_weight(positions, threshold=50):
+def pos_to_weight(positions, percent=0.25):
     """
     Calculate the positional weight based on the positions of the tokens.
     
@@ -218,8 +219,14 @@ def pos_to_weight(positions, threshold=50):
     """
     if not positions:
         return 0
-
-    count = sum(1 for pos in positions if pos <= threshold)
+    
+    count = 0
+    threshold = positions[len(positions)-1] * percent
+    for pos in positions:
+        if pos <= threshold:
+            count += 1
+        else:
+            break  # Break out of the loop as soon as the condition is no longer met
     weight = count / len(positions)
 
     return weight
@@ -305,6 +312,8 @@ if __name__ == "__main__":
             for k, v in query_postings.items():
                 query_cache.put(k, v)
             query_postings.clear()
-
             query = input("Enter query (q to quit): ")
+    save_cache(query_cache)
     print("END")
+
+

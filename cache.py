@@ -1,5 +1,5 @@
 from collections import defaultdict
-
+import posting
 class Cache:
     def __init__(self, max_size):
         self.max_size = max_size
@@ -29,3 +29,34 @@ class Cache:
         # Remove the least used item from the cache and usage count
         del self.cache[least_used_key]
         del self.usage_count[least_used_key]
+
+def load_cache(load_size):
+    result = Cache(load_size)
+    try:
+        with open("cache.txt", "r") as file:
+            count = 0
+            line = file.readline()
+            while line and count < load_size:
+                data = line.split(":",2)
+                key = data[0]
+                usage_count = data[1]
+                posting_list = posting.decode_posting_list(data[2])
+
+                result.put(key, posting_list)
+                result.usage_count[key] = usage_count 
+                line = file.readline()
+                count += 1
+    except:
+        pass
+    return result
+            
+
+def save_cache(cache:Cache):
+    usage_count = sorted(cache.usage_count.items(), key=lambda item: item[1], reverse=True)
+    with open("cache.txt", "a+") as file:
+        for k, v in usage_count:
+            posting_list = cache.cache[k].get()
+            file.write(f"{k}:{v}:")
+            for p in posting_list:
+                file.write(posting.encode_posting(p))
+            file.write("\n")
