@@ -147,8 +147,6 @@ def find_query(query, index_file):
 
     print(f"P1 Time: {time.time()-starttime}")
     perform_binary_search_on_query(trimmed_query, index_file)
-    for k, v in query_postings.items():
-        print(f"{k}: {len(v.get())}")
 
     print(f"P2 Time: {time.time()-starttime}")
     intersect_query_terms(query_postings)
@@ -232,30 +230,35 @@ def pos_to_weight(positions, percent=0.25):
     return weight
 
 
-def get_query_score(query_list,docs,query_postings) -> list:
+def get_query_score(query_list, query_postings) -> list:
     '''Returns a total query score from the intersecting pages of the query tokens.\n
     (based on token occurrence and total size of the indexer)
     '''
     scores = dict()
-    query_len = len(query_list)
+    lengths = dict()
     query_freq = to_dict(query_list)
+    scores = dict()
     for term in query_list:
-        list_list = query_postings[term].get()
-        for elem in list_list:
-            if elem not in scores:
-                scores[elem.d_id] = 0 
-            tf_idf = elem.tf_idf
-            freq = query_freq[term]
-            weight = tag_to_weight(elem.fields)
-            pos_weight = pos_to_weight(elem.positions)
-            scores[elem.d_id] += tf_idf * freq + weight + pos_weight
+        if term in query_postings:
+            postings = query_postings[term].get()
+            for post in postings:
+                if post not in scores:
+                    scores[post.d_id] = 0 
+                    lengths[post.d_id] = 0
+
+                tf_idf = post.tf_idf
+                freq = query_freq[term]
+                weight = tag_to_weight(post.fields)
+                pos_weight = pos_to_weight(post.positions)
+                scores[post.d_id] += tf_idf * freq + weight + pos_weight
+                lengths[post.d_id] += 1
            
-    for pg, postings_list in docs.items():
-        postings_list = postings_list.get()
-        scores[pg] /=len(postings_list)
+    for k, v in scores.items():
+        scores[k] = v / lengths[k]
 
     tuple_list = [(key, value) for key,value in scores.items()]
     tuple_list.sort(key=lambda x: x[1], reverse=True)
+
     return tuple_list
 
 def to_dict(query_list) -> dict:
