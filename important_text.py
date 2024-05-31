@@ -6,11 +6,9 @@ import stemming
 
 def get_text_from_json(json_file) -> str:
     '''Reads file passed in and returns its content in HTML form.'''
-
     with open(json_file, 'rb') as file:
-        data = json.load(file)
-        
-    return data
+        json_data = json.load(file)
+    return json_data
 
 def get_token_count(list) -> dict:
     '''Count the unique tokens in a given list and return as a dict.'''
@@ -31,7 +29,7 @@ def get_tokens_with_tags(element):
         if tag.get_text().strip():
             tokens = parse_document(tag.get_text().strip())
             for token in tokens:
-                token = stemming.porter2_stem_token(token)
+                token = stemming.stem_token(token)
                 if token not in result:
                     result[token] = set()
                 result[token].add(tag.name)
@@ -45,7 +43,7 @@ def get_tokens_without_tags(element):
     if element.get_text().strip():
         tokens = parse_document(element.get_text().strip())
         for token in tokens:
-            token = stemming.porter2_stem_token(token)
+            token = stemming.stem_token(token)
             result.append(token)
 
     return result

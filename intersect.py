@@ -2,26 +2,15 @@ from posting import PostingList
 # input is a list of LISTS of doc_ids that different tokens appears in
 def intersect_query_terms(query_postings):
     '''Returns a set of documents that the query terms have in common.'''
-    result = dict()
-    if not query_postings:
-        return result
+    if not query_postings or len(query_postings) == 1:
+        return
 
     # find smallest set and remove it from the list
-    min_index = min(range(len(query_postings)), key=lambda i: len(query_postings[i][1].get()))
-    min_list = query_postings[min_index][1].get() # list of postings
-
-    for posting in min_list:
-        if posting.d_id not in result:
-            result[posting.d_id] = PostingList()
-        result[posting.d_id].add(posting)
+    min_key = min(query_postings, key=lambda k: len(query_postings[k].get()))
+    min_list = query_postings[min_key].get() # list of postings
     
-    if len(query_postings) == 1:
-        return result
-    
-    for i, data in enumerate(query_postings):
-        k = data[0]
-        v = data[1]
-        if i == min_index:
+    for k, v in query_postings.items():
+        if k == min_key:
             continue
 
         posting_list = v.get()
@@ -33,16 +22,20 @@ def intersect_query_terms(query_postings):
             id1 = min_list[index1].d_id
             id2 = posting_list[index2].d_id
             if id1 == id2:
-                result[id2].add(posting_list[index2])
                 index1 += 1
                 index2 += 1
             elif id1 < id2:
-                result.pop(id1)
                 min_list.pop(index1)
             else:
-                index2 += 1
-    
-    return result
+                posting_list.pop(index2)
+        
+        while index1 < len(min_list):
+            min_list.pop(index1)
+            index1 += 1
+        
+        while index2 < len(posting_list):
+            posting_list.pop(index2)
+            index2 += 1
 
                 
 

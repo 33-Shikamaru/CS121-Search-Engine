@@ -16,22 +16,36 @@ from cache import Cache
 
 seek_lock = threading.Lock()
 query_lock = threading.Lock()
-query_postings = []
+query_postings = dict()
 query_cache = Cache(200)
 
 def worker_thread_binary_search(token, seek_index, file_index, query_lock, seek_lock):
-    data = query_cache.get(token)
+    posting_list = query_cache.get(token)
     print("Checked Cache")
-    if not data:
+    if not posting_list:
         print("Performing Binary Search")
-        data = binary_search(token, seek_index, file_index, seek_lock)
+        posting_list = binary_search(token, seek_index, file_index, seek_lock)
     with query_lock:
-        query_postings.append(data)
+        if posting_list and token not in query_postings:
+            query_postings[token] = posting_list
+        
+def perform_binary_search_on_query(trimmed_query, index_file):
+    threads = []
+    searched_tokens = set()
+    for token in trimmed_query:
+        if token not in searched_tokens:
+            searched_tokens.add(token)
+            thread = threading.Thread(target=worker_thread_binary_search, args=(token, index_index, index_file, query_lock, seek_lock))
+            thread.start()
+            threads.append(thread)
+    
+    for thread in threads:
+        thread.join()
 
 def convert_seek_into_dict():
     result = dict()
-    # with open("/Users/egatchal/Desktop/Projects/index_data/index_seek.txt") as seek_file:
-    with open("/Users/shika/Assignment3/index_seek.txt") as seek_file:
+    with open("/Users/egatchal/Desktop/Projects/index_data/index_seek.txt") as seek_file:
+        # with open("/Users/shika/Assignment3/index_seek.txt") as seek_file:
         line = seek_file.readline()
         while(line):
             value = line.split(":", 1)
@@ -43,8 +57,8 @@ def convert_seek_into_dict():
 
 def convert_index_list_into_dict():
     result = dict()
-    # with open("/Users/egatchal/Desktop/Projects/index_data/index_list.txt") as index_list_file:
-    with open("/Users/shika/Assignment3/index_list.txt") as index_list_file:
+    with open("/Users/egatchal/Desktop/Projects/index_data/index_list.txt") as index_list_file:
+        # with open("/Users/shika/Assignment3/index_list.txt") as index_list_file:
         line = index_list_file.readline()
         while(line):
             value = line.split(":", 1)
@@ -56,8 +70,8 @@ def convert_index_list_into_dict():
 
 def convert_index_urls_into_dict():
     result = dict()
-    # with open("/Users/egatchal/Desktop/Projects/index_data/index_urls.txt") as index_urls:
-    with open("/Users/shika/Assignment3/index_urls.txt") as index_urls:
+    with open("/Users/egatchal/Desktop/Projects/index_data/index_urls.txt") as index_urls:
+        # with open("/Users/shika/Assignment3/index_urls.txt") as index_urls:
         line = index_urls.readline()
         while(line):
             value = line.split(":", 1)
@@ -96,18 +110,6 @@ def remove_stopwords(query) -> list:
     Collect the document IDs for matching words.
     Return a dictionary mapping words to the sets of document IDs where they are found.
 '''
-# def find_using_index_file(token_list, filename="index.txt") -> list:
-#     stemmed_list = stemming.porter2_stemming_tokens(token_list)
-#     list_where_found = dict()
-#     with open(filename, 'r') as file:
-#         for line in file:
-#             word, found_set = line.split(":")
-#             stemmed_word = stemming.porter2_stem_word(word)
-#             found_set = set(x for x in found_set if x.isdigit())
-#             if stemmed_word in stemmed_list:
-#                 # print("Original: {} | Stemmed: {} | Found in: {}".format(word, stemmed_word, found_set)) # was just for checking 
-#                 list_where_found[word] = found_set
-#     return list_where_found
 
 def print_top5_urls(urls):
     '''Prints top 5 occurring URLs gathered from a user's query.'''
@@ -125,57 +127,42 @@ def get_top5_urls(urls):
         result.append(url)
     return result
 
-def is_in_cache(token_list, query_cache) -> bool:
-    for token in token_list:
-        if token not in query_cache.cache:
-            return False
-    return True
-
 def process_query(query) -> list:
     '''Trims and stems the query and returns a list of tokens in the query'''
-    token_list = query.split()
-
-    if is_in_cache(token_list, query_cache):
-        return token_list
-
+    token_list = query.split(" ")
     if len(token_list) <= 3 or get_query_proportion(token_list) <= 0.35:
-        stemming.porter2_stemming_tokens(token_list)
+        stemming.stemming_tokens(token_list)
         return token_list
-
+    
     trimmed_query = remove_stopwords(query)
-    stemming.porter2_stemming_tokens(trimmed_query)
+    stemming.stemming_tokens(trimmed_query)
     return trimmed_query
 
 def find_query(query, index_file):
     '''Gathers and returns the intersecting URLs from the query tokens.'''
     starttime = time.time()
     trimmed_query  = process_query(query)
+    print("END:", trimmed_query)
+
     print(f"P1 Time: {time.time()-starttime}")
-    
-    threads = []
-    for token in trimmed_query:
-        thread = threading.Thread(target=worker_thread_binary_search, args=(token, index_index, index_file, query_lock, seek_lock))
-        thread.start()
-        threads.append(thread)
-    
-    for thread in threads:
-        thread.join()
+    perform_binary_search_on_query(trimmed_query, index_file)
+    for k, v in query_postings.items():
+        print(f"{k}: {len(v.get())}")
+
     print(f"P2 Time: {time.time()-starttime}")
-    documents = intersect_query_terms(query_postings)
+    intersect_query_terms(query_postings)
+    for k, v in query_postings.items():
+        print(f"{k}: {len(v.get())}")
 
-    # print(f"P333 Time: {time.time()-starttime}")
-    # print(query_cache.cache)
-
-    # print(query_order)
-    page_rank_desc = get_query_score(trimmed_query, documents, dict(query_postings))
-    # print(page_rank_desc)
+    print(f"P3 Time: {time.time()-starttime}")
+    docs_ranked = get_query_score(trimmed_query, query_postings)
 
     print(f"P4 Time: {time.time()-starttime}")
-    # files = get_files(documents.keys(), index_list)
+    urls = get_urls(docs_ranked, index_urls)
+    
     print(f"P5 Time: {time.time()-starttime}")
-    urls = get_urls(documents.keys(), index_urls)
-    print(f"P6 Time: {time.time()-starttime}")
     urls = get_top5_urls(urls)
+
     return urls
 
 def convert_seek_into_dict():
@@ -189,35 +176,6 @@ def convert_seek_into_dict():
             result[token] = seek
             line = seek_file.readline()
     return result
-
-# def query_occurrences_per_page(dictionary) -> dict:
-#     '''Returns a dict of tokens and their list of page existences along with their token occurrence count. '''
-#     pattern = r'\d+:\d+'
-#     word_with_occurs = dict()
-
-#     # NOTE: !!!
-#     # if we are looking for all tokens that are similar too, use this
-#     # for example, "Classes" gets trimmed to "Class", but when we find all occurrences we will
-#     # get the list from BOTH "Classes" & "Class" even tho its been trimmed
-#     # with open("index.txt", 'r') as file:
-#     #     for line in file:
-#     #         for word in dictionary:
-#     #             if word in line:
-#     #                 matches = re.findall(pattern, line)
-#     #                 if word not in word_with_occurs:
-#     #                     word_with_occurs[word] = list(matches)
-#     #                 break
-
-
-#     with open("index.txt", 'r') as file:
-#         for line in file:
-#             for word in dictionary:
-#                 if word == line.split(':')[0]:
-#                     matches = re.findall(pattern, line)
-#                     if word not in word_with_occurs:
-#                         word_with_occurs[word] = list(matches)
-#                     break
-#     return word_with_occurs
 
 def binary_search(token, seek_index, index_file, lock):
     min_pos = 0
@@ -234,7 +192,7 @@ def binary_search(token, seek_index, index_file, lock):
                 index_file.seek(seek_pos)
                 line = index_file.readline()
             data = line.split(':', 1)
-            return (data[0], decode_posting_list(data[1]))
+            return decode_posting_list(data[1])
         elif token < mid_token:
             max_pos = mid_pos-1
         else:
@@ -246,61 +204,36 @@ def get_query_proportion(token_list) -> float:
     count = sum(1 for token in token_list if token.lower() not in stop_words)
     return count / len(token_list)
 
-def pos_to_weight(positions, threshold=50):
-    """
-    Calculate the positional weight based on the positions of the tokens.
-    
-    Parameters:
-    - positions: List of positions where the token appears in the document.
-    - threshold: Position threshold to determine importance.
 
-    Returns:
-    - A proportion representing the positional weight.
-    """
-    if not positions:
-        return 0
-
-    count = sum(1 for pos in positions if pos <= threshold)
-    weight = count / len(positions)
-
-    return weight
-
-
-def get_query_score(query_list,docs,query_postings) -> list:
+def get_query_score(query_list, query_postings) -> list:
     '''Returns a total query score from the intersecting pages of the query tokens.\n
     (based on token occurrence and total size of the indexer)
     '''
     scores = dict()
-    query_len = len(query_list)
+    lengths = dict()
     query_freq = to_dict(query_list)
+
     for term in query_list:
-        list_list = query_postings[term].get()
-        for elem in list_list:
-            if elem not in scores:
-                scores[elem.d_id] = 0 
-            tf_idf = elem.tf_idf
-            freq = query_freq[term]
-            weight = tag_to_weight(elem.fields)
-            pos_weight = pos_to_weight(elem.positions)
-            scores[elem.d_id] += tf_idf * freq + weight + pos_weight
-            
+        if term in query_postings:
+            postings = query_postings[term].get()
+            for post in postings:
+                if post not in scores:
+                    scores[post.d_id] = 0 
+                    lengths[post.d_id] = 0
+                
+                tf_idf = post.tf_idf
+                freq = query_freq[term]
+                weight = tag_to_weight(post.fields)
+                
+                scores[post.d_id] += tf_idf * freq + weight
+                lengths[post.d_id] += 1
         
-        # for pg, postings_list in docs.items():
-        #     postings_list = postings_list.get()
-        #     value = 0
-        #     for post in postings_list:
-        #         # cosine_score = cosine_sim_score(query_len, post, query_freq[term]) 
-        #         weight = tag_to_weight(post.fields)
-        #         # value = (post.tf_idf + weight + cosine_score) / 3
-        #         value = post.tf_idf + weight
-        #     if pg not in scores:
-        #         scores[pg] = value / len(postings_list)
-    for pg, postings_list in docs.items():
-        postings_list = postings_list.get()
-        scores[pg] /=len(postings_list)
+    for k, v in scores.items():
+        scores[k] = v / lengths[k]
 
     tuple_list = [(key, value) for key,value in scores.items()]
     tuple_list.sort(key=lambda x: x[1], reverse=True)
+
     return tuple_list
 
 def to_dict(query_list) -> dict:
@@ -343,25 +276,9 @@ def cosine_sim_score(query_len, post, value) -> float:
 
 
 if __name__ == "__main__": 
-    # tokens = ["stresses", "gaps", "gas", "ties", "cries", "stress", "agreed", "feed", "fished", "pirating", "falling", "dripping", "hoping"]
-    # sol = find_using_index_file(tokens)
-    # print(sol)
-
-    # query = "Classes The Transformative Irvine 2020ICS"
-    # query = "to be or not to be"
-    # trimmed = process_query(query)
-    # print("List of query:", query)
-    # print("List of trimmed query:", trimmed)
-
-    # # print(get_query_proportion(query.split()))
-
-    # total_query_score = get_query_score(trimmed)
-    # print(total_query_score)
-
-
     # At least the following queries should be used to test your retrieval:
-    # index1 = "/Users/egatchal/Desktop/Projects/index_data/index.txt"
-    index1 = "/Users/shika/Assignment3/index.txt"
+    index1 = "/Users/egatchal/Desktop/Projects/index_data/index.txt"
+    # index1 = "/Users/shika/Assignment3/index.txt"
     with open(index1, "r+") as f1:
         query = input("Enter query (q to quit): ")
         while query.strip() != "q":  # Check if input is empty or only whitespace
@@ -370,20 +287,9 @@ if __name__ == "__main__":
             endtime = time.time()
             print(f"Time: {endtime-starttime}")
             print_top5_urls(urls)
-            for query in query_postings:
-                query_cache.put(query[0], query)
+            for k, v in query_postings.items():
+                query_cache.put(k, v)
             query_postings.clear()
 
-            query = input("Enter query: ")
+            query = input("Enter query (q to quit): ")
     print("END")
-    
-    # test_list = get_documents(result)
-    # print(test_list)
-
-    #  =====================================================
-    # Example Token List from the Stemming.py 
-    # tokens = ["stresses", "gaps", "gas", "ties", "cries", "stress", "agreed", "feed", "fished", "pirating", "falling", "dripping", "hoping"]
-    # test = st.porter2_stemming_tokens(tokens)
-    # print(test)
-
-
