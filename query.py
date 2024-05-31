@@ -246,6 +246,25 @@ def get_query_proportion(token_list) -> float:
     count = sum(1 for token in token_list if token.lower() not in stop_words)
     return count / len(token_list)
 
+def pos_to_weight(positions, threshold=50):
+    """
+    Calculate the positional weight based on the positions of the tokens.
+    
+    Parameters:
+    - positions: List of positions where the token appears in the document.
+    - threshold: Position threshold to determine importance.
+
+    Returns:
+    - A proportion representing the positional weight.
+    """
+    if not positions:
+        return 0
+
+    count = sum(1 for pos in positions if pos <= threshold)
+    weight = count / len(positions)
+
+    return weight
+
 
 def get_query_score(query_list,docs,query_postings) -> list:
     '''Returns a total query score from the intersecting pages of the query tokens.\n
@@ -262,7 +281,9 @@ def get_query_score(query_list,docs,query_postings) -> list:
             tf_idf = elem.tf_idf
             freq = query_freq[term]
             weight = tag_to_weight(elem.fields)
-            scores[elem.d_id] += tf_idf * freq + weight
+            pos_weight = pos_to_weight(elem.positions)
+            scores[elem.d_id] += tf_idf * freq + weight + pos_weight
+            
         
         # for pg, postings_list in docs.items():
         #     postings_list = postings_list.get()
