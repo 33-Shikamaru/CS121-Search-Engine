@@ -26,14 +26,20 @@ query_cache = load_cache(500)
 
 def worker_thread_binary_search(token, seek_index, file_index, query_lock, seek_lock):
     posting_list = query_cache.get(token)
-    print("Checked Cache")
     if not posting_list:
-        print("Performing Binary Search")
         posting_list = binary_search(token, seek_index, file_index, seek_lock)
     with query_lock:
         if posting_list and token not in query_postings:
             query_postings[token] = posting_list
-        
+
+def worker_thread_index_search(token, file_index, query_lock, seek_lock):
+    posting_list = query_cache.get(token)
+    if not posting_list:
+        posting_list = search_index_index(token, file_index, seek_lock)
+    with query_lock:
+        if posting_list and token not in query_postings:
+            query_postings[token] = posting_list
+
 def perform_binary_search_on_query(trimmed_query, index_file):
     threads = []
     searched_tokens = set()
@@ -46,6 +52,21 @@ def perform_binary_search_on_query(trimmed_query, index_file):
     
     for thread in threads:
         thread.join()
+
+def perform_index_search_on_query(trimmed_query, index_file):
+    threads = []
+    
+    searched_tokens = set()
+    for token in trimmed_query:
+        if token not in searched_tokens:
+            searched_tokens.add(token)
+            thread = threading.Thread(target=worker_thread_index_search, args=(token, index_file, query_lock, seek_lock))
+            thread.start()
+            threads.append(thread)
+    
+    for thread in threads:
+        thread.join()
+    
 
 def convert_seek_into_dict():
     result = dict()
@@ -87,7 +108,7 @@ def convert_index_urls_into_dict():
     return result
 
 # data that is small enough to store in memory
-index_index = list(convert_seek_into_dict().items())
+index_index = convert_seek_into_dict()
 index_list = convert_index_list_into_dict()
 index_urls = convert_index_urls_into_dict()
 # Used the stop word set from nltk
@@ -149,8 +170,8 @@ def find_query(query, index_file):
     trimmed_query  = process_query(query)
     
     print(f"P1 Time: {time.time()-starttime}")
-    perform_binary_search_on_query(trimmed_query, index_file)
-    
+    # perform_binary_search_on_query(trimmed_query, index_file)
+    perform_index_search_on_query(trimmed_query, index_file)
     print(f"P2 Time: {time.time()-starttime}")
     query_intersection = intersect_query_terms(query_postings)
 
@@ -176,6 +197,16 @@ def convert_seek_into_dict():
             result[token] = seek
             line = seek_file.readline()
     return result
+
+def search_index_index(token, index_file, seek_lock):
+    if token in index_index:
+        seek_pos = index_index[token]
+        with seek_lock:
+            index_file.seek(seek_pos)
+            line = index_file.readline()
+        data = line.split(':', 1)
+        return decode_posting_list(data[1])
+    return None
 
 def binary_search(token, seek_index, index_file, lock):
     min_pos = 0

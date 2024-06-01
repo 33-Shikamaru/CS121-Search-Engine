@@ -16,7 +16,6 @@ def intersect_query_terms(query_postings):
         result[p.d_id] = PostingList()
         result[p.d_id].add(p)
 
-    
     for k, v in query_postings.items():
         if k == min_key:
             continue
