@@ -49,7 +49,7 @@ def get_tokens_without_tags(element):
     return result
 
 def print_tokens_and_tags(token_tags) -> None:
-    '''Prints tokens and it's tag.'''
+    '''Prints each token and their tag(s).'''
     for token,tag in token_tags:
         print("Token: '{}' | Tag: '{}'".format(token,tag))
 

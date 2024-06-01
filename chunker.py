@@ -33,4 +33,6 @@ def save_index_chunk(index:dict[str, PostingList], indexList:dict[str, str], ind
             f.write(entry)
 
 def chunk_index(index, index_list, index_urls, chunk):
+    '''
+    A Proxy function that saves the index in chunks by calling save_index_chunk.'''
     save_index_chunk(index, index_list, index_urls, f"index{chunk}.txt", f"index{chunk}_list.txt", f"index{chunk}_urls.txt")

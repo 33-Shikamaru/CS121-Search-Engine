@@ -25,6 +25,7 @@ query_cache = load_cache(500)
 
 
 def worker_thread_binary_search(token, seek_index, file_index, query_lock, seek_lock):
+    '''Seeks for a token in the index using the binary search function.'''
     posting_list = query_cache.get(token)
     if not posting_list:
         posting_list = binary_search(token, seek_index, file_index, seek_lock)
@@ -33,6 +34,7 @@ def worker_thread_binary_search(token, seek_index, file_index, query_lock, seek_
             query_postings[token] = posting_list
 
 def worker_thread_index_search(token, file_index, query_lock, seek_lock):
+    '''Seeks for a token using the search_index_index function.'''
     posting_list = query_cache.get(token)
     if not posting_list:
         posting_list = search_index_index(token, file_index, seek_lock)
@@ -41,6 +43,10 @@ def worker_thread_index_search(token, file_index, query_lock, seek_lock):
             query_postings[token] = posting_list
 
 def perform_binary_search_on_query(trimmed_query, index_file):
+    '''
+    Searches for all tokens in a query using multithreading and binary search.\n
+    All searched tokens that are not tokens of the query will be stored in a set.
+    '''
     threads = []
     searched_tokens = set()
     for token in trimmed_query:
@@ -54,8 +60,11 @@ def perform_binary_search_on_query(trimmed_query, index_file):
         thread.join()
 
 def perform_index_search_on_query(trimmed_query, index_file):
+    '''
+    Searches for all tokens in a query using multithreading and index_index search.\n
+    All searched tokens that are not tokens of the query will be stored in a set.
+    '''
     threads = []
-    
     searched_tokens = set()
     for token in trimmed_query:
         if token not in searched_tokens:
@@ -69,6 +78,10 @@ def perform_index_search_on_query(trimmed_query, index_file):
     
 
 def convert_seek_into_dict():
+    '''
+    Gathers index_seek.txt information and returns it as a dictionary.\n
+    (Uses pre-determined variables like filepath3 as index_seek.txt)
+    '''
     result = dict()
     with open(filepath3) as seek_file:
         # with open("/Users/shika/Assignment3/index_seek.txt") as seek_file:
@@ -82,6 +95,7 @@ def convert_seek_into_dict():
     return result
 
 def convert_index_list_into_dict():
+    '''Gathers index_list.txt information and returns it as a dictionary.'''
     result = dict()
     with open(filepath4) as index_list_file:
         # with open("/Users/shika/Assignment3/index_list.txt") as index_list_file:
@@ -95,6 +109,7 @@ def convert_index_list_into_dict():
     return result
 
 def convert_index_urls_into_dict():
+    '''Gathers index_urls.txt information and returns it as a dictionary.'''
     result = dict()
     with open(filepath2) as index_urls:
         # with open("/Users/shika/Assignment3/index_urls.txt") as index_urls:
@@ -187,6 +202,7 @@ def find_query(query, index_file):
     return urls
 
 def convert_seek_into_dict():
+    '''Gathers index_seek.txt information and returns it as a dictionary.'''
     result = dict()
     with open("index_seek.txt") as seek_file:
         line = seek_file.readline()
@@ -199,6 +215,7 @@ def convert_seek_into_dict():
     return result
 
 def search_index_index(token, index_file, seek_lock):
+    '''Searches index using a tokens posting location to retrieve information.'''
     if token in index_index:
         seek_pos = index_index[token]
         with seek_lock:
@@ -209,6 +226,7 @@ def search_index_index(token, index_file, seek_lock):
     return None
 
 def binary_search(token, seek_index, index_file, lock):
+    '''Searches for a token and its information quicker.'''
     min_pos = 0
     max_pos = len(seek_index)-1
 
@@ -232,6 +250,7 @@ def binary_search(token, seek_index, index_file, lock):
     return None
 
 def get_query_proportion(token_list) -> float:
+    '''Checks the proportion of real tokens (real tokens are NOT stop words) and returns that value.'''
     count = sum(1 for token in token_list if token.lower() not in stop_words)
     return count / len(token_list)
 
@@ -294,6 +313,10 @@ def get_query_score(query_list, query_postings) -> list:
     return tuple_list
 
 def to_dict(query_list) -> dict:
+    '''
+    Tranforms a token list into a dictionary with its value of occurrences in that query\n
+    Example: ["to", "be", "or", "not", "to", "be"] -> {"to": 2, "be":2, "or":1, "not":1}
+    '''
     query_freq = dict()
     for elem in query_list:
         if elem not in query_freq:            
@@ -303,6 +326,7 @@ def to_dict(query_list) -> dict:
     return query_freq
 
 def tag_to_weight(tag_set) -> float:
+    '''Calculates the total weight of a token by it's tags in a page.'''
     if not tag_set:
         return 0.0
 
@@ -327,6 +351,7 @@ def tag_to_weight(tag_set) -> float:
     return normalized_score
 
 def cosine_sim_score(query_len, post, value) -> float:
+    '''Calculates a weight score to use for ranking intersecting pages.'''
     score = (post.frequency * value) / query_len
     return score
 

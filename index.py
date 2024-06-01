@@ -14,6 +14,7 @@ content_hashes = set()
 
 # returns list of batches
 def get_batches(documents, num_batches = 3):
+    '''Splits documents into separate batches equally.'''
     docs_len = len(documents)
     base_size = docs_len // num_batches
     remainder = docs_len % num_batches
@@ -191,6 +192,7 @@ def index_chunker(index) -> int:
     return chunk_size
 
 def write_tf_idf(file, file_out, len_of_docs):
+    '''Adds a TF-IDF score to our index for efficiency.'''
     file_out.seek(0)
     value = file_out.readline()
     line = value.split(":", 1)
@@ -211,6 +213,7 @@ def write_tf_idf(file, file_out, len_of_docs):
     file.write("\n")
 
 def merge_indexes(batches, len_of_docs) -> None:
+    '''Merges all our .txt files (or partial indexes) into one file called index.txt.'''
     list_of_files = []
     list_of_files_index = []
     list_of_files_urls = []
@@ -307,6 +310,7 @@ def merge_indexes(batches, len_of_docs) -> None:
 
         
 def convert_seek_into_dict():
+    '''Gathers information from the index_seek.txt file and returns that as a dictionary.'''
     result = dict()
     with open("index_seek.txt") as seek_file:
         line = seek_file.readline()
