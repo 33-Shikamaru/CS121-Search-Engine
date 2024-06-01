@@ -21,11 +21,12 @@ def hybrid_stemming(token, length_threshold = 10):
         return (stemmer2.stem(word), tag)
         
 def stem_token(token):
+    '''Stems the token using the LancasterStemmer.'''
     return stemmer2.stem(token)
 
-def stemming_tokens_with_tags(tokens):
-    for i in range(len(tokens)):
-        tokens[i][0] = stemmer2.stem(tokens[i][0])
+# def stemming_tokens_with_tags(tokens):
+#     for i in range(len(tokens)):
+#         tokens[i][0] = stemmer2.stem(tokens[i][0])
 
 def stemming_tokens(tokens):
     '''Stems each token using the Porter2Stemmer and returns the list of tokens.'''

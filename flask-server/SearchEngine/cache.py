@@ -31,6 +31,7 @@ class Cache:
         del self.usage_count[least_used_key]
 
 def load_cache(load_size):
+    '''Loads the cache from our cache.txt file.'''
     result = Cache(load_size)
     try:
         with open("cache.txt", "r") as file:
@@ -52,6 +53,7 @@ def load_cache(load_size):
             
 
 def save_cache(cache:Cache):
+    '''Saves items currently in cache to our cache.txt file.'''
     usage_count = sorted(cache.usage_count.items(), key=lambda item: item[1], reverse=True)
     with open("cache.txt", "a+") as file:
         file.seek(0)
