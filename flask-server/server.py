@@ -2,7 +2,6 @@ from SearchEngine.cache import save_cache
 from flask import Flask, request, jsonify
 import SearchEngine.query as SQ
 import time
-import base64
 app = Flask(__name__)
 index_file = open("/Users/egatchal/Desktop/Projects/index_data/index_SH/index.txt", "r")
 query_data= {}

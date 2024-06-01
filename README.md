@@ -17,9 +17,9 @@ We finalized our search engine by reworking our indexing, scoring functionality 
 2. Install dependencies by running `pip install -r requirements.txt`
 
 ## Usage
-1. Execute the index creation by `python index.py`
-2. Execute the query program by `python query.py`
-3. Search documents using the custom GUI
+1. Execute the index creation by `python index.py` (cd into flask server and search engine folder)
+2. Execute the query program by `python query.py` (cd into flask server and search engine folder)
+3. Search documents using the custom GUI (install flask and react dependencies)
 
 ## Extra Credit Features
 1. Detect and eliminate duplicate pages
